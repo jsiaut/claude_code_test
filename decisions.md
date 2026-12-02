@@ -6253,3 +6253,11 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   - Lecture : liste `d0095_302`, du plus récent au plus ancien, sa passe ouverte par `reader open-pass --list` ; volume consigné ici avant toute lecture ; `make read-check` avant le réassemblage.
   - Comparaison : `make compare` contre `918d2b7`, même as_of ; chaque écart expliqué ici. Puis rendus, `make state`, résultats.
   - Commits : cette décision ; le code, les tests et le guide ; le catalogue et le volume à lire ; la lecture et l'intégration.
+
+  (6) Catalogue et volume, avant toute lecture (2026-12-02, 13:02 UTC) :
+  - Code, guide et tests commités avant tout tirage (`a75e37b`) : `text_catalog.ITEMS_TEXT`, type `item_8k_302` au registre et au schéma, libellés du rendu et de l'assemblage, guide de lecture, mode d'emploi, 7 tests. `make check` : 625 tests.
+  - `make catalog`, de 12:46 à 13:00 UTC. Réseau, de 12:56 à 12:57 UTC : 41 requêtes, toutes abouties, les 41 documents principaux attendus. Avec les 601 de D-0094, 642 à cet as_of.
+  - Catalogue : 13 951 → 14 085 blocs. Les 134 nouveaux sont les items 3.02 ; la section se découpe dans chacun des 134 dépôts. Aucune clé d'avant ne disparaît ; la tranche garde ses 4 441 clés.
+  - 126 textes distincts pour 134 blocs : huit textes sont repris d'un dépôt à l'autre, et se rattachent au premier (D-0092). Aucun n'est déjà lu.
+  - À lire : 126 blocs, 172 907 caractères ; 1 049 en médiane, 7 008 au plus, 12 de plus de 3 000. Liste `d0095_302`, du plus récent au plus ancien.
+    - Dell 20, Applied Digital 18, Blue Owl 11, TeraWulf 9, Riot 9, AMD 8, Core Scientific 8, Cipher 5, Akamai 5, CoreWeave 5, Intel 5, Marvell 4, SpaceX 3, IREN 3, Hut 8 3, Super Micro 3, Backblaze 2, Galaxy 2, Anthropic 1, Apollo 1, NVIDIA 1.
