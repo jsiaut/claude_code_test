@@ -10,9 +10,10 @@ from unittest import mock
 
 import pandas as pd
 
-from pipeline import cache, config, registry, render, text_catalog as TC
+from pipeline import cache, config, entities as E, registry, render, text_catalog as TC
 
 ROOT = config.ROOT
+TABLES = ROOT / "tables"
 
 
 def eight_k(*items):
@@ -100,6 +101,150 @@ class Documents(unittest.TestCase):
             self.assertIn(word, guide.split("**Item 3.02 des 8-K (D-0095).**")[1].split("\n**")[0])
         self.assertIn("3.02", (ROOT / "RUNBOOK.md").read_text(encoding="utf-8").split("make catalog")[1][:200])
         self.assertIn("3.02", (ROOT / "Makefile").read_text(encoding="utf-8").split("\ncatalog:")[1].split("\n")[0])
+
+
+# blocs `item_8k_302` cités par la décision (clés de contenu)
+ANTHROPIC = "be534f18201a6afd84f7e9754ba1023eab7dc374a8873dddbffaa0a2417175e8"       # 8-K du 25 novembre 2026
+CORE_SCIENTIFIC = "13434f15f21fae6b3d823146bea5e841d59b486e1d6a76869b287d5369e53a0f"  # 8-K du 28 juillet 2026
+AKAMAI = "4e4ad2b1a230c98f28bdc3cef7949076a2890c5d6ac73f6bbcda2f0d2efc6156"           # 8-K du 24 septembre 2026
+MARVELL_NVIDIA = "c5e89a26639670288d10b5ec2dd15006db48fcbff8b6d06c8db8ecc3a35a781f"   # 8-K du 31 mars 2026
+APPLIED_SEPA = "bff0c8c2a2023b2d66416948d61371afb2aa7a2ce8439f512cadc3f5896032fe"     # 8-K du 10 septembre 2024
+WORLD_LABS_CLOSING = "dbd05e4c362df55002c144b2fd9f8b314508afcd97238fb95679a4c97672b4f1"
+KUVARE_CLOSING = "4c6ad573e871a1e176e6d692e8e423e9f4f702b774df61fedf1f878dfb81bbda"
+CORRECTION_PASS = "2026-12-02T13:44:53Z"
+BLUE_OWL_PIPE = "783a83e666f55a3e3e582c82444e5c0edde6a8179fc759d6e0eb035fa1a530b7"            # 8-K du 21 mai 2021
+SECOND_CORRECTION_PASS = "2026-12-02T14:06:41Z"
+
+
+class LoadedTables(unittest.TestCase):
+    """Points 7 et suivants : les 126 blocs lus sont chargés, avec les corrections de la passe `repass_d0095`."""
+
+    @classmethod
+    def setUpClass(cls):
+        obs = pd.read_parquet(TABLES / "observations.parquet")
+        cls.obs = obs[(obs["block_kind"] == "item_8k_302") & (obs["validation_state"] == "valid")]
+
+    def _lines(self, key):
+        rows = self.obs[(self.obs["content_key"] == key) & (self.obs["kind"] == "observation")]
+        self.assertTrue(len(rows), key)
+        return rows
+
+    def test_every_block_of_the_list_is_loaded(self):
+        keys = (ROOT / "work" / "lists" / "d0095_302.txt").read_text().split()
+        self.assertEqual(len(keys), 126)
+        self.assertEqual(set(self.obs["content_key"]), set(keys))
+        self.assertEqual(self.obs["kind"].value_counts().to_dict(), {"abstention": 97, "observation": 45})
+        self.assertEqual(self.obs[self.obs["kind"] == "abstention"]["abstention_reason"].value_counts().to_dict(),
+                         {"duplicate_of_other_block": 71, "out_of_scope_content": 20, "no_named_counterparty": 3,
+                          "boilerplate_no_event": 2, "no_relevant_content": 1})
+
+    def test_the_private_placement_of_anthropic_is_completed(self):
+        rows = self._lines(ANTHROPIC)
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(set(rows["stage"]), {"drawn_or_paid"})
+        self.assertEqual({str(d)[:10] for d in rows["event_date"]}, {"2026-11-20"})
+        total = rows[rows["counterparty_evidence"] == "anonymous"]
+        self.assertEqual([(float(a), k) for a, k in zip(total["amount"], total["instrument_key"])],
+                         [(26_000_000_000.0, "anthropic:class_n_cpp_2026")])
+        named = rows[rows["counterparty_evidence"] == "named"]
+        self.assertEqual(sorted(named["counterparty_name"]),
+                         ["Advanced Micro Devices, Inc.", "Broadcom Inc.", "Google LLC", "Micron Technology, Inc.",
+                          "Microsoft Corporation", "NVIDIA Corporation", "TSMC Partners, Ltd."])
+        self.assertTrue(named["amount"].isna().all())                   # l'item n'écrit pas la part de chacun
+        self.assertEqual(len(set(named["instrument_key"])), 7)
+
+    def test_the_warrant_of_core_scientific_names_amd_and_its_tranches(self):
+        rows = self._lines(CORE_SCIENTIFIC)
+        issue = rows[rows["link_category"] == "L2"]
+        self.assertEqual(len(issue), 1)
+        r = issue.iloc[0]
+        self.assertEqual((r["counterparty_name"], r["family"], float(r["amount"]), r["unit"], r["amount_qualifier"]),
+                         ("Advanced Micro Devices, Inc.", "customer_consideration", 30_000_000.0, "shares", "up_to"))
+        for name in ("Core Scientific, Inc.", "Advanced Micro Devices, Inc."):     # l'extrait nomme les deux parties (§3.4)
+            self.assertIn(name, r["quote"])
+        self.assertIn("megawatt", r["trigger_description"])
+
+    def test_the_statement_of_akamai_names_only_anthropic(self):
+        r = self._lines(AKAMAI).iloc[0]
+        self.assertEqual((r["link_category"], r["instrument_key"]), ("L5", "akam:anthropic_warrant"))
+        self.assertIn("in consideration of Anthropic's entry into Project Plan 3", r["quote"])
+        self.assertNotIn("Company", r["quote"])
+
+    def test_the_preferred_stock_sold_to_nvidia_by_marvell(self):
+        r = self._lines(MARVELL_NVIDIA).iloc[0]
+        self.assertEqual((r["counterparty_name"], r["family"], r["edge_type"], float(r["amount"]), r["stage"]),
+                         ("NVIDIA Corporation", "financing", "convertible_or_safe", 2_000_000_000.0, "drawn_or_paid"))
+
+    def test_the_correction_pass_is_the_one_loaded(self):
+        self.assertIn(CORRECTION_PASS, config.load()["reading"]["correction_passes"])
+        fixed = (ROOT / "work" / "lists" / "repass_d0095.txt").read_text().split()
+        self.assertEqual(len(fixed), 6)
+        rows = self.obs[self.obs["content_key"].isin(fixed)]
+        self.assertEqual(set(rows["pass_id"]), {CORRECTION_PASS})
+        self.assertEqual(len(rows), 7)
+        # la convention d'Applied Digital garde la clé de ses lignes déjà au modèle
+        self.assertEqual(set(self._lines(APPLIED_SEPA)["instrument_key"]), {"apld:yorkville_sepa_2024"})
+        # une société acquise sans le mot « filiale » dans l'extrait : traitement indéterminé (D-0058)
+        for key in (WORLD_LABS_CLOSING, KUVARE_CLOSING):
+            self.assertEqual(list(self._lines(key)["consolidation_treatment"]), ["undetermined"])
+        self.assertNotIn("consolidated_subsidiary", set(self.obs["consolidation_treatment"].dropna()))
+        notes = " ".join(self.obs[self.obs["instrument_key"] == "amd:convertible_notes_2026_2_125"]["note"])
+        self.assertEqual(notes.count("2,125 %"), 3)
+        self.assertNotIn("2 125 %", notes)
+
+    def test_the_filer_is_not_named_by_a_short_name_unknown_to_the_registry(self):
+        # point 8 : « Blue Owl », receveur du placement privé de 2021, faisait naître une entité en attente
+        self.assertIn(SECOND_CORRECTION_PASS, config.load()["reading"]["correction_passes"])
+        self.assertEqual((ROOT / "work" / "lists" / "repass_d0095b.txt").read_text().split(), [BLUE_OWL_PIPE])
+        r = self._lines(BLUE_OWL_PIPE).iloc[0]
+        self.assertEqual((r["payee"], r["pass_id"], float(r["amount"])), ("the Company", SECOND_CORRECTION_PASS, 1_500_000_000.0))
+        ent = pd.read_parquet(TABLES / "entities.parquet", columns=["record_kind", "normalized_name", "status"])
+        self.assertFalse(((ent["normalized_name"] == "blue owl") & (ent["status"] == "pending")).any())
+        # « Northern Data », en attente depuis une ligne de 2021, suit désormais son alias
+        self.assertFalse(((ent["normalized_name"] == "northern data") & (ent["status"] == "pending")).any())
+
+
+class Entities(unittest.TestCase):
+    """Entités par extrait (point 7) : une société acquise entre dans son groupe à la réalisation, pas avant."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = config.load()
+        names = ["World Labs", "World Labs Technologies, Inc.", "Celestial", "Celestial AI Inc.",
+                 "Kuvare Insurance Services LP", "Atalaya", "Northern Data", "Prima Capital Advisors Holdings LLC"]
+        _, cls.reg = E.build({"meta": {}}, cls.cfg, {n: False for n in names})
+
+    def group(self, name, date):
+        return E.resolve(self.reg, name, date)[1]
+
+    def test_entries_quote_their_block(self):
+        rows = [c for k in ("confirmed_entities", "own_entities", "entity_aliases") for c in self.cfg[k]
+                if c.get("decision") == "D-0095"]
+        self.assertEqual(len(rows), 7)
+        for c in rows:
+            self.assertRegex(c["block"], r"^[0-9a-f]{64}$")
+            self.assertRegex(c["accession"], r"^\d{10}-\d{2}-\d{6}$")
+            self.assertTrue(c["quote"].strip())
+            if "name" in c:
+                self.assertEqual(c["treatment"], "undetermined")           # aucun extrait n'écrit « subsidiary »
+                self.assertNotIn("subsidiar", c["quote"].lower())
+                self.assertRegex(c["valid_from"], r"^20\d{2}-\d{2}-\d{2}$")
+
+    def test_an_acquired_company_enters_its_group_at_closing(self):
+        for name, group, before, closing in (("World Labs Technologies, Inc.", "AMD", "2026-11-12", "2026-11-13"),
+                                             ("Celestial AI Inc.", "MRVL", "2026-02-01", "2026-02-02"),
+                                             ("Kuvare Insurance Services LP", "OWL", "2024-06-30", "2024-07-01")):
+            self.assertTrue(self.group(name, before).startswith("CP:"), name)
+            self.assertEqual(self.group(name, closing), group, name)
+
+    def test_aliases_follow_their_entity(self):
+        self.assertEqual(self.group("World Labs", "2026-09-26"), "CP:world labs technologies inc")
+        self.assertEqual(self.group("World Labs", "2026-11-13"), "AMD")
+        self.assertEqual(self.group("Celestial", "2026-02-02"), "MRVL")
+        self.assertEqual(self.group("Atalaya", "2024-07-16"), "CP:atalaya capital management lp")    # achat d'actifs
+        self.assertEqual(self.group("Northern Data", "2021-05-26"), "CP:northern data ag")
+        self.assertEqual(self.group("Prima Capital Advisors Holdings LLC", "2024-06-06"),
+                         "CP:prima capital advisors holdings llc")
 
 
 if __name__ == "__main__":
