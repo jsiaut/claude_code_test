@@ -6082,3 +6082,32 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   - Contrôles : `make check`, 618 tests, ruff sans constat ; `make read-check` sans erreur ni alerte ; `python3 -m pipeline.state check` à jour.
   - Durée : de 12:37 à 14:53 UTC.
   - Restent, hors de cette exécution : les dépôts du 25 novembre acceptés après les tirages ; le dépôt privé du cache, que l'utilisateur a remis à plus tard ; les restes de D-0092 (point 6).
+
+- **D-0094 — Mise à jour du modèle à l'as_of du 2026-12-02. Règles fixées avant tout tirage.**
+  (1) Origine : demande de l'utilisateur, le 2026-12-02 : « mets le modèle à jour à la date du jour ».
+  - C'est la huitième mise à jour (§11.5), après D-0074, D-0077, D-0083, D-0084, D-0085, D-0088 et D-0093.
+  - Lecture séquentielle par l'exécutant, sans sous-agent. Ni groupe, ni bloc de §14, ni critère des annexes E et F, ni seuil, ni lexique, ni règle de lecture ne change. Ni pull request ni tâche planifiée.
+
+  (2) Constat, sans tirage (2026-12-02, 09:11 UTC) :
+  - Le conteneur est celui de D-0088 à D-0093 : `db/` (2,2 Go) et `cache/` (2,7 Go) sont là, `state/` les décrit, dépendances, crochet et User-Agent sont en place. Rien à reconstruire.
+  - Référence : les tables de `f418102` (D-0093). Catalogue : 13 925 blocs, 12 807 clés lues, file de lecture vide.
+  - Journal : 84 385 lignes. Dernière requête le 2026-11-25 à 14:09 UTC.
+  - Le 2 décembre 2026 est un mercredi. Il est 04:08 à New York : la journée de dépôt du 2 n'a pas commencé, mais les dépôts acceptés le 1er après la clôture portent déjà la date du 2.
+  - La période va de la fin du 25 novembre au 2 décembre, avec Thanksgiving (le 26) et le changement de mois : des archives mensuelles nouvelles des jeux de données sont possibles.
+
+  (3) Règles : celles de D-0093 (point 3), à l'as_of du 2026-12-02.
+  - Configuration : `as_of: "2026-12-02"`, et `as_of_previous` augmenté du 2026-11-25. `search_overlap_from` reste au 2026-10-27 : la fenêtre nouvelle d'une recherche va du 2026-11-25 au 2026-12-02, et reprend les dépôts du 25 acceptés après les tirages de D-0093.
+  - Tirage le jour même de l'as_of, avant l'ouverture d'EDGAR. Les dépôts du 2 acceptés après le tirage manquent à cette exécution ; la suivante les rattrape (D-0083, point 5). L'heure de chaque tirage se consigne ici.
+  - Mode ordinaire : l'état laissé par D-0093 tient lieu d'exécution précédente. Catalogues préparés et files se copient une fois sous `{nom}.2026-11-25` avant leur première réécriture ; seuls s'y ajoutent les blocs et les unités de la période nouvelle.
+  - Têtes à document d'enregistrement (Nscale, Anthropic), avant les phases : leurs submissions se tirent. Un amendement de S-1, un avis de prise d'effet, un 424B4 ou un premier rapport périodique se traite par une règle fixée ici avant toute lecture. Les 8-K et les rapports périodiques d'Anthropic, groupe depuis D-0090, viennent par le tronc.
+  - Le reste suit D-0085 (point 3) et le § 3 de `RUNBOOK.md` :
+    - ordre : phases 0 à 2 et catalogues des groupes ; lecture des groupes ; blocs de §14 dans l'ordre de D-0074 ; montages, un par un dans l'ordre de la configuration, préparés après la lecture du texte des groupes ; lecture de §14 ;
+    - réseau : une commande à la fois, 2 requêtes par seconde au plus, pause du client après un refus 403 ou 429, arrêt après trois pauses sans succès (D-0088, point 8). Une commande arrêtée par des erreurs de serveur se relance telle quelle ;
+    - archives nouvelles des jeux de données (Notes, BDC, N-PORT), s'il y en a : tirées et traitées comme les autres ;
+    - volumes consignés ici avant toute lecture ; ne se lisent que les blocs tirés de dépôts de la période nouvelle, du plus récent au plus ancien ; un texte repris se sert par son premier dépôt (D-0092) ;
+    - lecture sous les gardes de D-0087 : passe ouverte par `reader open-pass`, listes `upd_20261202_groups` et `upd_20261202_s14`, `make read-check` avant le réassemblage.
+  - Comparaison : `make compare` contre `f418102`, puis clé par clé, l'as_of de chaque exécution se lisant comme un seul « run » pour les mesures et les contrôles ; chaque écart expliqué ici. `delta.md` s'y compare aussi. `make state` avant le commit des tables (D-0091).
+
+  (4) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
+
+  (5) Ordre et commits : la décision ; la configuration et le retrait des listes de lecture de l'exécution précédente ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
