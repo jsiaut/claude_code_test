@@ -1,6 +1,6 @@
 # series.md — vue temporelle
 
-*Exécution du 2026-11-25. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
+*Exécution du 2026-12-02. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
 
 ## NVIDIA (NVDA)
 
@@ -319,6 +319,7 @@
 | 2026-01-31 | 22,1 % | 42,1 % | 0,31 x | n.d. (terme manquant) | 259 M$ | n.d. (concept non résolu) | 259 M$ | 90 j | n.d. (concept non résolu) | n.d. (non publié) | n.d. (non publié) |  |
 | 2026-05-02 | 27,6 % | 34,1 % | 0,24 x | n.d. (terme manquant) | 483 M$ | n.d. (concept non résolu) | 483 M$ | 70 j | n.d. (concept non résolu) | n.d. (terme manquant) | n.d. (terme manquant) |  |
 | 2026-08-01 | 36,5 % | 30,6 % | 0,21 x | n.d. (terme manquant) | 479 M$ | n.d. (concept non résolu) | 479 M$ | 74 j | n.d. (concept non résolu) | n.d. (terme manquant) | n.d. (terme manquant) |  |
+| 2026-10-31 | 52,1 % | 35,1 % | 0,23 x | n.d. (terme manquant) | 594 M$ | n.d. (concept non résolu) | 594 M$ | 67 j | n.d. (concept non résolu) | n.d. (terme manquant) | n.d. (terme manquant) |  |
 
 ## TeraWulf (WULF)
 
@@ -11396,6 +11397,7 @@ Offres de rachat (D-0047) :
 | 2026-02-27 | 2026-03-31 | 4,38 x | 22,8 % | réduite |
 | 2026-05-26 | 2026-06-30 | 3,76 x | 26,6 % | réduite |
 | 2026-08-26 | 2026-09-30 | 3,36 x | 29,8 % | réduite |
+| 2026-11-25 | 2026-11-25 | n.d. (période non écoulée à la date de coupure) | n.d. (période non écoulée à la date de coupure) | n.d. (offre encore ouverte) |
 
 ## BLUE OWL TECHNOLOGY INCOME CORP. (véhicule BDC, cik:0001869453)
 
@@ -11455,6 +11457,7 @@ Offres de rachat (D-0047) :
 | 2026-02-27 | 2026-03-31 | 8,08 x | 14,4 % | réduite |
 | 2026-05-26 | 2026-06-30 | 7,62 x | 13,1 % | réduite |
 | 2026-08-26 | 2026-09-30 | 7,79 x | 12,8 % | réduite |
+| 2026-11-25 | 2026-11-25 | n.d. (période non écoulée à la date de coupure) | n.d. (période non écoulée à la date de coupure) | n.d. (offre encore ouverte) |
 
 ## BLUE OWL TECHNOLOGY FINANCE CORP. II (véhicule BDC, cik:0001889668)
 
