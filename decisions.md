@@ -6111,3 +6111,39 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   (4) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
 
   (5) Ordre et commits : la décision ; la configuration et le retrait des listes de lecture de l'exécution précédente ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
+
+  (6) Têtes à document d'enregistrement, phases 0 à 2 et catalogues des groupes, avant toute lecture (2026-12-02, 09:32 UTC) :
+  - Réseau, de 09:13 à 09:18 UTC : 124 requêtes, toutes abouties. Têtes 2, phase 0 62, index 10, phase 1 42, phase 2 8, catalogues 0.
+  - Têtes : Nscale n'a rien déposé. Anthropic a déposé un formulaire 4 le 1er décembre, déclaration d'une personne initiée, qui ne se lit pas (D-0078). Aucune règle à fixer.
+  - Inventaire : 31 271 → 31 321 dépôts. Les 50 nouveaux : 10 du 25 novembre, acceptés après les tirages de D-0093 ; 5 du 27 ; 13 du 30 ; 22 du 1er décembre, le dernier accepté le 2 à 00:35 UTC. Aucun ne sort.
+    - Rapport périodique : le 10-Q de Marvell du trimestre clos le 31 octobre (1er décembre).
+    - 8-K : Anthropic (25 novembre ; items 1.01, 3.02, 3.03, 5.03, 7.01, 8.01, 9.01), Applied Digital (27 ; 7.01, 9.01), Core Scientific (30 ; 1.01, 2.03, 7.01, 9.01), Hut 8 (30 ; 8.01, 9.01, et 1er décembre ; 1.01, 8.01, 9.01), IREN (1er ; 5.07, 9.01), Marvell (1er ; résultats, 2.02 et 9.01).
+    - Marvell, le 1er décembre : un S-4 et deux communications 425. SK hynix : trois 6-K (25 et 27 novembre, 1er décembre), traités par le bloc 6-K de §14.
+    - Le reste : 21 formulaires 4, 12 formulaires 144, un 13G, un PX14A6G chez Microsoft, un POSASR d'Applied Digital.
+  - Univers attendu : 25 776 → 25 804 cellules, le trimestre nouveau de Marvell. Index : 2 287 → 2 292 dépôts, aucun échec. Phase 1 : 809 dépôts lus, les 7 échecs connus. Phase 2 : 2 403 documents, aucun échec.
+  - Catalogues, sans requête : aucune clé lue ne disparaît. Tranche : 4 425 → 4 441 clés ; bloc `text` : 4 545 → 4 548 clés.
+  - Écart au mode d'emploi, corrigé dans `RUNBOOK.md` (§ 4) : son extrait ne retenait que les dépôts datés après l'as_of précédent, et écartait le 8-K d'Anthropic du 25 novembre, accepté à 21:10 UTC, après les tirages de D-0093. La période commence au jour de l'as_of précédent (D-0083, point 5) : la liste le prend.
+  - À lire : 15 blocs, 49 608 caractères. Liste `upd_20261202_groups`.
+    - Marvell, 10-Q : Item 4 et trois notes (dette, engagements, revenu) ;
+    - Hut 8 : items 1.01 et 8.01 du 8-K du 1er décembre, item 8.01 de celui du 30 novembre ;
+    - Core Scientific : item 1.01 et en-tête de l'EX-10.1 ;
+    - Anthropic : items 1.01, 3.03 et 8.01, et trois en-têtes de pièces.
+
+  (7) Lecture des groupes, et règle des corps de pièces fixée avant leur lecture (2026-12-02) :
+  - Les 15 blocs sont lus : 35 lignes, 23 observations et 12 abstentions. Financement 6, soutien de crédit 1, signaux 4, sans famille 4, parties d'en-tête 8. Abstentions : hors champ 7, contrepartie non nommée 3, sans montant 1, renvoi 1. Aucun rejet.
+  - Ce que disent les blocs :
+    - Marvell, trimestre clos le 31 octobre : contrôles efficaces ; émission de 1,0 Md$ de billets à échéance 2036 et remboursement des 500 M$ de billets 2026 ; facilité renouvelable de 3,0 Md$ du 22 octobre, non tirée ; clauses respectées, aucun actif nanti. Les engagements d'achat (12,1 Md$) ne nomment aucun fournisseur. Un bon de souscription nouveau va à un client non nommé (59,0 millions d'actions à 206,58 $, juste valeur de 8,1 Md$) : abstention, faute de nom.
+    - Hut 8 : accord de rachat du 1er décembre avec American Bitcoin, filiale consolidée, donc interne au groupe ; bail avec un développeur de modèles d'IA non nommé ; règlement d'actions dérivées. Trois abstentions.
+    - Core Scientific : crédit relais à tirage différé du 23 novembre, 1,125 Md$ à 364 jours (SOFR + 3,50 %, marge croissante), dont 925 M$ tirés le jour même. Les emprunteurs sont Core Scientific Finance II LLC et Core Scientific Finance III LLC ; la société mère garantit ; Morgan Stanley Senior Funding est agent administratif et des sûretés. Sûreté de premier rang sur la quasi-totalité des actifs ; liquidité d'au moins 150,0 M$ à chaque fin de trimestre ; capitalisation d'au moins 3 000,0 M$ à chaque tirage. Clé `corz:delayed_draw_bridge_2026`.
+    - Anthropic, 8-K du 25 novembre : l'introduction en Bourse est close le 20 novembre. 1 127 000 000 actions de classe A à 83,00 $, dont 1 103 351 354 vendues par la société, option des banques exercée en totalité comprise, et 23 648 646 par des actionnaires vendeurs. Le produit brut de l'offre et du placement privé concomitant est d'environ 119,5 Md$, total que le texte ne ventile pas.
+      - Trois lignes : l'offre réalisée, en actions (`anthropic:ipo_class_a_2026`, comme au prospectus) ; le total publié, sans famille, pour ne doubler ni l'offre ni le placement ; le placement privé réalisé, sans montant (`anthropic:class_n_cpp_2026`, déclencheur survenu).
+      - Limite : l'item 3.02 du 8-K, qui porte les ventes non enregistrées, n'est pas un item du premier passage (1.01, 1.02, 3.03, 8.01 ; 2.01 et 2.03 au bloc `text`). Les sept investisseurs du placement gardent donc leurs lignes du prospectus, au stade signé et au prix médian supposé de 74,00 $. Aucune règle ne change ici (point 1).
+      - Les accords de gouvernance de l'item 1.01 et leurs trois pièces (pacte d'actionnaires, remboursement de frais et indemnisation, modèle d'accord d'indemnisation des fondateurs) : abstentions, comme leurs modèles du document d'enregistrement. Aucune personne physique n'est nommée (D-0078).
+  - Corps de pièces : après la lecture des en-têtes, 4 corps entrent dans la file, 1 073 827 caractères. Liste `upd_20261202_bodies`, consignée ici avant toute lecture.
+    - Core Scientific, EX-10.1 (924 587 caractères) : le contrat de crédit, entre le groupe et des établissements financiers, que le bloc `text` rouvre (D-0085, points 14 et 15).
+    - Anthropic, EX-10.1, EX-10.2 et EX-10.3 (57 732, 33 068 et 58 440 caractères) : leurs en-têtes sont des abstentions, sans partie établie, et leurs corps se lisent par prudence (§11.1).
+  - Règle de lecture de ces corps, celle des précédents :
+    - les trois corps d'Anthropic se lisent en entier, un à la fois, comme l'accord d'alignement de Meta (D-0083) ;
+    - le contrat de crédit de Core Scientific se parcourt en entier, tous ses morceaux servis avant la soumission, par recherche des montants, des pourcentages, des parties nommées et des clauses que le guide demande : engagements par prêteur, clauses financières chiffrées, sûretés, garants, parties non bancaires, contrats de clients nommés dans les sûretés, cas de défaut notables. C'est la méthode des corps d'EX-10 longs (D-0049, point 10), celle du corps du crédit relais de mars 2026 du même groupe. Les passages trouvés se lisent en entier ; la note des lignes dit le parcours. Limite, comme alors : une clause sans montant ni nom de partie peut échapper à la recherche ;
+    - le contrat diffère trop de ses deux homologues lus pour se lire en regard : 165 241 caractères sur 918 968 seulement sont des phrases identiques à celles du crédit relais de mars ou du contrat de crédit d'août 2026.
+  - Entités : Core Scientific Finance II LLC et Core Scientific Finance III LLC ne sont pas au registre. Elles y entrent à l'intégration, sur un extrait cité mot pour mot du corps du contrat, s'il s'en trouve un qui affirme l'appartenance (D-0021).

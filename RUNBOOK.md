@@ -106,7 +106,8 @@ Règles : D-0074 (point 3), D-0083 (points 3 et 5), D-0085 (point 3). Ordres de 
 par type de bloc) et `work/guide_lecture_discovery.md` (déposants hors des groupes). À relire avant chaque lecture.
 
 **Liste.** Une liste est un fichier de clés de contenu, une par ligne, dans l'ordre de lecture : les blocs sans
-lecture tirés de dépôts de la période nouvelle, du plus récent au plus ancien. Point de départ :
+lecture tirés de dépôts de la période nouvelle, du plus récent au plus ancien. La période commence au jour de l'as_of
+précédent : un dépôt de ce jour-là accepté après le tirage n'était pas connu (D-0094). Point de départ :
 
 ```
 python3 - <<'EOF'
@@ -116,7 +117,7 @@ S14 = ("discovery_", "montage_text", "foreign_6k_text", "ownership_", "holdings_
 last = {}                                  # dernier dépôt de chaque clé : un texte repris se sert par son premier
 for b in reader.load_catalog():
     last[b["content_key"]] = max(last.get(b["content_key"], ""), str(b.get("filing_date") or "")[:10])
-new = [b for b in reader.queue() if last[b["content_key"]] > prev]
+new = [b for b in reader.queue() if last[b["content_key"]] >= prev]   # le jour de l'as_of précédent compris (D-0083, point 5)
 (config.WORK / "lists").mkdir(exist_ok=True)
 for name, keep in (("groups", lambda b: not b["block_kind"].startswith(S14)), ("s14", lambda b: b["block_kind"].startswith(S14))):
     bs = sorted((b for b in new if keep(b)), key=lambda b: str(b["filing_date"]), reverse=True)
