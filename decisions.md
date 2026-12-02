@@ -6218,3 +6218,38 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - le placement privé concomitant d'Anthropic est réalisé, mais ses sept investisseurs gardent leurs lignes du prospectus au stade signé : l'item 3.02 du 8-K de clôture n'est pas un item lu (point 7). Les lire demanderait d'ouvrir cet item à tous les groupes, décision de l'utilisateur ;
     - le bon de souscription d'AMD sur Core Scientific n'est connu que par une ligne d'annexe : ni nombre d'actions ni prix. Sa famille est un jugement (point 8) ; le rapport annuel de Core Scientific devrait le décrire ;
     - le contrat de crédit de Core Scientific est parcouru par recherche, non lu mot à mot (point 7).
+
+- **D-0095 — L'item 3.02 des 8-K entre dans le bloc `text`. Règles fixées avant tout code, tout tirage et toute lecture.**
+  (1) Origine : accord de l'utilisateur, le 2026-12-02 (« ok je te donne mon accord »), en réponse au rapport de D-0094. Ce rapport disait que la réalisation du placement privé d'Anthropic se lit dans l'item 3.02 du 8-K de clôture, hors des items lus, et que l'ouvrir vaudrait pour tous les groupes et tout l'historique.
+  - Lecture séquentielle par l'exécutant, sans sous-agent. Ni groupe, ni critère des annexes E et F, ni seuil, ni lexique ne change. Ni pull request ni tâche planifiée.
+  - `SPEC.md` (§14) nomme les items 2.01 et 2.03 dans le bloc `text`. Il ne se récrit pas ; cette décision le complète (D-0079).
+
+  (2) Constat, sans tirage, sans code et sans lecture codée (2026-12-02, après le commit `918d2b7`) :
+  - Les items lus des 8-K sont 1.01, 1.02, 3.03 et 8.01 (tranche, `catalog.FIRST_PASS_ITEMS`), puis 2.01 et 2.03 (bloc `text`, `text_catalog.ITEMS_TEXT`). L'item 3.02, ventes de titres de capital non enregistrées, n'est découpé nulle part.
+  - Inventaire : 134 dépôts des groupes portent l'item 3.02 depuis le 5 juin 2017, 129 8-K et 5 8-K/A, hors les 5 dépôts d'avant une fusion inversée (D-0043). Dell 20, Applied Digital 19, Riot 11, Blue Owl 11, AMD 10, TeraWulf 9, Core Scientific 8, Akamai 7, CoreWeave 5, Marvell 5, Cipher 5, Intel 5, et neuf groupes de 1 à 3, dont Anthropic 1. Les deux tiers datent de 2024 à 2026.
+  - 90 de ces dépôts portent aussi un item de la tranche : leur document principal est au cache. Des 44 autres, 41 documents principaux manquent : Dell 20, AMD 6, Blue Owl 4, Intel 4, Marvell 3, Apollo 1, Core Scientific 1, CoreWeave 1, Hut 8 1.
+  - Sur les 93 documents au cache, la section se découpe partout : 93 127 caractères, 828 en médiane, 7 008 au plus. 70 renvoient à un autre item du même 8-K, avec la mention de l'exemption d'enregistrement ; 23 portent un texte propre. Quatre sections ont été regardées pour écrire les règles, sans ligne rendue.
+  - Volume attendu : 134 blocs au plus, de l'ordre de 135 000 caractères. C'est bien moins que le rapport de D-0094 ne le laissait craindre.
+
+  (3) Règles de catalogue :
+  - L'item 3.02 devient un bloc du bloc `text`, de type `item_8k_302`, comme les items 2.01 et 2.03 : mêmes dépôts (8-K et 8-K/A des groupes à l'inventaire, hors dépôts d'avant une fusion inversée), même période, classe 3, mêmes attributs (`filed`, niveau C).
+  - Un document principal absent du cache se tire par `make catalog`, comme pour 2.01 et 2.03 : 41 requêtes attendues, sous les règles de réseau de D-0088, à l'as_of du 2026-12-02, qui ne change pas.
+  - Seule la section de l'item entre au catalogue. Les pièces d'un 8-K qui ne porte aucun item de la tranche ne s'ouvrent pas, comme pour 2.01 et 2.03.
+  - Un texte repris dans plusieurs dépôts se rattache au premier (D-0092).
+
+  (4) Règles de lecture, ajoutées au guide `work/guide_lecture_text.md` avant toute lecture :
+  - Titres de capital ou convertibles émis à un acquéreur nommé : `financing`, `equity_primary` ou `convertible_or_safe`, investisseur → groupe. Montant tel qu'écrit, en dollars ou en titres, sans arithmétique. `drawn_or_paid` si la vente est faite, `signed` si elle est convenue ; date de l'événement si elle est écrite.
+  - Titres remis à un client, à un fournisseur ou à un garant nommé au titre d'un accord : la famille que dit le texte, comme aux items 1.01 et 8.01.
+  - Titres remis aux vendeurs d'une acquisition : ligne sans famille, comme à l'item 2.01.
+  - Acquéreurs non nommés : une ligne `financing` anonyme par émission si l'item en donne le montant ; sinon abstention `no_named_counterparty`.
+  - Renvoi à un autre item du même 8-K : abstention `duplicate_of_other_block` si l'item cité est un bloc lu, dont les lignes portent l'émission ; `boilerplate_no_event` s'il ne l'est pas et que la section ne dit rien de l'opération. Un fait que la section ajoute (acquéreur, nombre de titres, prix, date) se relève ici, sous la clé d'instrument des lignes de l'item cité.
+  - Conversion ou exercice de titres déjà décrits : ligne sous la clé de l'instrument d'origine, événement `conversion`, sans famille nouvelle.
+  - Titres remis à des dirigeants, des administrateurs ou des salariés : abstention `out_of_scope_content`. Aucune personne physique n'est nommée (D-0078).
+  - Chaque bloc se lit en regard des lignes déjà rendues sur les autres blocs du même dépôt, pour garder leurs clés d'instrument et ne rien relever deux fois (D-0038).
+
+  (5) Code, tests, ordre et commits :
+  - Code : `text_catalog.ITEMS_TEXT` et son filtre d'inventaire, l'énumération des types de blocs (`registry`), le libellé du rendu (`render.TEXT_KIND_FR`). Rien d'autre. Tests nouveaux dans `tests/test_d0095.py`.
+  - Documents : le guide de lecture, `RUNBOOK.md` et la cible `catalog` du `Makefile` nomment l'item 3.02.
+  - Lecture : liste `d0095_302`, du plus récent au plus ancien, sa passe ouverte par `reader open-pass --list` ; volume consigné ici avant toute lecture ; `make read-check` avant le réassemblage.
+  - Comparaison : `make compare` contre `918d2b7`, même as_of ; chaque écart expliqué ici. Puis rendus, `make state`, résultats.
+  - Commits : cette décision ; le code, les tests et le guide ; le catalogue et le volume à lire ; la lecture et l'intégration.
