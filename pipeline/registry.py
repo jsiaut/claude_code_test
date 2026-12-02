@@ -149,7 +149,7 @@ ENUMS = {
                    "exhibit_header", "exhibit_body", "spacex_annual_note",
                    # bloc `text` de §14
                    "investment_note", "debt_note", "lease_note", "commitments_note", "concentration_text",
-                   "item_8k_201", "item_8k_203", "lever_note", "revenue_note",
+                   "item_8k_201", "item_8k_203", "item_8k_302", "lever_note", "revenue_note",
                    # bloc `discovery` de §14 : notes et pièces EX-10 des déposants qui nomment un groupe
                    "discovery_note", "discovery_exhibit_header", "discovery_exhibit_body",
                    # document d'enregistrement de la tête d'un non-déposant (D-0054, point 13)

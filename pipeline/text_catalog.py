@@ -2,8 +2,8 @@
 même période que la tranche (fenêtre allongée et huit trimestres qui la précèdent).
 
 Notes d'investissements (participations qui ne sont pas des parties liées), de dette, de baux
-et d'engagements, texte autour des faits de concentration, 8-K items 2.01 et 2.03, corps des
-EX-10 et EX-4 arrêtés à leur en-tête au premier passage. Les blocs se servent comme ceux de la
+et d'engagements, texte autour des faits de concentration, 8-K items 2.01, 2.03 et 3.02 (D-0095), corps
+des EX-10 et EX-4 arrêtés à leur en-tête au premier passage. Les blocs se servent comme ceux de la
 tranche (§7.4) : texte normalisé et faits candidats, clé de contenu, du plus récent au plus
 ancien.
 """
@@ -165,15 +165,16 @@ def note_blocks(filing, files, inst_name, tb_concepts, facts_rows, labels):
     return out
 
 
-ITEMS_TEXT = {"2.01": "item_8k_201", "2.03": "item_8k_203"}
+# items de 8-K du bloc `text` ; 3.02, ventes de titres de capital non enregistrées, depuis D-0095
+ITEMS_TEXT = {"2.01": "item_8k_201", "2.03": "item_8k_203", "3.02": "item_8k_302"}
 
 
 def eight_k_blocks(stats, fetch=True):
-    """Sections des items 2.01 et 2.03 des 8-K des groupes, sur la période de la tranche ; un
-    document principal absent du cache se tire (client SEC, journal)."""
+    """Sections des items de `ITEMS_TEXT` (2.01, 2.03 et 3.02) des 8-K des groupes, sur la période de la tranche ;
+    un document principal absent du cache se tire (client SEC, journal)."""
     inv = pd.read_parquet(config.DB_DIR / "inventory.parquet")
     # dépôts du déclarant légal antérieurs à une fusion inversée : hors du groupe (D-0043)
-    k8 = inv[inv["form"].isin(["8-K", "8-K/A"]) & inv["items"].fillna("").str.contains(r"2\.01|2\.03")
+    k8 = inv[inv["form"].isin(["8-K", "8-K/A"]) & inv["items"].fillna("").str.contains("|".join(re.escape(k) for k in ITEMS_TEXT))
              & (inv["inv_class"] != "pre_combination")]
     client = None
     out = []

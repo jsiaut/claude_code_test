@@ -87,7 +87,7 @@ Règles : D-0074 (point 3), D-0083 (points 3 et 5), D-0085 (point 3). Ordres de 
    | `make index` | oui | `db/filing_index.json` (index et en-têtes SGML) |
    | `make phase1` | oui | `companyfacts`, instances XBRL, faits |
    | `make phase2` | oui | documents de la tranche texte |
-   | `make catalog` *(D-0087)* | 8-K 2.01 et 2.03 absents du cache | `db/blocks.jsonl`, `db/text_blocks_ext.jsonl` |
+   | `make catalog` *(D-0087)* | 8-K 2.01, 2.03 et 3.02 *(D-0095)* absents du cache | `db/blocks.jsonl`, `db/text_blocks_ext.jsonl` |
 
    À consigner : dépôts nouveaux par classe, aucune clé déjà lue ne disparaît des catalogues.
 4. **Lecture des groupes** (§ 4) : liste `upd_AAAAMMJJ_groups`, volume consigné, puis lecture.

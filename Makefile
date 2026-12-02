@@ -29,7 +29,7 @@ phase1:  ## réseau : companyfacts et instances XBRL des rapports périodiques
 phase2:  ## réseau : documents de la tranche texte
 	$(PY) -m pipeline.phase2_fetch $(AS_OF)
 
-catalog:  ## catalogues de la tranche et du bloc text ; réseau pour les seuls 8-K 2.01 et 2.03 absents du cache
+catalog:  ## catalogues de la tranche et du bloc text ; réseau pour les seuls 8-K 2.01, 2.03 et 3.02 absents du cache
 	$(PY) -m pipeline.catalog $(AS_OF)
 	$(PY) -m pipeline.text_catalog $(AS_OF)
 

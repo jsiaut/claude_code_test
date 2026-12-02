@@ -1,7 +1,7 @@
 # Guide de lecture du bloc `text` (§14, §7.4)
 
 Ce guide s'adresse à qui lit les blocs du bloc `text` : notes d'investissements, de dette, de
-baux et d'engagements, paragraphes sur les clients, items 2.01 et 2.03 des 8-K, corps des
+baux et d'engagements, paragraphes sur les clients, items 2.01, 2.03 et 3.02 des 8-K, corps des
 pièces EX-10 arrêtés à leur en-tête au premier passage. Il reprend les règles de §7.4 et les conventions du premier passage.
 Rien d'autre que ce que dit le bloc : aucun chiffre de mémoire, aucune connaissance extérieure,
 aucune arithmétique.
@@ -189,6 +189,26 @@ l'entité acquise ou cédée, la date, le prix ; une ligne avec `consolidation_t
 les montants payés à des vendeurs nommés ne sont pas des arêtes. 2.03 : obligation financière
 nouvelle — `financing` / `loan_or_facility`, prêteur → groupe, montant en principal,
 `stage` `drawn_or_paid` (émission) ou `available` (facilité), échéance dans `note`.
+
+**Item 3.02 des 8-K (D-0095).** Ventes de titres de capital non enregistrées. Le bloc se lit en regard des lignes
+déjà rendues sur les autres blocs du même dépôt : mêmes clés d'instrument, rien ne se relève deux fois.
+- Titres de capital ou convertibles émis à un acquéreur **nommé** : `financing`, `equity_primary` (actions, bons,
+  parts) ou `convertible_or_safe`, investisseur → groupe ; montant tel qu'écrit, en dollars (`financing_cash`) ou
+  en titres (`unit` `shares`), sans arithmétique ; `stage` `drawn_or_paid` si la vente est faite, `signed` si elle
+  est convenue ; `event_date` si la date est écrite.
+- Titres remis à un client, à un fournisseur ou à un garant nommé au titre d'un accord : la famille que dit le
+  texte, comme aux items 1.01 et 8.01.
+- Titres remis aux vendeurs d'une acquisition : ligne sans famille, comme à l'item 2.01.
+- Acquéreurs non nommés (« initial purchasers », « certain investors ») : une ligne `financing` anonyme par
+  émission si l'item en donne le montant ; sinon abstention `no_named_counterparty`.
+- L'item ne fait que renvoyer à un autre item du même 8-K, avec la mention de l'exemption d'enregistrement :
+  abstention `duplicate_of_other_block` si l'item cité est un bloc lu, dont les lignes portent l'émission ;
+  `boilerplate_no_event` s'il ne l'est pas et que la section ne dit rien de l'opération. Un fait que la section
+  ajoute (acquéreur, nombre de titres, prix, date) se relève ici, sous la clé d'instrument de l'item cité.
+- Conversion ou exercice de titres déjà décrits : ligne sous la clé de l'instrument d'origine, `event_type`
+  `conversion`, sans famille nouvelle.
+- Titres remis à des dirigeants, des administrateurs ou des salariés : abstention `out_of_scope_content`, sans nom
+  (D-0078).
 
 **Corps des EX-10.** Contrats entre le groupe et des établissements financiers, lus en entier,
 morceau par morceau (les lignes s'ajoutent au fichier après chaque morceau). L'instrument :

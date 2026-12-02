@@ -848,7 +848,7 @@ def exclusions(con, catalog, read_cks, ent_rows, filings, failed, as_of, p0):
        "couche titrisée des datacenters : selon une réponse du personnel de la SEC du 29 juillet 2026, ces titres ne sont pas des asset-backed securities ; non documentable à la ligne (§5.2)")
     if not text_open:
         text_out = ("notes d'investissements, de dette, de baux et d'engagements ; texte autour des faits de concentration ; "
-                    "8-K items 2.01 et 2.03 (bloc text de §14)")
+                    "8-K items 2.01, 2.03 et 3.02 (bloc text de §14)")
         for g in p0["groups"]:
             ex("group", f"{g}:text_outside_first_pass", "not_processed", text_out, g)
     if isinstance(sc, list) and "discovery" in sc:

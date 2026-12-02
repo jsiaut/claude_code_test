@@ -404,7 +404,7 @@ def synthesis(con, as_of, stats):
                  "10-Q, continuité d'exploitation, items 1.01, 1.02, 3.03 et 8.01 des 8-K avec leurs pièces EX-10 et EX-4. "
                  + ("Bloc `lender` : portefeuilles publiés des BDC (BDC Data Sets). " if "lender" in blocks_open else "")
                  + ("Bloc `text` : notes d'investissements, de dette, de baux et d'engagements, texte autour des faits de "
-                    "concentration, items 2.01 et 2.03 des 8-K, corps des EX-10 arrêtés à leur en-tête (les EX-4 arrêtés à leur "
+                    "concentration, items 2.01, 2.03 et 3.02 des 8-K, corps des EX-10 arrêtés à leur en-tête (les EX-4 arrêtés à leur "
                     "en-tête restent exclus, §14 ne les rouvrant pas) ; " + (
                         "tout le catalogue du bloc est lu, aucun bloc ne reste « non traité ». "
                         if not q(con, """SELECT 1 FROM exclusions WHERE reason = 'not_processed' AND item_kind = 'block'
@@ -2840,8 +2840,8 @@ BLOCK_RULES = {
               "accumulation d'intérêts ; aucun n'est une probabilité de défaut. Une balise absente ne prouve rien, la taille "
               "d'une facilité n'est pas la position détenue, et les fonds privés ne publient rien.",
     "text": "**Texte des groupes (`text`).** Notes d'investissements (ASC 321, ASC 323), de dette (ASC 470), de baux "
-            "(ASC 842) et d'engagements (ASC 440), texte autour des faits de concentration (ASC 280-10-50-42), items 2.01 "
-            "et 2.03 des 8-K, corps des EX-10. Un contrat prouve un plafond, pas un versement.",
+            "(ASC 842) et d'engagements (ASC 440), texte autour des faits de concentration (ASC 280-10-50-42), items 2.01, "
+            "2.03 et 3.02 des 8-K, corps des EX-10. Un contrat prouve un plafond, pas un versement.",
     "discovery": "**Découverte (`discovery`).** Un déposant hors du périmètre est candidat si la mention d'un groupe est "
                  "dans une note, un contrat annexé, une section parties liées ou un Form D, jamais dans un facteur de "
                  "risque. Les candidats se lisent dans un ordre fixé d'avance (classe de mention, montant documenté, "
@@ -3557,7 +3557,8 @@ def conc_text_read(con):
 
 
 TEXT_KIND_FR = {"concentration_text": "paragraphes sur les clients", "investment_note": "notes d'investissements",
-                "item_8k_201": "8-K item 2.01", "item_8k_203": "8-K item 2.03", "debt_note": "notes de dette",
+                "item_8k_201": "8-K item 2.01", "item_8k_203": "8-K item 2.03", "item_8k_302": "8-K item 3.02",
+                "debt_note": "notes de dette",
                 "lease_note": "notes de baux", "commitments_note": "notes d'engagements",
                 "lever_note": "immobilisations et estimations", "revenue_note": "notes de revenu",
                 "exhibit_body": "corps d'EX-10"}
