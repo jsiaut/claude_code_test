@@ -15,7 +15,7 @@
 - **Ancrages de concepts (`concept_anchors`, annexe B) modifiés** depuis ce commit : second candidat de capex, D-0012 ; StockIssued1 retiré des additions payées en titres, D-0082.
 - **Périmètre couvert : premier passage et blocs `lender`, `text`, `discovery`, `paths`, `form_d`, `foreign`, `lender_portfolio`, `montages`, `lender_liabilities`, `nport`, `labs`, `ownership` de §14**, ouverts sur décision de l'utilisateur (`lender`, `text` le 2026-10-07 ; `discovery` le 2026-10-09 ; `paths`, `form_d` le 2026-10-10 ; `foreign` le 2026-10-10 ; `discovery` le 2026-10-10 ; `lender_portfolio` le 2026-10-10 ; `montages` le 2026-10-10 ; `lender_liabilities` le 2026-10-10 ; `nport` le 2026-10-19 ; `labs` le 2026-10-20, chaque fois après le rendement présenté). Premier passage : faits balisés des trente-quatre groupes, notes de parties liées, Item 404, Item 9A, Item 4 des 10-Q, continuité d'exploitation, items 1.01, 1.02, 3.03 et 8.01 des 8-K avec leurs pièces EX-10 et EX-4. Bloc `lender` : portefeuilles publiés des BDC (BDC Data Sets). Bloc `text` : notes d'investissements, de dette, de baux et d'engagements, texte autour des faits de concentration, items 2.01, 2.03 et 3.02 des 8-K, corps des EX-10 arrêtés à leur en-tête (les EX-4 arrêtés à leur en-tête restent exclus, §14 ne les rouvrant pas) ; tout le catalogue du bloc est lu, aucun bloc ne reste « non traité ». Bloc `discovery` : déposants hors du périmètre qui nomment un groupe (Notes Data Sets, recherche plein texte des EX-10 et des Form D), lus dans l'ordre du classement fixé d'avance (D-0036) ; la passe A est lue jusqu'au rang 2 641 du classement, puis la lecture est arrêtée sur décision de l'utilisateur (D-0041) ; le reste de la file reste « non traité ». Bloc `paths` : cycles orientés de longueur 2 ou 3 entre groupes, tirés des arêtes établies (D-0041). Bloc `form_d` : Form D des entités des groupes et des véhicules tiers nommés d'après un non-déposant (D-0041). Bloc `foreign` : dépôts 20-F, 40-F et 6-K des émetteurs étrangers que la spec nomme ou qui sont déjà dans une paire ou un cycle, cadre comptable relevé, aucune somme entre US GAAP et IFRS (D-0042). 
 - **Composition des agrégats entre groupes** (§9.6) : NVIDIA, Alphabet, Amazon, Meta, Microsoft, Oracle, CoreWeave, SpaceX, AMD, Broadcom, Marvell depuis le 2026-10-07; TeraWulf, Cipher, Core Scientific depuis le 2026-10-10; Nebius, IREN depuis le 2026-10-11; Applied Digital depuis le 2026-10-11; Dell, Supermicro depuis le 2026-10-16; Hut 8, Galaxy depuis le 2026-10-16; Akamai, Backblaze, Riot depuis le 2026-10-16; Blue Owl, Apollo, Blackstone depuis le 2026-10-17; Intel, Micron, TSMC depuis le 2026-10-18; ASML, SK hynix depuis le 2026-10-18; Cerebras depuis le 2026-10-22; Anthropic depuis le 2026-11-24. Tout agrégat entre groupes (paires, cycles, issues E.6 à E.9) change de composition à la date d'entrée d'un groupe : l'écart avec l'état publié avant tient d'abord à l'ajout, non à un fait économique. Fusions inversées (D-0043) : TeraWulf, réalisée le 2021-12-13 avec IKONICS Corporation comme déclarant légal ; Cipher, réalisée le 2021-08-27 avec Good Works Acquisition Corp. comme déclarant légal ; Core Scientific, réalisée le 2022-01-19 avec Power & Digital Infrastructure Acquisition Corp. comme déclarant légal ; Galaxy, réalisée le 2025-05-13 avec Galaxy Digital Inc. (anciennement Galaxy Digital Pubco Inc.), sans filiale avant la réorganisation comme déclarant légal ; Blue Owl, réalisée le 2021-05-19 avec Altimar Acquisition Corporation (SPAC) comme déclarant légal ; les rapports antérieurs du déclarant légal présentent une autre entité et restent hors du groupe, dont l'historique est tronqué à gauche. Autres ruptures d'historique (D-0048) : Nebius au 2024-07-12 (Yandex N.V. (activités russes cédées)) ; IREN au 2024-07-01 (rapports en IFRS (20-F, 6-K)) ; les dépôts antérieurs restent hors du groupe.
-- **Résultat principal (E.7) : discrimination possible au sens de E.7.** 56 % des issues de E.1 et E.2 au point de tête (10 %) sont indéterminées, sur 206 issues ; motifs : précondition non remplie : 44, intervalle à cheval sur le seuil : 41, historique tronqué : 14, recherche incomplète : 11, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) : 4, caviardé : 1. Issues déterminées : E.1 non étayé 82, E.1 étayé 9. E.2 seule (dépendance de revenu) : 103 issues indéterminées sur 103. Une issue « non étayé » de E.1 dit qu'aucune pièce de lien (L1 à L5) n'est trouvée sous une recherche complète au sens de E.0, non que le financement soit sans rapport avec les achats. Complète veut dire que tous les blocs du catalogue de lecture des dépôts de la paire sont lus (notes, items de 8-K, pièces annexées, Items 404, 9A et 4) ; le rapport de gestion et la description de l'activité n'en font pas partie, si bien qu'une pièce L5 qui ne serait que là échapperait à la recherche (D-0069, point 8). La découverte (§14) n'étant lue que sur les premiers rangs de son classement, les paires dont le client a encore des dépôts à lire restent indéterminées.
+- **Résultat principal (E.7) : discrimination possible au sens de E.7.** 56 % des issues de E.1 et E.2 au point de tête (10 %) sont indéterminées, sur 206 issues ; motifs : précondition non remplie : 44, intervalle à cheval sur le seuil : 41, historique tronqué : 14, recherche incomplète : 11, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) : 4, caviardé : 1. Issues déterminées : E.1 non étayé 81, E.1 étayé 10. E.2 seule (dépendance de revenu) : 103 issues indéterminées sur 103. Une issue « non étayé » de E.1 dit qu'aucune pièce de lien (L1 à L5) n'est trouvée sous une recherche complète au sens de E.0, non que le financement soit sans rapport avec les achats. Complète veut dire que tous les blocs du catalogue de lecture des dépôts de la paire sont lus (notes, items de 8-K, pièces annexées, Items 404, 9A et 4) ; le rapport de gestion et la description de l'activité n'en font pas partie, si bien qu'une pièce L5 qui ne serait que là échapperait à la recherche (D-0069, point 8). La découverte (§14) n'étant lue que sur les premiers rangs de son classement, les paires dont le client a encore des dépôts à lire restent indéterminées.
 - **Contrôles comptables, vue `as_known`** : `mismatch` 1 651, `not_testable` 1 223, `ok` 31 714, `tautological` 1 454 (un contrôle `tautological` n'est jamais compté comme réussi ; un `mismatch` est un résultat publié, avec son code d'explication, dans `controls`).
 - **Contrôles comptables, vue `revised`** : `mismatch` 2 902, `not_testable` 1 669, `ok` 31 070, `tautological` 1 454.
   Par contrôle (`mismatch` sur total, vue `as_known`) : C10 211/906, C11 103/861, C12 324/2 113, C13 0/370, C14 87/1 234, C15 146/877, C16 2/533, C1 295/15 925, C2 169/9 451, C3 221/659, C5 0/275, C6 0/1 454, C7 10/550, C8 77/209, C9 6/625.
@@ -2353,7 +2353,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 
 ### Akamai → Anthropic
 
-- Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche incomplète (une clause de la paire est caviardée) ; 5 arêtes.
+- Conclusion : **dépendance documentée** ; structure commerciale et financière ; lien documenté (L1, L5) ; 7 arêtes.
 - Statut « financé » F, politique de tête (`exposure_outstanding`) : inconnu 28 trimestres ; sensibilité `ever_financed` : inconnu 28 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-12-31 : n.d. (caviardé) ; 2022-12-31 : n.d. (caviardé) ; 2023-12-31 : n.d. (caviardé) ; 2024-12-31 : n.d. (caviardé) ; 2025-12-31 : n.d. (caviardé).
 - Contrepartie payable au client : 5 cellules indéterminées (non publié).
@@ -2569,7 +2569,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 
 ### Applied Digital → CoreWeave
 
-- Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche complète au sens de E.0 ; 18 arêtes.
+- Conclusion : **dépendance documentée** ; structure commerciale et financière ; lien documenté (L1, L5) ; 21 arêtes.
 - Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Contrepartie payable au client : 6 cellules indéterminées (non publié).
@@ -3003,13 +3003,13 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 
 ### Backblaze → CoreWeave
 
-- Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche complète au sens de E.0 ; 7 arêtes.
+- Conclusion : **dépendance documentée** ; structure commerciale et financière ; lien documenté (L5) ; 8 arêtes.
 - Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 2 trimestres, jamais documenté 26 trimestres ; sensibilité `ever_financed` : actif 2 trimestres, jamais documenté 26 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-12-31 : n.d. (précondition non remplie) ; 2022-12-31 : n.d. (précondition non remplie) ; 2023-12-31 : n.d. (précondition non remplie) ; 2024-12-31 : n.d. (précondition non remplie) ; 2025-12-31 : n.d. (précondition non remplie).
 - Contrepartie payable au client : 5 cellules indéterminées (non publié).
 - Dépendance du carnet (RPO) : 2 cellules indéterminées (non publié), 2 cellules indéterminées (client anonyme).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 25 % (1 sur 4).
-- Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — précondition non remplie ; E2 à 10 % : indéterminé — précondition non remplie ; E2 à 20 % : indéterminé — précondition non remplie ; E4 (engagement) : compatible ; E4 (paiement) : indéterminé — date manquante ; E5 : indéterminé — non publié.
+- Annexe E : E1 : étayé ; E2 à 5 % : indéterminé — précondition non remplie ; E2 à 10 % : indéterminé — précondition non remplie ; E2 à 20 % : indéterminé — précondition non remplie ; E4 (engagement) : compatible ; E4 (paiement) : indéterminé — date manquante ; E5 : indéterminé — non publié.
 
 ### Blackstone → American International Group, Inc.
 
@@ -3619,7 +3619,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 
 ### Marvell → SoftBank
 
-- Conclusion : **causalité non établie** ; structure financière seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
+- Conclusion : **causalité non établie** ; structure financière seulement ; lien documenté (L1, L5) ; 2 arêtes.
 - Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 32 trimestres ; sensibilité `ever_financed` : jamais documenté 32 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-01-30 : n.d. (précondition non remplie) ; 2022-01-29 : n.d. (précondition non remplie) ; 2023-01-28 : n.d. (précondition non remplie) ; 2024-02-03 : n.d. (précondition non remplie) ; 2025-02-01 : n.d. (précondition non remplie) ; 2026-01-31 : n.d. (précondition non remplie).
 - Contrepartie payable au client : 6 cellules indéterminées (non publié).
@@ -4731,7 +4731,7 @@ Un cycle suit les arêtes dans le sens de la ressource (financeur → financé, 
 
 | Cycle | Longueur | Concomitance (écart en trimestres) | Structure | Lien | Conclusion |
 | --- | ---: | --- | --- | --- | --- |
-| Akamai → Anthropic → Akamai | 2 | oui (0) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
+| Akamai → Anthropic → Akamai | 2 | oui (0) | commerciale et financière | documenté (L1, L5) | **dépendance documentée** |
 | AMD → Core Scientific → AMD | 2 | oui (0) | commerciale et financière | documenté (L2) | **dépendance documentée** |
 | AMD → Anthropic → AMD | 2 | oui (0) | commerciale et financière | documenté (L2, L5) | **dépendance documentée** |
 | AMD → Anthropic → Microsoft → AMD | 3 | oui (1) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
@@ -4752,7 +4752,7 @@ Un cycle suit les arêtes dans le sens de la ressource (financeur → financé, 
 | Applied Digital → MIP HPC HOLDINGS, LLC → Applied Digital | 2 | oui (0) | financière seulement | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **causalité non établie** |
 | Applied Digital → MIP VI HPC HOLDINGS, LLC → Applied Digital | 2 | oui (0) | financière seulement | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **causalité non établie** |
 | Applied Digital → SUMITOMO MITSUI BANKING CORPORATION → Applied Digital | 2 | oui (0) | financière seulement | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **causalité non établie** |
-| Applied Digital → CoreWeave → Applied Digital | 2 | oui (0) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
+| Applied Digital → CoreWeave → Applied Digital | 2 | oui (0) | commerciale et financière | documenté (L1, L5) | **dépendance documentée** |
 | Apollo → Athene Holding Ltd. → Apollo | 2 | oui (0) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
 | Apollo → Bank of America, N.A. → Apollo | 2 | oui (2) | financière seulement | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **causalité non établie** |
 | ASML → Carl Zeiss SMT GmbH → ASML | 2 | oui (0) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
@@ -4763,7 +4763,7 @@ Un cycle suit les arêtes dans le sens de la ressource (financeur → financé, 
 | Broadcom → Anthropic → Broadcom | 2 | oui (0) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
 | Broadcom → Anthropic → Alphabet → Broadcom | 3 | oui (0) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
 | Broadcom → TSMC → Anthropic → Broadcom | 3 | non (26) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
-| Backblaze → CoreWeave → Backblaze | 2 | oui (0) | commerciale et financière | non trouvé, recherche complète au sens de E.0 | **relation commerciale doublée d'un financement** |
+| Backblaze → CoreWeave → Backblaze | 2 | oui (0) | commerciale et financière | documenté (L5) | **dépendance documentée** |
 | Cerebras → OpenAI → Cerebras | 2 | oui (0) | commerciale et financière | documenté (L1) | **dépendance documentée** |
 | Cipher → BITFURY TOP HOLDCO B.V. → Cipher | 2 | oui (0) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
 | Cipher → LUMINANT ET SERVICES COMPANY LLC → Cipher | 2 | non (4) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
@@ -4853,7 +4853,7 @@ Un cycle suit les arêtes dans le sens de la ressource (financeur → financé, 
 | TSMC → Xintec Inc. → TSMC | 2 | oui (0) | commerciale et financière | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **relation commerciale doublée d'un financement** |
 | TeraWulf → Heorot Power Holdings LLC → TeraWulf | 2 | non (16) | commerciale réciproque | non trouvé, recherche incomplète (un nœud dépose hors du périmètre ou une paire du cycle reste à lire) | **achats réciproques seulement** |
 
-Décompte de E.6 (descriptif, hors de E.7) : 121 cycles ; concomitance non : causalité non établie 1, relation commerciale doublée d'un financement 4, achats réciproques seulement 1 ; concomitance oui : causalité non établie 19, relation commerciale doublée d'un financement 47, dépendance documentée 18, achats réciproques seulement 31.
+Décompte de E.6 (descriptif, hors de E.7) : 121 cycles ; concomitance non : causalité non établie 1, relation commerciale doublée d'un financement 4, achats réciproques seulement 1 ; concomitance oui : causalité non établie 19, relation commerciale doublée d'un financement 44, dépendance documentée 21, achats réciproques seulement 31.
 
 ## Circularité au sens du Bulletin BRI n° 137 (D-0086)
 
@@ -6084,7 +6084,7 @@ Pour chaque laboratoire et chaque groupe qui a une arête avec lui : les instrum
 
 ### Anthropic
 
-Partenaires : 24 ; arêtes : 346.
+Partenaires : 24 ; arêtes : 350.
 
 #### Amazon
 
@@ -6174,6 +6174,15 @@ Sans montant admissible : anthropic:csp_marketplace_fees (achat, comptabilisé, 
 | --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
 | partenaire → laboratoire | anthropic:revolving_credit_agreement | prêt ou facilité | versement, encours | 0 $ | 2026-09-30 | S-1/A 0001628280-26-068676 | Anthropic | 2 |
 
+#### Akamai
+
+7 arêtes, dont 2 à montant.
+
+| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
+| laboratoire → partenaire | akam:anthropic_msa | engagement d'achat | engagement de capacité | environ 11 600 M$ | 2026-09-18 | 8-K 0001193125-26-401048 | Akamai | 1 |
+| partenaire → laboratoire | akam:anthropic_warrant | titres ou bons remis au client | contrepartie payable au client | jusqu'à 387 051 actions | 2026-09-18 | 8-K 0001193125-26-401048 | Akamai | 1 |
+
 #### NVIDIA
 
 7 arêtes, dont 0 à montant.
@@ -6193,15 +6202,6 @@ Sans montant admissible : anthropic:micron_class_n_cpp_2026 (fonds propres, sign
 - Capacités balisées (jamais additionnées) : 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-31) ; 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-06).
 
 Sans montant admissible : terawulf:anthropic_hawesville_lease (bail de capacité, signé, 10-Q 0001083301-26-000166) ; wulf:justified_anthropic_lease (bail de capacité, signé, 10-Q 0001628280-26-071671) ; wulf:justified_landlord_guaranty (garantie, signé, 8-K 0001628280-26-069810).
-
-#### Akamai
-
-5 arêtes, dont 2 à montant.
-
-| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
-| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
-| laboratoire → partenaire | akam:anthropic_msa | engagement d'achat | engagement de capacité | environ 11 600 M$ | 2026-09-18 | 8-K 0001193125-26-401048 | Akamai | 1 |
-| partenaire → laboratoire | akam:anthropic_warrant | titres ou bons remis au client | contrepartie payable au client | jusqu'à 387 051 actions | 2026-09-18 | 8-K 0001193125-26-401048 | Akamai | 1 |
 
 #### SpaceX
 
@@ -6252,6 +6252,14 @@ Sans montant admissible : anthropic:accenture_external_review (engagement d'acha
 
 Sans montant admissible : anthropic:fluidstack_colocation_services (bail de capacité, signé, S-1 0001628280-26-067168).
 
+#### RUM Group Inc.
+
+3 arêtes, dont 1 à montant.
+
+| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
+| partenaire → laboratoire | rumg:anthropic_warrant_2026 | titres ou bons remis au client | contrepartie payable au client | jusqu'à 50 808 408 actions | 2026-09-30 | 10-Q 0001213900-26-118479 | RUM Group Inc. | 1 |
+
 #### TSMC
 
 3 arêtes, dont 0 à montant.
@@ -6279,14 +6287,6 @@ Sans montant admissible : crwv:anthropic_partnership (engagement d'achat, signé
 
 Sans montant admissible : nscale:anthropic_gpu_services_order (engagement d'achat, signé, S-1 0001193125-26-395475).
 
-#### RUM Group Inc.
-
-1 arête, dont 1 à montant.
-
-| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
-| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
-| partenaire → laboratoire | rumg:anthropic_warrant_2026 | titres ou bons remis au client | contrepartie payable au client | jusqu'à 50 808 408 actions | 2026-09-30 | 10-Q 0001213900-26-118479 | RUM Group Inc. | 1 |
-
 #### erock inc
 
 1 arête, dont 0 à montant.
@@ -6295,7 +6295,7 @@ Sans montant admissible : erock:anthropic_power_order (engagement d'achat, sign�
 
 ### OpenAI
 
-Partenaires : 8 ; arêtes : 163.
+Partenaires : 8 ; arêtes : 166.
 
 #### Cerebras
 
@@ -6311,6 +6311,20 @@ Partenaires : 8 ; arêtes : 163.
 | partenaire → laboratoire | cerebras:openai_class_n_warrant | titres ou bons remis au client | contrepartie payable au client | 3 M$ | 2026-06-30 | 10-Q 0001628280-26-056357 | Cerebras | 3 |
 | partenaire → laboratoire | cerebras:openai_class_n_warrant | titres ou bons remis au client | contrepartie payable au client | jusqu'à 33 445 026 actions | 2026-08-12 | 10-Q 0001628280-26-056357 | Cerebras | 9 |
 
+#### SoftBank
+
+34 arêtes, dont 19 à montant.
+
+| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
+| partenaire → laboratoire | sbenergy:openai_software_minimums | engagement d'achat | engagement non exécuté, non actualisé | 25 M$ (2028) | 2028-12-31 | S-1/A 0001628280-26-075026 | SoftBank | 6 |
+| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client, valeur au bilan | 2 075 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 1 |
+| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client, juste valeur | 931 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 6 |
+| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client | jusqu'à 3 991 809 actions | 2026-09-01 | S-1 0001628280-26-059639 | SoftBank | 2 |
+| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | juste valeur | environ 2 300 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 4 |
+
+Sans montant admissible : arête sans clé d'instrument (fonds propres, versé ou tiré, 8-K 0001104659-26-021050) ; sbenergy:milam_leases (bail de capacité, signé, S-1/A 0001628280-26-062846) ; sbenergy:ports_pike_leases (bail de capacité, signé, S-1/A 0001628280-26-075026).
+
 #### Microsoft
 
 31 arêtes, dont 21 à montant.
@@ -6324,20 +6338,6 @@ Partenaires : 8 ; arêtes : 163.
 | partenaire → laboratoire | msft:openai_investment | fonds propres | autre, mise en équivalence (variation de valeur) | 272 M$ | 2026-09-30 | 10-Q 0001193125-26-436133 | Microsoft | 15 |
 
 Sans montant admissible : arête sans clé d'instrument (fonds propres, versé ou tiré, 8-K 0001104659-26-021050).
-
-#### SoftBank
-
-31 arêtes, dont 19 à montant.
-
-| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
-| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
-| partenaire → laboratoire | sbenergy:openai_software_minimums | engagement d'achat | engagement non exécuté, non actualisé | 25 M$ (2028) | 2028-12-31 | S-1/A 0001628280-26-075026 | SoftBank | 6 |
-| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client, valeur au bilan | 2 075 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 1 |
-| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client, juste valeur | 931 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 6 |
-| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | contrepartie payable au client | jusqu'à 3 991 809 actions | 2026-09-01 | S-1 0001628280-26-059639 | SoftBank | 2 |
-| partenaire → laboratoire | sbenergy:openai_warrants | titres ou bons remis au client | juste valeur | environ 2 300 M$ | 2026-09-30 | S-1/A 0001628280-26-075026 | SoftBank | 4 |
-
-Sans montant admissible : arête sans clé d'instrument (fonds propres, versé ou tiré, 8-K 0001104659-26-021050) ; sbenergy:milam_leases (bail de capacité, signé, S-1/A 0001628280-26-062846) ; sbenergy:ports_pike_leases (bail de capacité, signé, S-1/A 0001628280-26-075026).
 
 #### CoreWeave
 

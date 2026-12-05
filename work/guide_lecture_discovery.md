@@ -30,6 +30,8 @@ aucun chiffre de mémoire, aucune connaissance extérieure, aucune arithmétique
     - Ce sont les maillons que la découverte doit trouver (§14, chemins).
 - **Pièce de lien (L1 à L5)** : seulement si l'extrait nomme les deux parties et lie
   financement et achats (§3.4). Elle est rare : jamais sur une simple co-mention.
+  Pour un bon ou une action remis à un client, les catégories et la forme de la ligne sont celles
+  de `guide_lecture_text.md`, « Pièce de lien d'un titre remis à un client » (D-0097).
 - **Ce qui n'est pas une relation** : un groupe cité comme concurrent, comme plateforme de
   vente ou de publicité générique, comme fournisseur de logiciels courants sans montant, ou
   dans un exemple.

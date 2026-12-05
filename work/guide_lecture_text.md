@@ -210,6 +210,22 @@ déjà rendues sur les autres blocs du même dépôt : mêmes clés d'instrument
 - Titres remis à des dirigeants, des administrateurs ou des salariés : abstention `out_of_scope_content`, sans nom
   (D-0078).
 
+**Pièce de lien d'un titre remis à un client (D-0097).** Un bon ou une action remis à un client se lit avec ce qui
+le lie aux achats. La pièce est une ligne à elle, sans montant : `customer_consideration` /
+`equity_or_warrants_to_customer`, émetteur → client, clé de l'instrument, `link_category`. Sa citation porte le lien
+et nomme les deux parties : le déposant par son nom, « the Company » ou « we » ; le client par son nom ou par un
+terme que la même pièce définit. Une phrase qui n'en nomme qu'une ne reçoit pas de catégorie.
+
+- `L5` : titres émis « in connection with », « in consideration of », « pursuant to » ou « as an inducement for »
+  l'accord commercial nommé.
+- `L1` : acquisition ou exercice qui dépend des achats, des paiements ou des engagements du client, ou du maintien
+  de l'accord. Le déclencheur se recopie mot pour mot (`trigger_description`).
+- `L2` : échéancier de tranches calé sur des quantités livrées ou mises en service. Une tranche calée sur un
+  engagement du client reste `L1`.
+- `L3` : traitement comptable publié, `stage` `recognized` : juste valeur des titres portée en réduction du revenu,
+  du prix de transaction ou du carnet, ou inscrite à un actif amorti sur le revenu du client.
+- Une ligne existante dont la citation porte déjà le lien et les deux parties reçoit seulement la catégorie.
+
 **Corps des EX-10.** Contrats entre le groupe et des établissements financiers, lus en entier,
 morceau par morceau (les lignes s'ajoutent au fichier après chaque morceau). L'instrument :
 `financing` / `loan_or_facility`, prêteurs → emprunteur, engagement total en `commitment_cap`,

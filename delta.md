@@ -1,6 +1,6 @@
 # delta.md — à lire en premier
 
-*Exécution du 2026-12-02, comparée à l'exécution précédente, dont les tables sont celles du commit 918d2b7a2232 (2026-12-02). Généré depuis les tables (D-0069, point 8).*
+*Exécution du 2026-12-02, comparée à l'exécution précédente, dont les tables sont celles du commit d7948f134aec (2026-12-02). Généré depuis les tables (D-0069, point 8).*
 
 ## Arrêt
 
@@ -18,14 +18,14 @@ Aucun arrêt (§11.4) : refus 403 de la SEC au journal : 0, réponses 429 de la 
 - Cellules de l'annexe F des groupes, par statut et motif : calculée 4 636 ; indéterminée / annuel seulement 1 232 ; indéterminée / non publié 630 ; indéterminée / terme manquant 471 ; partielle / non publié 471 ; indéterminée / concept non résolu 386 ; indéterminée / période antérieure absente 72 ; indéterminée / non collecté 51 ; indéterminée / frontière de retraitement 9 ; indéterminée / dénominateur négatif ou nul 2.
 - Cellules de F11 à F16 des véhicules BDC (D-0045, D-0047), par statut et motif : indéterminée / non balisé 4 083 ; calculée 4 068 ; indéterminée / période antérieure absente 1 580 ; indéterminée / période non écoulée à la date de coupure 90 ; indéterminée / non publié 26.
 - Paires à financement documenté (F active au moins un trimestre) : 104 — Amazon → Anthropic, Amazon → OpenAI, Applied Digital → Base Electron Corp., Applied Digital → Base Electron, Inc., Apollo → AMAPS 1, LLC, Apollo → AMAPS 2, LLC, Apollo → AMAPS 3, LLC, Apollo → AMAPS 4, LLC, Apollo → AMAPS 5, LLC, Apollo → AMAPS 6, LLC, Apollo → AP Alkaios (Luxembourg) S.à.r.l., Apollo → AP Aristotle Holdings LLC, Apollo → AP Falcon Holdings, LLC, Apollo → AP Grange Holdings, LLC, Apollo → AP Tundra Holdings LLC, Apollo → Apollo Rose II (B), L.P., Apollo → AT&T Inc., Apollo → Athene Holding Ltd., Apollo → Athora Holding Ltd., Apollo → Atlas Secured Advance Funding L.P., Apollo → Atlas Securitized Products Funding 1, L.P., Apollo → Atlas Securitized Products Holdings L.P., Apollo → Bank of America, N.A., Apollo → Big Sky Funding LLC, Apollo → Catalina Holdings (Bermuda) Ltd., Apollo → Fox Hedge L.P., Apollo → LeasePlan USA, Inc., Apollo → MORGAN STANLEY, Apollo → PARAMOUNT SKYDANCE CORP, Apollo → PK AirFinance, Apollo → Skylign Aviation Holdings, LP, Apollo → Stonepeak Wallaby I Holdings LP, Apollo → SVF II Finco Cayman L.P., Apollo → VA Capital Company LLC, Apollo → Venerable Holdings, Inc., Apollo → Warehouse Halifax Funding, L.P., Apollo → Wheels Inc., Apollo → Électricité de France SA, Apollo → SoftBank, ASML → Carl Zeiss SMT GmbH, ASML → Carl Zeiss SMT Holding GmbH & Co. KG, ASML → Mistral AI, Broadcom → Silicon Manufacturing Partners Pte. Ltd., Backblaze → CoreWeave, Blackstone → American International Group, Inc., Blackstone → Corebridge Financial, Inc., Blackstone → Pátria Investimentos Ltda, Blackstone → Pátria Investments Limited, Cerebras → Amazon, Cerebras → OpenAI, Core Scientific → AMD, CoreWeave → MAIV, CoreWeave → OpenAI, Galaxy → Candy Digital Inc., Alphabet → Cipher, Alphabet → ADT INC., Alphabet → CME GROUP INC., Alphabet → PLANET LABS PBC, Alphabet → TEMPUS AI, INC., Alphabet → Anthropic, Alphabet → SpaceX, Intel → Altera Corporation, Intel → Beijing Unisoc Technology Ltd., Intel → McAfee Corp., Intel → Micron, Meta → Jio Platforms Limited, Microsoft → GENERAL MOTORS CO, Microsoft → OpenAI, NVIDIA → COHERENT CORP., NVIDIA → NOKIA CORP, NVIDIA → SYNOPSYS INC, NVIDIA → CoreWeave, NVIDIA → Intel, NVIDIA → Marvell, NVIDIA → Nebius, Oracle → Ampere Computing Holdings LLC, Oracle → Ampere Computing LLC, Oracle → Screening Room Media, Inc., Oracle → TikTok USDS Joint Venture LLC, Blue Owl → Blue Owl Real Estate Net Lease Trust, Riot → Bitfarms Ltd., Riot → Coinsquare Ltd., Riot → goNumerical Ltd., Riot → Mogo Inc., Riot → TessPay Inc., Riot → Verady, Inc., Riot → Verady, LLC, SK hynix → BCPE Pangea Cayman2, Ltd., SK hynix → BCPE Pangea Intermediate Holdings Cayman, L.P., SK hynix → HITECH Semiconductor (Wuxi) Co., Ltd., SK hynix → SiFive, Inc., SK hynix → SK China Company Limited, SK hynix → SK hynix system ic (Wuxi) Co., Ltd., SK hynix → SK South East Asia Investment Pte. Ltd., SK hynix → Specialized Investment-type Private Equity Investment Trust For Growth Of Semiconductor, SK hynix → Specialized Investment-type Private Equity Investment Trust For Win-win System Semiconductor, SK hynix → Wuxi xinfa IC industry park., Ltd, Supermicro → Ampera Inc., SpaceX → The Boring Company, TSMC → Global Unichip Corporation, TSMC → Mutual-Pak Technology Co., Ltd., TSMC → Systems on Silicon Manufacturing Company Pte Ltd., TSMC → Vanguard International Semiconductor Corporation, TSMC → Xintec Inc..
-- Arêtes de montant : commercial 3 296, credit_support 118, customer_consideration 125, financing 2 021 ; arêtes de relation : 3 567.
+- Arêtes de montant : commercial 3 296, credit_support 118, customer_consideration 125, financing 2 021 ; arêtes de relation : 3 579.
 - Revenu attribué par chaque fournisseur à des clients nommés, dernier exercice (le texte autour des faits de concentration est lu : l'anonymat est celui des pièces), et part des clients anonymes : Akamai (exercice clos le 2025-12-31) : nommés n.d. (terme manquant), anonymes d'au moins 10 % n.d. (terme manquant) ; AMD (exercice clos le 2025-12-27) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Amazon (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Applied Digital (exercice clos le 2026-05-31) : nommés 0,0 %, anonymes d'au moins 10 % 96,0 % [94,0 % ; 98,0 %] ; Apollo (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; ASML (exercice clos le 2025-12-31) : nommés 61,2 %, anonymes d'au moins 10 % 0,0 % ; Broadcom (exercice clos le 2025-11-02) : nommés 0,0 %, anonymes d'au moins 10 % 32,0 % [31,5 % ; 32,5 %] ; Backblaze (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Blackstone (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Cerebras (exercice clos le 2025-12-31) : nommés n.d. (terme manquant), anonymes d'au moins 10 % n.d. (terme manquant) ; Cipher (exercice clos le 2025-12-31) : nommés 70,0 %, anonymes d'au moins 10 % 0,0 % ; Core Scientific (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; CoreWeave (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 67,0 % [66,5 % ; 67,5 %] ; Dell (exercice clos le 2026-01-30) : nommés 0,0 %, anonymes d'au moins 10 % 12,0 % [11,5 % ; 12,5 %] ; Galaxy (exercice clos le 2025-12-31) : nommés 38,0 %, anonymes d'au moins 10 % 0,0 % ; Alphabet (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Hut 8 (exercice clos le 2025-12-31) : nommés n.d. (terme manquant), anonymes d'au moins 10 % n.d. (terme manquant) ; Intel (exercice clos le 2025-12-27) : nommés 43,0 %, anonymes d'au moins 10 % 43,0 % [42,5 % ; 43,5 %] ; IREN (exercice clos le 2026-06-30) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Anthropic (exercice clos le 2025-12-31) : nommés n.d. (terme manquant), anonymes d'au moins 10 % n.d. (terme manquant) ; Meta (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Marvell (exercice clos le 2026-01-31) : nommés 0,0 %, anonymes d'au moins 10 % 51,0 % [50,0 % ; 52,0 %] ; Microsoft (exercice clos le 2026-06-30) : nommés 7,3 %, anonymes d'au moins 10 % 0,0 % ; Micron (exercice clos le 2026-09-03) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Nebius (exercice clos le 2025-12-31) : nommés 40,0 %, anonymes d'au moins 10 % 0,0 % ; NVIDIA (exercice clos le 2026-01-25) : nommés 0,0 %, anonymes d'au moins 10 % 36,0 % [35,0 % ; 37,0 %] ; Oracle (exercice clos le 2026-05-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Blue Owl (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; Riot (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; SK hynix (exercice clos le 2025-12-31) : nommés n.d. (terme manquant), anonymes d'au moins 10 % n.d. (terme manquant) ; Supermicro (exercice clos le 2026-06-30) : nommés 0,2 %, anonymes d'au moins 10 % 28,1 % [28,0 % ; 28,2 %] ; SpaceX (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; TSMC (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 % ; TeraWulf (exercice clos le 2025-12-31) : nommés 0,0 %, anonymes d'au moins 10 % 0,0 %.
 - Cellules de la question 4, par statut et motif : calculée 20 773 ; indéterminée / historique tronqué 9 313 ; indéterminée / concept non résolu 2 576 ; indéterminée / non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) 1 750 ; indéterminée / précondition non remplie 1 718 ; indéterminée / non publié 1 435 ; indéterminée / recherche incomplète 1 057 ; bornée 825 ; indéterminée / client anonyme 557 ; indéterminée / caviardé 490 ; indéterminée / terme manquant 174.
 - Requêtes : 85 026 au journal, dont 84 163 réussies, 346 511 Mo reçus ; de 2026-10-07T10:56:41.445+00:00 à 2026-12-02T12:57:18.335+00:00.
 - Blocs lus : 12 957 sur 13 336 clés de contenu ; par item de 8-K : 1.01 485, 1.02 50, 2.01 38, 2.03 146, 3.02 126, 3.03 37, 8.01 847 ; pièces arrêtées à leur en-tête : EX-4 379.
 - Lignes rejetées par la validation : 0.
 - Doublons de clé primaire écartés à l'assemblage : `entities` 1 (collisions : 1), `exclusions` 2 (collisions : 0), `measures` 712 (collisions : 249).
-- Durée de l'assemblage : 729 s ; lecture : voir le journal ci-dessus.
+- Durée de l'assemblage : 600 s ; lecture : voir le journal ci-dessus.
 
 ## Rendement du bloc lender (§14)
 
@@ -36,8 +36,8 @@ Aucun arrêt (§11.4) : refus 403 de la SEC au journal : 0, réponses 429 de la 
 ## Rendement du bloc text (§14)
 
 - Blocs lus : 4 864 sur 4 864 (56,8 sur 56,8 millions de caractères) ; par type : paragraphes sur les clients 103/103 ; notes d'investissements 697/697 ; 8-K item 2.01 38/38 ; 8-K item 2.03 146/146 ; 8-K item 3.02 126/126 ; notes de dette 771/771 ; notes de baux 489/489 ; notes d'engagements 764/764 ; immobilisations et estimations 1 068/1 068 ; notes de revenu 470/470 ; corps d'EX-10 192/192. Aucun bloc du catalogue ne reste à lire.
-- Lignes rendues dans les passes du bloc : 23 071 observations, 5 975 abstentions motivées, 0 rejetées par la validation.
-- Arêtes établies par une ligne du bloc : commercial (montant) 2 977, commercial (relation) 425, credit_support (montant) 93, credit_support (relation) 337, customer_consideration (montant) 41, customer_consideration (relation) 6, financing (montant) 1 749, financing (relation) 2 215.
+- Lignes rendues dans les passes du bloc : 23 082 observations, 5 975 abstentions motivées, 0 rejetées par la validation.
+- Arêtes établies par une ligne du bloc : commercial (montant) 2 977, commercial (relation) 425, credit_support (montant) 93, credit_support (relation) 337, customer_consideration (montant) 41, customer_consideration (relation) 17, financing (montant) 1 749, financing (relation) 2 215.
 - Cellules de rang 1, avant l'ouverture → maintenant : total 15 766 → 80 882 ; calculée 6 322 → 43 813 ; bornée 161 → 825 ; partielle 794 → 293 ; indéterminée 8 489 → 35 951 ; motif « non traité » 3 394 → 1 750. Le total peut changer : une ligne lue ouvre parfois des cellules nouvelles (une paire, un instrument).
 - Événements de l'annexe F : 33 → 528 ; issues de paire indéterminées (E.1 et E.2) : 11 sur 12 → 115 sur 206.
 - Statut « financé » (trimestres-paires, vue `as_known`, politique `exposure_outstanding`) : jamais documenté 3 667, inconnu / historique tronqué 2 138, actif 1 001, inconnu / non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) 403, inconnu / recherche incomplète 257, échu 231, inconnu / caviardé 112. « Jamais documenté » veut dire qu'aucune pièce lue n'établit F, sous une recherche complète au sens de E.0 : tout le texte du fournisseur et, s'il dépose, du client est lu ; un client qui peut déposer hors du périmètre laisse la recherche incomplète tant que ses dépôts qui nomment le fournisseur ne sont pas tous lus (découverte, §14, D-0037).
@@ -53,9 +53,9 @@ Aucun arrêt (§11.4) : refus 403 de la SEC au journal : 0, réponses 429 de la 
 - Sources : 48 archives des Notes Data Sets scannées sur 48 de la période ; 564 requêtes de recherche plein texte consignées (EX-10 et Form D).
 - Candidats (déposants qui nomment un groupe) : 3 094, par meilleure classe de mention : contract 2 052, related_party 32, note 587, form_d 423.
 - File de lecture : 19 122 unités (notes et en-têtes d'EX-10) ; lues : 1 390 blocs de 159 déposants, ceux des premiers candidats du classement. Le reste est exclu, motif « non traité » (`not_processed`), unité par unité dans `exclusions`.
-- Lignes rendues : 1 919 observations, 1 018 abstentions motivées, 0 rejetées par la validation.
-- Arêtes établies par une ligne de la découverte : commercial (montant) 191, commercial (relation) 141, credit_support (montant) 23, credit_support (relation) 33, customer_consideration (montant) 77, customer_consideration (relation) 15, financing (montant) 214, financing (relation) 256.
-- Lignes à catégorie de lien (L1 à L5, §3.4) dans les blocs de la découverte : L1 18, L2 7, L3 8, L5 10. Pièces d'une paire (S, C) : 22 ; leurs parties sont le fournisseur S et le client C, et l'extrait les nomme tous deux (D-0039). Les autres lignes ne comptent pour aucune paire.
+- Lignes rendues : 1 920 observations, 1 018 abstentions motivées, 0 rejetées par la validation.
+- Arêtes établies par une ligne de la découverte : commercial (montant) 191, commercial (relation) 141, credit_support (montant) 23, credit_support (relation) 33, customer_consideration (montant) 77, customer_consideration (relation) 16, financing (montant) 214, financing (relation) 256.
+- Lignes à catégorie de lien (L1 à L5, §3.4) dans les blocs de la découverte : L1 18, L2 7, L3 10, L5 10. Pièces d'une paire (S, C) : 22 ; leurs parties sont le fournisseur S et le client C, et l'extrait les nomme tous deux (D-0039). Les autres lignes ne comptent pour aucune paire.
 - Unités de la file encore à lire : 18 034.
 - Piste des non-déposants (Fluidstack, Lambda, Nscale, Samsung, SoftBank, D-0044) : 48 archives scannées sur 48 avec le lexique de la piste ; 729 EX-10 vérifiés ; 388 candidats ; 4 137 unités, dont 460 retenues (co-mention R1 349, montant documenté R2 111), 777 blocs lus, 157 au-delà du plafond, 3 673 hors de la règle (exclues, motif « non traité »).
   Lignes rendues : 1 027 observations, 643 abstentions motivées.
@@ -63,20 +63,20 @@ Aucun arrêt (§11.4) : refus 403 de la SEC au journal : 0, réponses 429 de la 
   Arêtes de Lambda : 9, dont 8 avec un groupe ou un laboratoire ; les autres vont à des contreparties propres (§10.2).
   Arêtes de Nscale : 129, dont 29 avec un groupe ou un laboratoire ; les autres vont à des contreparties propres (§10.2).
   Arêtes de Samsung : 23, dont 0 avec un groupe ou un laboratoire ; les autres vont à des contreparties propres (§10.2).
-  Arêtes de SoftBank : 315, dont 118 avec un groupe ou un laboratoire ; les autres vont à des contreparties propres (§10.2).
+  Arêtes de SoftBank : 319, dont 122 avec un groupe ou un laboratoire ; les autres vont à des contreparties propres (§10.2).
 - Paires à financement documenté (F active au moins un trimestre) : 12 → 104.
-- Annexe E, issues de E.1 et E.2 au point de tête (10 %), avant l'ouverture → maintenant : indéterminées 13 sur 24 → 115 sur 206 ; E.7 : discrimination possible → discrimination possible. Issues de E.1 (lien documenté, paires où F est active) : indéterminé 12, non étayé 82, étayé 9. Une issue « non étayé » suppose la recherche complète des deux côtés (E.0) : la découverte la rend possible quand le client ne dépose pas, n'a aucun rapport périodique dans la fenêtre allongée, ou que toutes ses unités qui nomment le fournisseur sont lues (D-0037).
+- Annexe E, issues de E.1 et E.2 au point de tête (10 %), avant l'ouverture → maintenant : indéterminées 13 sur 24 → 115 sur 206 ; E.7 : discrimination possible → discrimination possible. Issues de E.1 (lien documenté, paires où F est active) : indéterminé 12, non étayé 81, étayé 10. Une issue « non étayé » suppose la recherche complète des deux côtés (E.0) : la découverte la rend possible quand le client ne dépose pas, n'a aucun rapport périodique dans la fenêtre allongée, ou que toutes ses unités qui nomment le fournisseur sont lues (D-0037).
 
 ## Rendement du bloc paths (§14)
 
 - Cycles orientés entre groupes : 121, dont longueur 2 : 105, longueur 3 : 16.
-- Par concomitance et conclusion : non / causalité non établie 1 ; non / relation commerciale doublée d'un financement 4 ; non / achats réciproques seulement 1 ; oui / causalité non établie 19 ; oui / relation commerciale doublée d'un financement 47 ; oui / dépendance documentée 18 ; oui / achats réciproques seulement 31.
+- Par concomitance et conclusion : non / causalité non établie 1 ; non / relation commerciale doublée d'un financement 4 ; non / achats réciproques seulement 1 ; oui / causalité non établie 19 ; oui / relation commerciale doublée d'un financement 44 ; oui / dépendance documentée 21 ; oui / achats réciproques seulement 31.
 - E.6 n'est plus « non traité » : chaque fournisseur porte le décompte des cycles qui passent par lui.
 
 ## Rendement du bloc foreign (§14)
 
 - Blocs de formulaires étrangers lus : 1 114 ; 1 321 observations, 806 abstentions.
-- Lignes par cadre comptable de leur pièce : aucun 13 282, ifrs 1 043, us_gaap 19 482.
+- Lignes par cadre comptable de leur pièce : aucun 13 294, ifrs 1 043, us_gaap 19 482.
 
 ## Rendement du bloc form_d (§14)
 
@@ -86,11 +86,12 @@ Aucun arrêt (§11.4) : refus 403 de la SEC au journal : 0, réponses 429 de la 
 
 ## Exclusions nouvelles, par motif
 
-- `pending_entity` : +0, −1
+- Aucune.
 
 ## Décisions et variantes nouvelles
 
-- D-0095 — L'item 3.02 des 8-K entre dans le bloc `text`. Règles fixées avant tout code, tout tirage et toute lecture.
+- D-0096 — Branche par défaut du dépôt : celle de la dernière session ; l'ancienne branche est supprimée.
+- D-0097 — Revue des pièces de lien des titres remis à des clients. Règles fixées avant toute relecture.
 
 ## Critères des annexes E et F
 
@@ -102,7 +103,7 @@ Modifiés : annex_f
 
 ## Dépôts nouveaux
 
-Dépôts lus pour la première fois : 8-K 37, 8-K/A 4.
+Aucun.
 
 ## Valeurs changées pour des périodes déjà publiées
 
@@ -110,25 +111,18 @@ Cellules de même clé dont la valeur, le statut ou le motif a changé, puis cel
 
 | Mesure | Valeur changée | Statut ou motif changé | Apparues | Disparues |
 | --- | ---: | ---: | ---: | ---: |
-| `financed_status` | 4 | 4 | 124 | 0 |
-| `documented_pair_coverage` | 2 | 0 | 4 | 0 |
-| `fcf_after_counterparty_financing` | 2 | 0 | 0 | 0 |
-| `annex_e_outcome` | 1 | 0 | 9 | 0 |
-| `documented_path` | 1 | 0 | 0 | 0 |
-| `relationship_conclusion` | 1 | 0 | 1 | 0 |
-| `contract_coverage` | 0 | 0 | 1 | 0 |
-| `counterparty_exposure` | 0 | 0 | 1 | 0 |
-| `documented_backlog_dependency` | 0 | 0 | 12 | 0 |
-| `documented_revenue_dependency` | 0 | 0 | 12 | 0 |
-| `exposure_matrix` | 0 | 0 | 6 | 0 |
-| `investment_relationship_type` | 0 | 0 | 1 | 0 |
+| `documented_path` | 3 | 0 | 0 | 0 |
+| `relationship_conclusion` | 3 | 0 | 0 | 0 |
+| `annex_e_outcome` | 1 | 0 | 0 | 0 |
+| `exposure_matrix` | 0 | 0 | 1 | 1 |
+| `lab_contract_clause` | 0 | 0 | 15 | 15 |
 
 Même identité de fait, valeurs différentes selon le dépôt (C4), publiées sans écrasement ; la cause de révision (`recast_cause`) se lit au cas par cas dans `controls` : Akamai 35, AMD 21, Amazon 53, Applied Digital 114, Apollo 88, ASML 7, Broadcom 22, Backblaze 12, Blackstone 1, Cipher 49, Core Scientific 98, CoreWeave 7, Dell 286, Galaxy 4, Alphabet 21, Hut 8 7, Intel 45, Meta 12, Marvell 15, Microsoft 1, Micron 1, Nebius 23, NVIDIA 34, Oracle 52, Blue Owl 7, Riot 113, Supermicro 162, TSMC 17, TeraWulf 21.
 
 ## Arêtes nouvelles
 
-- Apparues : customer_consideration/amount 2, customer_consideration/relation 1, financing/amount 7, financing/relation 10.
-- Disparues : aucune.
+- Apparues : commercial/amount 6, commercial/relation 3, credit_support/relation 3, customer_consideration/amount 19, customer_consideration/relation 13.
+- Disparues : commercial/amount 6, commercial/relation 3, credit_support/relation 3, customer_consideration/amount 19, customer_consideration/relation 1.
 
 ## Contrôles qui ont basculé
 
@@ -148,5 +142,5 @@ Relations candidates par paire du registre : na01 0, na02 0, na03 255, na04 0, n
 
 ## Changements dus à une nouvelle passe de lecture ou au code
 
-Lecture : 142 lignes d'observation nouvelles, dans 126 blocs, et 0 disparues. Code : les décisions nouvelles ci-dessus disent ce qui a changé.
+Lecture : 61 lignes d'observation nouvelles, dans 10 blocs, et 49 disparues. Code : les décisions nouvelles ci-dessus disent ce qui a changé.
 
