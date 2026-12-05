@@ -226,6 +226,32 @@ terme que la même pièce définit. Une phrase qui n'en nomme qu'une ne reçoit 
   du prix de transaction ou du carnet, ou inscrite à un actif amorti sur le revenu du client.
 - Une ligne existante dont la citation porte déjà le lien et les deux parties reçoit seulement la catégorie.
 
+**Toute pièce de lien (D-0098).** La même règle vaut pour toutes les familles : prêt, billet, engagement d'investir,
+crédits, engagement d'achat. Une catégorie ne se pose que sur une ligne dont la citation seule, mot pour mot :
+
+- nomme les deux parties. Un nom compte aussi dans la désignation d'un instrument, d'un contrat ou d'un produit
+  (« the Amazon warrants », « Google Cloud Master Agreement »). Le déposant se nomme encore par « the Company »,
+  « we », « our » ou « us » ; l'autre partie par un terme que le même document définit avec son nom. « the
+  Warrants » ne nomme personne ;
+- désigne les deux choses liées : le financement ou la contrepartie d'un côté, les achats de l'autre ;
+- écrit la relation entre les deux. Ni le déclencheur, ni la note, ni la phrase voisine n'y suppléent ; une
+  coïncidence de date (« concurrent with ») n'est pas une relation.
+
+Ce qui en découle :
+
+- Une ligne d'émission ou un engagement d'achat dont le lien se lit ailleurs ne reçoit pas de catégorie. Le lien se
+  relève par une ligne à elle, sans montant : le passage le plus court qui passe le test, en phrases entières et
+  contiguës, depuis la phrase qui nomme la partie manquante. Il peut dépasser la longueur habituelle d'une
+  citation.
+- `L2` seulement si la citation écrit les tranches et ce sur quoi elles se calent ; sinon `L1`.
+- Pas de pièce si les achats sont faits à des tiers, ni si l'accord n'est désigné que par un terme dont la
+  définition est caviardée et que rien d'autre n'éclaire dans le document.
+- Le calcul relit la citation (§3.4) : il reconnaît les noms du registre, l'auto-désignation du déposant et les
+  termes définis du document, mais ni « Holder » ni « Warrantholder ». Une partie désignée par un tel terme se
+  cherche dans la phrase qui la nomme.
+- Une pièce de type `signing` porte en `event_date` la date d'émission ou de signature de son instrument, quand le
+  bloc l'écrit au jour près.
+
 **Corps des EX-10.** Contrats entre le groupe et des établissements financiers, lus en entier,
 morceau par morceau (les lignes s'ajoutent au fichier après chaque morceau). L'instrument :
 `financing` / `loan_or_facility`, prêteurs → emprunteur, engagement total en `commitment_cap`,

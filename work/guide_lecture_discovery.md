@@ -32,6 +32,8 @@ aucun chiffre de mémoire, aucune connaissance extérieure, aucune arithmétique
   financement et achats (§3.4). Elle est rare : jamais sur une simple co-mention.
   Pour un bon ou une action remis à un client, les catégories et la forme de la ligne sont celles
   de `guide_lecture_text.md`, « Pièce de lien d'un titre remis à un client » (D-0097).
+  Pour toute autre famille, le test de la citation est le même : `guide_lecture_text.md`, « Toute pièce de lien »
+  (D-0098).
 - **Ce qui n'est pas une relation** : un groupe cité comme concurrent, comme plateforme de
   vente ou de publicité générique, comme fournisseur de logiciels courants sans montant, ou
   dans un exemple.

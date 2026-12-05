@@ -111,9 +111,7 @@ class LoadedTables(unittest.TestCase):
             self.assertTrue(all(k.split("/")[1] == PASS for k in fl["link_pieces"]), (s, c))
             p = self.paths[self.paths["breakdown_key"] == f"{s}>{c}"]
             self.assertEqual(list(p["value_text"]), ["documented_dependency"], (s, c))
-        self.assertEqual(self.rc["value_text"].value_counts().to_dict(),
-                         {"causality_not_established": 182, "reciprocal_commercial_only": 49, "commercial_with_financing": 24,
-                          "documented_dependency": 20})
+        # le décompte des conclusions est figé par la décision la plus récente (tests/test_d0098.py)
 
     def test_a_link_without_a_commercial_edge_changes_no_conclusion(self):
         v, fl = self.conclusion("MRVL", "NF:SOFTBANK")
@@ -126,17 +124,13 @@ class LoadedTables(unittest.TestCase):
         self.assertNotIn(("AKAM", "LAB:ANTHROPIC"), e1)
         self.assertNotIn(("APLD", "CRWV"), e1)
 
-    def test_earlier_categories_are_kept(self):
-        # règle b : pas de reclassement, y compris pour les lignes de D-0095
-        keep = self.obs[self.obs["link_category"].notna() & (self.obs["pass_id"] != PASS)]
-        self.assertEqual(keep["link_category"].value_counts().to_dict(), {"L1": 26, "L5": 19, "L2": 18, "L3": 9})
-        corz = self.obs[self.obs["content_key"].str.startswith("13434f15f21f") & self.obs["link_category"].notna()]
-        self.assertEqual(list(corz["link_category"]), ["L2"])
-        akam = self.obs[self.obs["content_key"].str.startswith("4e4ad2b1a230") & self.obs["link_category"].notna()]
-        self.assertEqual(list(akam["link_category"]), ["L5"])
+    def test_the_pieces_of_the_review_keep_their_category(self):
+        # règle b : la revue ne reclasse rien. Les pièces classées avant elle sont rejugées par D-0098, qui laisse
+        # les 14 de cette passe telles quelles (tests/test_d0098.py)
+        mine = self.obs[self.obs["link_category"].notna() & (self.obs["pass_id"] == PASS)]
+        self.assertEqual(mine["link_category"].value_counts().to_dict(), {"L5": 6, "L1": 5, "L3": 2, "L2": 1})
         _, fl = self.conclusion("AKAM", "LAB:ANTHROPIC")
         self.assertFalse(any(k.startswith("4e4ad2b1a230") for k in fl["link_pieces"]))       # extrait qui ne nomme qu'Anthropic
-
 
 
 class Documents(unittest.TestCase):

@@ -133,7 +133,8 @@ class LoadedTables(unittest.TestCase):
         keys = (ROOT / "work" / "lists" / "d0095_302.txt").read_text().split()
         self.assertEqual(len(keys), 126)
         self.assertEqual(set(self.obs["content_key"]), set(keys))
-        self.assertEqual(self.obs["kind"].value_counts().to_dict(), {"abstention": 97, "observation": 45})
+        # 45 lignes lues, et la pièce de lien replacée dans l'item de Core Scientific (D-0098)
+        self.assertEqual(self.obs["kind"].value_counts().to_dict(), {"abstention": 97, "observation": 46})
         self.assertEqual(self.obs[self.obs["kind"] == "abstention"]["abstention_reason"].value_counts().to_dict(),
                          {"duplicate_of_other_block": 71, "out_of_scope_content": 20, "no_named_counterparty": 3,
                           "boilerplate_no_event": 2, "no_relevant_content": 1})
@@ -155,8 +156,9 @@ class LoadedTables(unittest.TestCase):
 
     def test_the_warrant_of_core_scientific_names_amd_and_its_tranches(self):
         rows = self._lines(CORE_SCIENTIFIC)
-        issue = rows[rows["link_category"] == "L2"]
-        self.assertEqual(len(issue), 1)
+        # la ligne d'émission écrit « in connection with its entry into the Leases » : L5, et non plus L2 (D-0098)
+        issue = rows[rows["event_type"].eq("signing") & rows["amount"].notna()]
+        self.assertEqual(list(issue["link_category"]), ["L5"])
         r = issue.iloc[0]
         self.assertEqual((r["counterparty_name"], r["family"], float(r["amount"]), r["unit"], r["amount_qualifier"]),
                          ("Advanced Micro Devices, Inc.", "customer_consideration", 30_000_000.0, "shares", "up_to"))
@@ -166,7 +168,8 @@ class LoadedTables(unittest.TestCase):
 
     def test_the_statement_of_akamai_names_only_anthropic(self):
         r = self._lines(AKAMAI).iloc[0]
-        self.assertEqual((r["link_category"], r["instrument_key"]), ("L5", "akam:anthropic_warrant"))
+        self.assertEqual(r["instrument_key"], "akam:anthropic_warrant")
+        self.assertTrue(pd.isna(r["link_category"]))        # un extrait à une seule partie ne porte pas de catégorie (D-0098)
         self.assertIn("in consideration of Anthropic's entry into Project Plan 3", r["quote"])
         self.assertNotIn("Company", r["quote"])
 
