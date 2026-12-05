@@ -6421,3 +6421,51 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - six pièces sont descriptives, leur instrument n'appartenant à aucune paire publiée : SB Energy → OpenAI (3), RUM Group → Anthropic (2), Plug Power → Amazon (1). Les deux de Marvell → Arm comptent pour leur paire sans en changer la conclusion, aucun achat n'y étant relevé.
 
   (8) Où en est le travail : le modèle est à l'as_of du 2026-12-02, tables de ce commit. Restent à l'utilisateur : relire sous la règle c les pièces déjà classées, AMD → Meta d'abord, ou les confier à l'audit indépendant (D-0069, point 10) ; et un dépôt privé pour `cache/`, remis à plus tard.
+
+- **D-0098 — Relecture des pièces de lien déjà classées, sous la règle de D-0097. Règles fixées avant toute relecture.**
+  (1) Origine : demande de l'utilisateur, le 2026-12-05 (« Ok relis les pièces anciennes sous la même règle »), en réponse à la limite relevée par D-0097 (point 7) : les pièces classées avant la revue n'y étaient pas rejugées, et AMD → Meta repose sur deux lignes dont l'extrait n'écrit pas le lien. La demande lève la réserve de D-0069 (point 10), qui laissait ces pièces à un audit indépendant : le lecteur les rejuge ici, sous une règle écrite.
+  - Relecture par l'exécutant seul, sans sous-agent. L'as_of reste le 2026-12-02 : aucune requête à la SEC, aucun bloc nouveau. Ni groupe, ni critère des annexes E et F, ni seuil, ni code ne change.
+
+  (2) Constat, sans texte de bloc relu (2026-12-05, sur les tables du commit `8482423`) :
+  - 86 lignes portent une catégorie de lien. 14 viennent de la passe de D-0097, classées sous sa règle c. Les 72 autres sont les pièces anciennes : L1 26, L5 19, L2 18, L3 9 ; 38 contreparties au client, 22 financements, 12 lignes commerciales ; 39 instruments, 21 déposants, 49 blocs.
+  - Ce qu'elles servent : 39 comptent pour une paire publiée, 7 pour un cycle ou l'annexe E seulement, 26 pour rien, le calcul les écartant déjà (extrait qui ne nomme pas les deux parties, ou émetteur hors de toute paire).
+  - Conclusions en jeu : 17 des 20 dépendances documentées ne reposent que sur des pièces anciennes ; les trois autres viennent de D-0097. Huit tiennent à une seule ligne : Amazon → Rivian, Broadcom → Anthropic, Core Scientific → AMD, CoreWeave → OpenAI, Google → AST SpaceMobile, Google → Anthropic, Marvell → Google, NVIDIA → OpenAI. AMD → Meta tient à deux lignes du même bloc.
+  - Les 72 extraits, lus tels qu'ils sont chargés, montrent trois défauts :
+    - une ligne d'émission ou un engagement d'achat, dont le lien se lit dans le déclencheur ou dans la phrase voisine (AMD → Meta, AMD → OpenAI, Marvell → Amazon) ;
+    - une clause qui ne nomme qu'une partie : l'annulation d'un bon à la résiliation du contrat « by the Company », les tranches du bon de Cerebras, la réduction du revenu d'Astera Labs ;
+    - une catégorie qui n'est pas celle du lien écrit : Core Scientific est classé L2 pour des tranches lues dans le déclencheur, quand l'extrait écrit « in connection with its entry into the Leases ».
+
+  (3) Règles :
+  - a. Périmètre : les 72 lignes anciennes, qu'elles comptent ou non. Les 14 pièces de D-0097 ne sont pas rejugées. Aucun bloc non lu ne s'ouvre, aucune pièce arrêtée à son en-tête n'est rouverte.
+  - b. Le test est la règle c de D-0097, étendue à toutes les familles. Une pièce est un extrait qui porte lui-même le lien. La citation seule, mot pour mot :
+    - nomme les deux parties de la ligne : par leur nom, par « the Company », « we », « our » ou « us » pour le déposant, ou par un terme que le même document définit avec le nom (D-0039, D-0078) ;
+    - désigne les deux choses liées : d'un côté le financement ou la contrepartie (titres, bon, prêt, billet, engagement d'investir, crédits), de l'autre les achats (accord commercial, fourniture, capacité, livraisons, paiements du client). Chacune peut l'être par un terme que le même document définit, ou par un renvoi exprès à un passage du même document ; le lecteur vérifie alors dans le document ce que le terme recouvre, et le consigne ;
+    - écrit la relation entre les deux. Ni le déclencheur, résumé ou recopié, ni la note, ni la phrase voisine n'y suppléent. Une simple coïncidence de date (« concurrent with ») n'est pas une relation.
+  - c. Trois issues, ligne par ligne :
+    - maintenue : l'extrait passe le test et écrit le lien de sa catégorie. Rien ne change ;
+    - reclassée : l'extrait passe le test mais n'écrit pas le lien de sa catégorie ; il en écrit un autre, dont la ligne prend la catégorie. S'il écrit aussi le lien de sa catégorie, celle-ci reste : dans le doute, l'ancienne ;
+    - déclassée : l'extrait ne passe pas le test. La ligne perd sa catégorie, et rien d'autre.
+  - d. Catégories (§3.4), selon l'usage de D-0097, pour toutes les familles :
+    - L5 : le texte dit le financement ou la contrepartie accordé, émis ou convenu « in connection with », « in consideration of », « pursuant to » ou « as an inducement for » un accord commercial avec l'autre partie, ou règle l'un par l'autre (un billet compensé contre des sommes commerciales) ;
+    - L1 : une clause d'emploi des fonds qui les destine aux achats faits à l'autre partie, ou aux moyens de lui livrer ce qu'elle achète ; ou un financement, une acquisition, un exercice ou un tirage qui dépend des achats, des paiements ou des engagements du client, ou du maintien de l'accord commercial ;
+    - L2 : des tranches calées sur des quantités livrées, mises en service ou achetées, écrites dans l'extrait ;
+    - L3 : le traitement comptable publié qui lie les deux ;
+    - L4 : aucune ligne ancienne ne la porte.
+  - e. Lignes. Aucune ligne ancienne n'est supprimée ; aucune ne change de montant, de date, de parties, de citation ni de déclencheur : seule sa catégorie change ou tombe. Une pièce replacée est une ligne à elle, sans montant, de la famille, du type, de la clé et des parties de la ligne qu'elle remplace, `stage` `signed` pour une clause et `recognized` pour un traitement comptable ; le déclencheur d'une clause L1 ou L2 se prend mot pour mot dans la citation. Une ligne existante dont la citation porte déjà le lien et les deux parties reçoit la catégorie, plutôt qu'une ligne nouvelle (D-0097, règle e). Aucun montant nouveau.
+  - f. Recherche. Quand une catégorie tombe, par déclassement ou par reclassement, et qu'aucune autre ligne de l'instrument ne la porte, le lien se cherche :
+    - niveau 1 : dans le bloc de la ligne ;
+    - niveau 2 : à défaut, dans les autres blocs déjà lus qui portent des lignes du même instrument, par date de dépôt, jusqu'au premier passage qui passe le test. À date égale, les précisions de D-0097 (point 5) départagent.
+    - Le passage retenu donne une pièce replacée, de la catégorie du lien qu'il écrit. Sans passage, le lien reste sans pièce, et la raison se consigne ici.
+    - Une ligne qui n'a qu'une partie ne peut pas porter de pièce : sa catégorie tombe sans recherche.
+    - Aucune catégorie nouvelle n'est cherchée pour un instrument : la relecture juge les pièces classées, elle ne refait pas la revue de D-0097.
+  - g. Lecture : chaque bloc de moins de 30 000 caractères se relit en entier, au niveau 1 comme au niveau 2. Un bloc plus long se parcourt par recherche (l'extrait de la ligne, les noms et les termes des parties, les mots du lien : « in connection with », « inducement », « vest », « purchase », « deliver », « proceeds », « condition »), chaque passage lu dans son contexte.
+  - h. Test du calcul : chaque ligne qui garde, change ou reçoit une catégorie passe `circularity.link_pieces` sur sa paire, la paire publiée qu'elle sert, sinon celle du déposant du bloc et de la contrepartie de la ligne. Une ligne que le lecteur retient mais que le calcul écarte perd sa catégorie, avec sa raison ici : une catégorie ne reste que sur une ligne qui compte (§3.4).
+  - i. La conclusion suit le calcul. Une paire qui perd sa dernière pièce perd sa dépendance documentée ; aucune pièce n'est gardée ni cherchée plus loin pour sauver une conclusion.
+  - j. Mécanique : liste `d0098_pieces` des seuls blocs dont une ligne change ou qui reçoivent une pièce, sa passe ouverte par `reader open-pass --list`. Toutes les lignes d'un bloc soumis de nouveau le sont telles quelles, catégories mises à jour et pièces en plus ; un bloc sans changement n'est pas soumis, et ses lignes gardent leur clé. Aucun bloc nouveau n'étant lu, la passe s'inscrit dans `reading.correction_passes` (D-0078, point 7). Une alerte de montant sur une ligne ancienne reprise telle quelle se confirme et se compte ici (D-0087).
+  - k. Puis : `make read-check`, réassemblage, `make compare` contre `8482423` avec chaque écart expliqué ici, les conclusions de paires d'abord, rendus, `make state`, tests (ceux de D-0097 qui figent les catégories anciennes et le décompte des conclusions sont mis à jour), guide de lecture (la règle vaut pour toute pièce de lien), commit, push.
+
+  (4) Volume, avant toute relecture :
+  - niveau 1 : 49 blocs, 2 006 742 caractères, 294 lignes. Liste `d0098_revue`, par déposant puis par date de dépôt.
+    - 40 blocs de moins de 30 000 caractères, 330 233 caractères, à relire en entier : 20 notes de la découverte, 4 sections de prospectus, 4 items 1.01, 4 en-têtes de pièces, 3 items 8.01, 2 items 3.02, 2 fenêtres de montage, 1 Item 404 ;
+    - 9 corps de pièces de plus de 30 000 caractères, 1 676 509 caractères, à parcourir par recherche : le contrat de crédit de CoreWeave (674 073), le contrat de SpaceX avec Anysphere (282 831), les contrats d'achat de billets d'Anthropic avec Broadcom (181 479), Google (138 443) et Amazon (118 750), le bon de Marvell à Google (133 866), les bons d'AMD à Meta (53 101) et à OpenAI (49 183), l'engagement d'Amazon envers OpenAI (44 783) ;
+  - niveau 2, au plus : 113 autres blocs lus portent des lignes des 39 instruments, 1 051 549 caractères, dont 5 de plus de 30 000 caractères (397 878). Ils ne s'ouvrent que pour un lien tombé sans pièce restante ; le nombre lu se consigne après la relecture.
