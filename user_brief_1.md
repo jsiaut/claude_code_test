@@ -3,6 +3,11 @@
 *7 octobre 2026. Cette page résume ce que le travail va faire, ce qui reste incertain et ce qui est
 laissé de côté. Elle ne demande aucune décision.*
 
+> **Erratum du 5 décembre 2026 (D-0096).** La branche nommée plus bas, `claude/youthful-brown-3dtor0`,
+> n'existe plus. Le dépôt vit sur sa branche par défaut, qui en reprend tout l'historique : au 5 décembre
+> 2026, `claude/optimistic-cori-01ibua`. Cette page décrit l'état au 7 octobre ; `synthesis.md` donne
+> l'état courant.
+
 ## Ce qui a été décidé
 
 - **Les onze groupes** de la liste sont tous retrouvés dans le registre de la SEC : NVIDIA, Alphabet, Amazon, Meta, Microsoft, Oracle, CoreWeave, SpaceX, AMD, Broadcom et Marvell. Broadcom et Marvell ont changé de société mère en 2018 et en 2021 ; leurs anciennes sociétés mères sont rattachées à leur groupe, pour que leur historique ne s'arrête pas net.

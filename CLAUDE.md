@@ -55,4 +55,7 @@ Dépôt public. Ce fichier résume les invariants d'exploitation ; en cas d'éca
   (`tests/test_d0087.py`, D-0087). Sans User-Agent fourni, ce contrôle saute.
 - Ni pull request, ni tâche planifiée de l'exécution périodique (§11.5), sans demande de l'utilisateur.
 - Clone partiel (`git clone --filter=blob:none`) ou complet, jamais `--depth 1` (README, D-0079).
+- La branche par défaut porte le dernier état validé ; une session travaille sur la sienne, partie de celle-là.
+  Changer de branche par défaut ou supprimer une branche est un geste de l'utilisateur : la session ne peut pas
+  écrire les réglages du dépôt (D-0096).
 - Rapports à l'utilisateur : courts, en français.

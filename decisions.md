@@ -6320,3 +6320,19 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - bons remis à des clients sans pièce de lien. La clause d'acquisition du bon d'Akamai, lue en octobre sur l'item 1.01, n'est pas classée ; de même les bons d'Applied Digital et de Backblaze à CoreWeave et ceux de SB Energy à OpenAI. Les classer changerait des conclusions de paires : hors du périmètre de cette décision, à décider ;
     - les trois dénominations nouvelles ne sont pas scannées dans les archives N-PORT (exclusion ci-dessus) ;
     - les pièces d'un 8-K sans item de la tranche ne s'ouvrent pas (point 3) : le bon de Core Scientific et les contrats d'achat de titres de Marvell et d'Intel ne sont pas lus en entier.
+
+- **D-0096 — Branche par défaut du dépôt : celle de la dernière session ; l'ancienne branche est supprimée.**
+  (1) Origine : demande de l'utilisateur, le 2026-12-05 (« Tu peux supprimer l'ancienne branche et faire de ta branche la branche principale ? »), puis, le même jour : « Ok c'est bon j'ai tout fait finalement. Peut être qu'il y a un peu de nettoyage ou de modification à faire de ton côté ? ». Ni table, ni code, ni lecture, ni requête à la SEC.
+
+  (2) Constat, avant toute suppression :
+  - Le dépôt avait deux branches. `claude/youthful-brown-3dtor0`, branche par défaut, s'arrêtait au commit `f358538` du 16 novembre 2026 (D-0086). `claude/optimistic-cori-01ibua` porte le travail fait depuis, de D-0087 à D-0095, jusqu'au commit `d7948f1`.
+  - La première était un ancêtre de la seconde : aucun commit propre à l'ancienne, 71 propres à la nouvelle. Aucune pull request ouverte, aucune protection de branche. Les commits cités dans ces pages restent tous dans l'historique.
+  - Changer la branche par défaut est un réglage du dépôt, que la session de l'exécutant n'a pas le droit d'écrire : le refus a été rapporté, sans contournement. L'utilisateur a changé la branche par défaut lui-même, puis supprimé l'ancienne.
+
+  (3) État et règle :
+  - Le dépôt n'a plus qu'une branche, `claude/optimistic-cori-01ibua`, sa branche par défaut. Un clone sans option la reçoit.
+  - Une session travaille sur la branche que son environnement lui donne, partie de la branche par défaut. En faire la branche par défaut, ou supprimer une branche, reste un geste de l'utilisateur. `CLAUDE.md` le dit.
+  - `user_brief_1.md`, page du 7 octobre, nomme l'ancienne branche : elle reçoit un erratum, comme `user_brief_2.md` en D-0069. Aucun autre fichier suivi ne nomme une branche, ni le script de l'environnement de la session.
+  - `delta.md` reste celui de D-0095 : rien n'est réassemblé ni rendu.
+
+  (4) Où en est le travail : le modèle est à l'as_of du 2026-12-02 (D-0095, tables du commit `d7948f1`). Deux décisions restent à l'utilisateur : la revue des pièces de lien des bons remis à des clients (D-0095, point 9, limites), et un dépôt privé pour `cache/`, qu'il a remis à plus tard.
