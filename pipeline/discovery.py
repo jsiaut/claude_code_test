@@ -1316,6 +1316,61 @@ def prepare_priority(rate=4.0):
     _build(priority_units(), client)
 
 
+def pair_units(cells=None, measures=None):
+    """Unités de paires (D-0099, point 15) : unités nouvelles de l'exécution dont le déposant est le client C d'une
+    paire (S, C) à recherche complète dans les tables de l'exécution précédente, et qui nomment S ; pas encore
+    préparées, dans l'ordre de la file. Hors de la frontière de D-0041 : sans elles, chaque archive nouvelle déferait
+    la recherche complète des paires dont le client dépose (`client_states`). Une paire à recherche incomplète n'ouvre
+    aucune lecture. `measures` : une table de mesures autre que celle en place (après un réassemblage, celle du commit
+    précédent)."""
+    since = config.previous_as_of()
+    prev_u = update.previous_state(UNITS, since) if since else None
+    if not since or not prev_u.exists() or not UNITS.exists():
+        return []
+    if cells is None:
+        p = config.ROOT / "tables" / "measures.parquet" if measures is None else config.ROOT / measures
+        if not p.exists():
+            return []
+        cells = pd.read_parquet(p, columns=["measure", "subject", "counterparty", "flags"])
+        cells = cells[cells["measure"] == "relationship_conclusion"].to_dict("records")
+    from .graph import normalize_name
+    cands = pd.read_parquet(CANDIDATES) if CANDIDATES.exists() else pd.DataFrame()
+    filer_cik = {normalize_name(n): str(c) for n, c in zip(cands.get("filer", []), cands.get("cik", []))}
+    names = None
+    want = {}
+    for c in cells:
+        cp = str(c.get("counterparty") or "")
+        fl = c["flags"] if isinstance(c["flags"], dict) else json.loads(c["flags"] or "{}")
+        if not cp.startswith("CP:") or fl.get("search_reason") is not None:
+            continue
+        norm = cp[3:]
+        if norm in filer_cik:                      # même rattachement du client à son CIK que client_states
+            ciks = {filer_cik[norm]}
+        else:
+            names = edgar_names() if names is None else names
+            ciks = names.get(norm, set())
+        for k in ciks:
+            want.setdefault(str(k), set()).add(c["subject"])
+    if not want:
+        return []
+    top = int(pd.read_parquet(prev_u, columns=["order"])["order"].max())
+    done = built_units()
+    units = pd.read_parquet(UNITS)
+    out = []
+    for u in units[units["order"] > top].sort_values("order").to_dict("records"):
+        g = set((u["groups"] if isinstance(u["groups"], str) else "").split(";"))
+        if str(u["cik"]) in want and g & want[str(u["cik"])] and u["order"] not in done:
+            out.append(u)
+    return out
+
+
+def prepare_pairs(measures=None):
+    """Blocs des unités de paires (D-0099, point 15), une requête par page R ou par pièce, au débit de croisière ;
+    leur nombre se consigne avant (`python -m pipeline.discovery pairs`)."""
+    client = net.SecClient(config.as_of(), config.load())
+    _build(pair_units(measures=measures), client)
+
+
 def prepare_history(rate=4.0):
     """Mode de reconstruction (D-0084, point 3) : blocs des unités de la file dont vient un bloc lu ou arrêté à son
     en-tête au commit de référence, une pièce par son document, une note par son accession. Le catalogue se ramène
@@ -1464,6 +1519,12 @@ if __name__ == "__main__":
               dict(Counter(f"{u['cik']}|{u['kind']}" for u in pu)))
     elif cmd == "prepare-priority":
         prepare_priority()
+    elif cmd == "pairs":
+        pu = pair_units(measures=sys.argv[2] if len(sys.argv) > 2 else None)
+        print(len(pu), "unités de paires (D-0099, point 15) :",
+              [f"{u['order']}|{u['cik']}|{u['kind']}|{u['adsh']}|{u['doc']}|{u['groups']}" for u in pu])
+    elif cmd == "prepare-pairs":
+        prepare_pairs(measures=sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "verify":
         verify_exhibits()
         verify_form_d()

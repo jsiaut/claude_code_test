@@ -186,7 +186,7 @@ chaque étape est dans la docstring du module et dans la décision citée. Requ�
 | --- | --- | --- | --- |
 | BDC, portefeuilles | `lender fetch`, `lender extract`, `lender num`, `lender_portfolio extract` | D-0028, D-0045 | 1 |
 | BDC, passif | `lender_liabilities extract`, `inventory`, `fetch`, `exhibits`, `classify`, `announce`, puis relevés des offres (`show`, `check`), `check-announce`, `finalize` | D-0047 | 224 |
-| Découverte | `discovery page`, `fetch`, `search`, `verify`, `candidates`, `prepare-frontier` ; `priority` puis `prepare-priority` pour les positions du 13F sans pièce | D-0036, D-0041, D-0086 | 79 |
+| Découverte | `discovery page`, `fetch`, `search`, `verify`, `candidates`, `prepare-frontier` ; `pairs` puis `prepare-pairs` pour les clients des paires à recherche complète ; `priority` puis `prepare-priority` pour les positions du 13F sans pièce | D-0036, D-0041, D-0086, D-0099 | 79 |
 | Non-déposants | `nf_discovery fetch`, `search`, `verify`, `candidates`, `prepare N`, `own`, `prepare_own` | D-0044, D-0054 | 77 |
 | Form D | `formd` | D-0041 | 6 |
 | Étrangers | `foreign`, puis `sixk fetch`, `sixk prepare` | D-0042, D-0048 | 17 |
@@ -200,6 +200,12 @@ Chaque commande se lance par `python3 -m pipeline.<module> <sous-commande>`.
 Unités prioritaires de la découverte (D-0086) : leur nombre (`discovery priority`) se consigne avant toute
 préparation ; elles se préparent (`prepare-priority`, une requête par page R ou par pièce) et se lisent avant les
 autres.
+
+Unités de paires (D-0099, point 15) : une unité nouvelle dont le déposant est le client d'une paire à recherche
+complète, et qui nomme son fournisseur, se lit hors de la frontière de D-0041 ; sans elle, la paire retombe à
+`not_processed`. Leur nombre (`discovery pairs`) se consigne avant `prepare-pairs`. Les deux commandes lisent les
+paires dans les tables en place : elles se lancent avant le réassemblage, ou reçoivent en argument la table de
+mesures du commit précédent.
 
 Montages, un par un dans l'ordre de `montages` de `config.yaml`, chacun selon sa source : `search` → `montages
 search <id>` puis `montages fetch <id>` ; `hits` → `montages replay <id>` puis `fetch` ; `corpus` → `montages corpus

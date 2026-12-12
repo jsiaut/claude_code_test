@@ -5,6 +5,7 @@ Depuis décembre 2026, la liste de dépôts d'EDGAR désigne la pièce des frais
 
 Lancement : python3 -m unittest discover -s tests -t .
 """
+import json
 import pathlib
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ from unittest import mock
 
 import pandas as pd
 
-from pipeline import cache, config, edgar
+from pipeline import cache, config, discovery, edgar
 from pipeline import entities as E
 from pipeline import lender_liabilities as LL
 
@@ -230,6 +231,47 @@ class Entities(unittest.TestCase):
     def test_names_without_extract_stay_pending(self):
         for name in ("Blackstone Life Sciences", "a subsidiary of Meta Platforms, Inc."):
             self.assertEqual(self.resolve(name)[1:], (None, "pending"), name)
+
+
+class PairUnits(unittest.TestCase):
+    """Point 15 : une unité nouvelle dont le déposant est le client d'une paire à recherche complète, et qui nomme son
+    fournisseur, se prépare et se lit hors de la frontière de D-0041."""
+
+    def test_selection(self):
+        def unit(order, cik, groups):
+            return {"order": order, "pass": "A", "rank": 900, "cik": cik, "kind": "note", "adsh": f"a{order}",
+                    "doc": "Note", "groups": groups}
+
+        def pair(s, c, reason=None):
+            return {"measure": "relationship_conclusion", "subject": s, "counterparty": c,
+                    "flags": json.dumps({"search_reason": reason})}
+
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            old = [unit(1, "1", "AMZN"), unit(2, "1", "NVDA")]
+            new = [unit(4, "1", "NVDA"),           # client d'une paire complète, nomme son fournisseur : retenue
+                   unit(5, "1", "AMZN"),           # même client, nomme un groupe sans paire avec lui
+                   unit(6, "2", "GOOGL"),          # paire à recherche déjà incomplète
+                   unit(7, "3", "AMZN;MSFT"),      # client rattaché par la liste des noms d'EDGAR : retenue
+                   unit(8, "1", "NVDA"),           # déjà préparée
+                   unit(9, "4", "MSFT")]           # déposant sans paire
+            pd.DataFrame(old + new).to_parquet(d / "u.parquet")
+            pd.DataFrame(old).to_parquet(d / "u.2026-01-01.parquet")
+            pd.DataFrame([{"filer": "ALPHA CORP", "cik": "1"}, {"filer": "Beta, Inc.", "cik": "2"}]).to_parquet(d / "c.parquet")
+            cells = [pair("NVDA", "CP:alpha corp"), pair("GOOGL", "CP:beta inc", "not_processed"),
+                     pair("AMZN", "CP:gamma llc"), pair("MSFT", "LAB:OPENAI"), pair("MSFT", "NVDA")]
+            with mock.patch.object(discovery, "UNITS", d / "u.parquet"), \
+                    mock.patch.object(discovery, "CANDIDATES", d / "c.parquet"), \
+                    mock.patch.object(discovery, "built_units", lambda: {8: {}}), \
+                    mock.patch.object(discovery, "edgar_names", lambda: {"gamma llc": {"3"}}), \
+                    mock.patch.object(config, "previous_as_of", lambda: "2026-01-01"):
+                self.assertEqual([u["order"] for u in discovery.pair_units(cells)], [4, 7])
+                # une unité de l'exécution précédente ne se reprend pas, même non préparée
+                self.assertNotIn(2, [u["order"] for u in discovery.pair_units(cells)])
+            # première exécution, ou reconstruction : pas d'état précédent, aucune unité de paire
+            with mock.patch.object(discovery, "UNITS", d / "u.parquet"), \
+                    mock.patch.object(config, "previous_as_of", lambda: None):
+                self.assertEqual(discovery.pair_units(cells), [])
 
 
 if __name__ == "__main__":
