@@ -6791,3 +6791,8 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - le mode d'emploi (`RUNBOOK.md`, § 3) place l'étape après `prepare-frontier` ; un test porte sur la sélection, d'après un état fabriqué.
   - Volume consigné avant le tirage : 2 unités, 2 requêtes au plus, 2 blocs à lire d'après le guide de la découverte, par l'exécutant. Liste `upd_20261212_pairs`, passe de lecture nouvelle.
   - Suite : troisième réassemblage ; la comparaison du point suivant porte sur lui. Attendu : les deux paires retrouvent leur recherche complète ; leurs cellules reviennent à l'état de `3e5fbda`, sauf ce que les deux blocs écrivent de nouveau.
+
+  (16) Unités de paires : tirage, et volume consigné avant la lecture (2026-12-12, 16:47 UTC) :
+  - Code, test et mode d'emploi commités avant le tirage (`44531ce`). `python3 -m pipeline.discovery pairs` rend les 2 unités mesurées au point 15, sur les tables en place comme sur la copie des tables de `3e5fbda`.
+  - Tirage, à 16:46 UTC : 2 requêtes, 2 réponses 200, au journal (pages R du 10-Q de Tempus AI du 2 novembre et de celui de Coherent du 4 novembre). Catalogue de la découverte : 805 → 807 blocs ; catalogue de lecture : 14 224 → 14 226.
+  - Volume, avant toute lecture : 2 blocs `discovery_note`, 28 888 caractères. Liste `work/lists/upd_20261212_pairs.txt`. Lecture par l'exécutant seul, d'après le guide de la découverte, dans une passe nouvelle.
