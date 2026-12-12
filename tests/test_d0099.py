@@ -164,5 +164,23 @@ class AnnouncementQueue(unittest.TestCase):
                 self.assertEqual(LL.previous_units(), [])
 
 
+class ProrationWording(unittest.TestCase):
+    """Point 10 : « on a pro rated basis » est une phrase de réduction au prorata, que finalize fait trancher."""
+
+    SENTENCE = ("The Offer expired at 12:01 a.m., Eastern Time, on December 4, 2026 and, the Company accepted for purchase "
+                "approximately 55.0% of the Units of the Company that were validly tendered and not withdrawn prior to the "
+                "expiration of the Offer on a pro rated basis.")
+
+    def test_pro_rated_is_a_proration_sentence(self):
+        self.assertTrue(LL.PRO_RX.search(self.SENTENCE))
+
+    def test_other_wordings(self):
+        for w in ("pro rata", "pro-rata", "prorata", "prorated", "proration", "pro-rated", "pro ration", "pro rating",
+                  "oversubscribed", "Pro Rated"):
+            self.assertTrue(LL.PRO_RX.search(f"Units were accepted on a {w} basis."), w)
+        for w in ("All Units validly tendered were accepted for purchase.", "The program rates are unchanged."):
+            self.assertIsNone(LL.PRO_RX.search(w), w)
+
+
 if __name__ == "__main__":
     unittest.main()

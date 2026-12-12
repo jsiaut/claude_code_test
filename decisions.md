@@ -6698,3 +6698,4 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - attendu après `finalize` : 629 relevés, aucune erreur ; les deux relevés de North Haven portent la phrase et la décision ; aucun autre relevé ne change. Tout autre résultat se regarde ;
     - un test fige la tournure.
   - Requêtes à cet as_of : 739, inchangé depuis le point 9.
+  - Résultats de la règle (13:57 UTC) : `finalize` rend 629 relevés, aucune erreur, 108 corrigés par l'exécutant (106 et les deux décisions). Seuls les deux relevés de North Haven changent : ils portent la phrase et la décision. Le motif étendu voit 120 phrases dans les amendements des offres de la fenêtre ; aucune tournure en « pro rat… » ne lui échappe. Deux tests de plus, quatorze en tout.

@@ -647,7 +647,8 @@ ACC_RX = re.compile(rf"(?:accepted|purchased|repurchased|will\s+purchase|will\s+
 ZERO_RX = re.compile(r"\b(?:no|zero)\s+(?:\(0\)\s+)?(?:Class\s+[A-Z0-9-]+\s+)?(?:common\s+)?(?:shares|units)\b[^.]{0,80}?(?:were|was|had\s+been)\s+(?:validly\s+|properly\s+)?tendered", re.I)
 ALL_RX = re.compile(r"(?:accepted|purchased|repurchased|elected\s+to\s+purchase)\s+(?:for\s+(?:purchase|payment)\s+)?all\b|"
                     r"all\s+(?:of\s+)?(?:those|such|the)\s+(?:tendered\s+)?(?:shares|units)\s+(?:were|have\s+been)\s+(?:accepted|purchased|repurchased)|all\s+(?:of\s+the\s+)?(?:shares|units)\s+(?:that\s+were\s+)?(?:validly|properly)\s+tendered[^.]{0,80}?(?:were|have\s+been)\s+accepted", re.I)
-PRO_RX = re.compile(r"pro[\s-]?rata|prorat|oversubscri", re.I)
+# « pro rata », « prorated », mais aussi « pro rated », « pro-rated », « pro ration », « pro rating » (D-0099, point 10)
+PRO_RX = re.compile(r"pro[\s-]?rat(?:a|ed|ion|ing)|prorat|oversubscri", re.I)
 MAXQ_RX = re.compile(rf"up\s+to\s+(?:an\s+aggregate\s+(?:of\s+|amount\s+of\s+)?)?(?:approximately\s+)?{NUM}(\s?%|\s+percent)?\s*(?:of\s+(?:its|the)\s+)?(?:issued\s+and\s+)?(?:outstanding\s+)?(?:Class\s+[A-Z0-9-]+\s+)?(?:common\s+)?(shares|units)?", re.I)
 PCT_RX = re.compile(r"(?:represent(?:s|ing|ed)?|equal\s+to|constitut(?:es|ing))\s+(?:approximately\s+)?([0-9]+(?:\.[0-9]+)?)\s?%\s+of\s+(?:the\s+)?"
                     r"(?:aggregate\s+number\s+of\s+)?(?:the\s+)?(?:Company's\s+|Fund's\s+|its\s+)?(?:issued\s+and\s+)?(?:shares\s+)?outstanding", re.I)
