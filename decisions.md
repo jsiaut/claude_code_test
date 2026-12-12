@@ -6608,7 +6608,7 @@ Ce fichier ne va pas à l'auditeur (§12.2).
 
   (5) Ordre et commits : la décision ; la configuration et le retrait des listes de lecture de l'exécution précédente (`upd_20261202_*`, `repass_d0094`) ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
 
-  (6) Têtes à document d'enregistrement, phases 0 à 2 et catalogues des groupes, avant toute lecture (2026-12-12, 12:32 UTC) :
+  (6) Têtes à document d'enregistrement, phases 0 à 2 et catalogues des groupes, avant toute lecture (2026-12-12, 12:29 UTC) :
   - Réseau, de 12:10 à 12:26 UTC : 139 requêtes, toutes abouties. Têtes 2, phase 0 62, index 18, phase 1 46, phase 2 10, catalogues 1 (le 8-K de SpaceX à item 2.03, absent du cache).
   - Têtes : ni Nscale ni Anthropic n'ont déposé depuis le 2. Aucune règle à fixer.
   - Inventaire : 31 321 → 31 464 dépôts. Les 143 nouveaux : 10 du 2 décembre, acceptés après les tirages de D-0094 ; 10 du 3 ; 5 du 4 ; 15 du 7 ; 19 du 8 ; 42 du 9 ; 10 du 10 ; 32 du 11, le dernier accepté le 12 à 02:30 UTC. Aucun ne sort.
