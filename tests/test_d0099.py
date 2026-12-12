@@ -13,6 +13,7 @@ from unittest import mock
 import pandas as pd
 
 from pipeline import cache, config, edgar
+from pipeline import entities as E
 from pipeline import lender_liabilities as LL
 
 
@@ -180,6 +181,55 @@ class ProrationWording(unittest.TestCase):
             self.assertTrue(LL.PRO_RX.search(f"Units were accepted on a {w} basis."), w)
         for w in ("All Units validly tendered were accepted for purchase.", "The program rates are unchanged."):
             self.assertIsNone(LL.PRO_RX.search(w), w)
+
+
+class Entities(unittest.TestCase):
+    """Point 13 : entités par extrait de la mise à jour. Une filiale entre par le mot « subsidiary » de son extrait ;
+    un nom court suit l'entité que son extrait définit ; sans extrait, un nom reste en attente."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = config.load()
+        names = ["APLD ComputeCo 4 LLC", "Sonar", "Samsung Semiconductor", "Samsung Semiconductor, Inc.", "Samsung Electronics",
+                 "Samsung Electronics Co., Ltd.", "Samsung Bioepis", "Samsung Bioepis Co., Ltd.", "Blackstone Life Sciences",
+                 "a subsidiary of Meta Platforms, Inc.", "Sonar Investment LLC"]
+        _, cls.reg = E.build({"meta": {}}, cls.cfg, {n: False for n in names})
+
+    def resolve(self, name):
+        return E.resolve(self.reg, name, "2026-12-11")
+
+    def test_entries_quote_their_block(self):
+        rows = [c for k in ("confirmed_entities", "own_entities", "entity_aliases") for c in self.cfg[k]
+                if c.get("decision") == "D-0099"]
+        self.assertEqual(sorted(c.get("name") or c["alias"] for c in rows),
+                         ["APLD ComputeCo 4 LLC", "Samsung Bioepis", "Samsung Electronics", "Samsung Semiconductor", "Sonar"])
+        for c in rows:
+            self.assertRegex(c["block"], r"^[0-9a-f]{64}$")
+            self.assertRegex(c["accession"], r"^\d{10}-\d{2}-\d{6}$")
+            if "name" in c:                                   # D-0050, point 4 : le mot de l'extrait porte le traitement
+                self.assertEqual(c["treatment"], "consolidated_subsidiary")
+                self.assertIn("subsidiary", c["quote"])
+                self.assertIn(c["name"], c["quote"])
+            else:                                             # D-0021 : l'extrait définit le nom court à côté du nom entier
+                self.assertIn(f'("{c["alias"]}")', c["quote"])
+                self.assertTrue(c["quote"].startswith(c["of"]))
+
+    def test_subsidiaries_enter_their_group(self):
+        self.assertEqual(self.resolve("APLD ComputeCo 4 LLC")[1:], ("APLD", "confirmed"))
+        self.assertEqual(self.resolve("Sonar")[1:], ("NF:SOFTBANK", "confirmed"))
+        # aucune phrase ne définit « Sonar » à côté de la dénomination de l'annexe : pas d'alias, groupe propre (D-0022)
+        self.assertEqual(self.resolve("Sonar Investment LLC")[1], "CP:sonar investment llc")
+
+    def test_short_names_follow_their_entity(self):
+        for short, full, group in (("Samsung Semiconductor", "Samsung Semiconductor, Inc.", "NF:SAMSUNG"),
+                                   ("Samsung Electronics", "Samsung Electronics Co., Ltd.", "NF:SAMSUNG"),
+                                   ("Samsung Bioepis", "Samsung Bioepis Co., Ltd.", "CP:samsung bioepis co ltd")):
+            self.assertEqual(self.resolve(short), self.resolve(full), short)
+            self.assertEqual(self.resolve(short)[1], group, short)
+
+    def test_names_without_extract_stay_pending(self):
+        for name in ("Blackstone Life Sciences", "a subsidiary of Meta Platforms, Inc."):
+            self.assertEqual(self.resolve(name)[1:], (None, "pending"), name)
 
 
 if __name__ == "__main__":
