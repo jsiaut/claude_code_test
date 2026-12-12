@@ -129,6 +129,10 @@ EOF
 Le corps d'une pièce n'entre dans la file qu'après la lecture de son en-tête, et seulement si l'en-tête le
 demande (§11.1) : il s'ajoute alors à la liste.
 
+Une archive nouvelle des Notes Data Sets est de la période nouvelle, quelle que soit la date de ses dépôts : ses
+notes (`discovery_note`) s'ajoutent à la liste de §14, que ce script ne retient pas de lui-même (D-0084, point 12 ;
+D-0099, point 11).
+
 Un texte repris mot pour mot dans plusieurs dépôts se lit une fois. La file le sert, et le chargement le rattache,
 par le bloc de son premier dépôt : première date de connaissance, puis première acceptation, puis plus petit numéro
 d'accession (D-0092). L'ordre des lignes d'un catalogue n'y change rien.
