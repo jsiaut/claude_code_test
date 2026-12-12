@@ -274,5 +274,137 @@ class PairUnits(unittest.TestCase):
                 self.assertEqual(discovery.pair_units(cells), [])
 
 
+ROOT = config.ROOT
+TABLES = ROOT / "tables"
+AS_OF = "2026-12-12"
+MAIN = "2026-12-12T12:33:50Z"       # lecture des groupes et de §14 (points 7 et 12)
+FIX = "2026-12-12T16:26:56Z"        # passe de correction : les deux blocs de Netlist (point 14)
+PAIRS = "2026-12-12T16:48:45Z"      # unités de paires (point 16) : une lecture, pas une correction
+
+# pièces de lien de l'as_of (préfixe de clé de contenu, ligne) -> catégorie (point 12)
+PIECES = {("3f82094e7439", 3): "L3",        # Netlist → Samsung Semiconductor, Inc. : actif d'approvisionnement réglé en titres
+          ("8d6b61b8be37", 0): "L3",        # Plug Power → Amazon : actif de contrat du bon de souscription
+          ("937326d1abe9", 3): "L3",        # Netlist → Micron : excédent de juste valeur en réduction du revenu de licence
+          ("a1dab7582058", 1): "L5",        # NVIDIA → OpenAI : garanties des baux du site de SB Energy
+          ("e49c8a2d52eb", 0): "L5"}        # Samsung Semiconductor → Netlist : achat d'actions, condition du contrat
+
+
+class LoadedTables(unittest.TestCase):
+    """Points 12 à 17 : ce que la mise à jour a chargé, et ce que le calcul en retient."""
+
+    @classmethod
+    def setUpClass(cls):
+        obs = pd.read_parquet(TABLES / "observations.parquet")
+        cls.mine = obs[obs["pass_as_of"].astype(str) == AS_OF]
+        m = pd.read_parquet(TABLES / "measures.parquet", columns=["measure", "subject", "counterparty", "period_end",
+                                                                   "breakdown_key", "value_text", "flags"])
+        cls.rc = m[m["measure"] == "relationship_conclusion"]
+        cls.paths = m[m["measure"] == "documented_path"]
+        cls.annex = m[m["measure"] == "annex_e_outcome"]
+        cls.signals = m[m["measure"].str.startswith("sig_")]
+        cls.links = pd.read_parquet(TABLES / "links.parquet", columns=["from_group", "to_group"])
+
+    def conclusion(self, s, c):
+        r = self.rc[(self.rc["subject"] == s) & (self.rc["counterparty"] == c)]
+        self.assertEqual(len(r), 1, (s, c))
+        return r.iloc[0]["value_text"], json.loads(r.iloc[0]["flags"])
+
+    def test_the_lines_of_the_run(self):
+        self.assertEqual((len(self.mine), self.mine["content_key"].nunique(), set(self.mine["validation_state"])),
+                         (214, 114, {"valid"}))
+        self.assertEqual(self.mine["kind"].value_counts().to_dict(), {"observation": 122, "abstention": 92})
+        # la passe de correction remplace, au chargement, les lignes de ses deux blocs dans la passe principale
+        per_pass = {p: (len(r), r["content_key"].nunique()) for p, r in self.mine.groupby("pass_id")}
+        self.assertEqual(per_pass, {MAIN: (204, 110), FIX: (5, 2), PAIRS: (5, 2)})
+        lists = {n: set((ROOT / "work" / "lists" / f"upd_20261212_{n}.txt").read_text().split())
+                 for n in ("groups", "s14", "pairs")}
+        self.assertEqual({n: len(k) for n, k in lists.items()}, {"groups": 24, "s14": 88, "pairs": 2})
+        self.assertEqual(set(self.mine["content_key"]), lists["groups"] | lists["s14"] | lists["pairs"])
+        self.assertEqual(set(self.mine[self.mine["pass_id"] == PAIRS]["content_key"]), lists["pairs"])
+
+    def test_only_the_correction_pass_is_registered(self):
+        passes = config.load()["reading"]["correction_passes"]
+        self.assertIn(FIX, passes)
+        self.assertNotIn(MAIN, passes)
+        self.assertNotIn(PAIRS, passes)
+
+    def test_a_deferred_amount_is_not_recognized_revenue(self):
+        # point 14 : la redevance initiale versée est une avance ; l'encaissement du trimestre, qui la mêle à la première
+        # redevance trimestrielle, un paiement dont le bloc ne dit pas la comptabilisation
+        rows = self.mine[(self.mine["pass_id"] == FIX) & (self.mine["kind"] == "observation")]
+        got = {(r.content_key[:12], r.line_no): (r.edge_type, r.amount_nature, r.stage, float(r.amount)) for r in rows.itertuples()}
+        self.assertEqual(got, {("c40ae7dacd7a", 0): ("purchase_commitment", "commitment_unexecuted", "signed", 898_200_000),
+                               ("c40ae7dacd7a", 1): ("prepayment", "prepayment", "drawn_or_paid", 200_000_000),
+                               ("822b1f8bfe6e", 0): ("purchase", "purchase_unspecified", "drawn_or_paid", 227_500_000),
+                               ("822b1f8bfe6e", 1): ("prepayment", "prepayment", "recognized", 227_500_000)})
+        self.assertEqual(set(rows["instrument_key"]), {"netlist:samsung_patent_cross_license_2026"})
+        netlist = self.mine[self.mine["group_id"] == "CP:netlist inc"]
+        deferred = netlist[(netlist["edge_type"] == "revenue_recognized") & (netlist["stage"] == "drawn_or_paid")]
+        self.assertEqual(len(deferred), 0)
+
+    def test_five_link_pieces(self):
+        cat = self.mine[self.mine["link_category"].notna()]
+        self.assertEqual({(k[:12], n): c for k, n, c in zip(cat["content_key"], cat["line_no"], cat["link_category"])}, PIECES)
+        self.assertEqual(set(cat["pass_id"]), {MAIN})
+        # point 13 : ce que le calcul en retient. Deux pièces sont citées par une conclusion de paire ; les trois autres
+        # lient un déposant hors groupes à une contrepartie sans paire avec lui
+        cited = {k for fl in self.rc["flags"] for k in json.loads(fl).get("link_pieces") or []}
+        self.assertEqual(sorted(k[:12] for k in cited & set(cat["obs_key"])), ["937326d1abe9", "a1dab7582058"])
+
+    def test_micron_netlist_is_a_new_pair_and_a_new_documented_path(self):
+        v, fl = self.conclusion("MU", "CP:netlist inc")
+        self.assertEqual((v, fl["edge_structure"], fl["linkage_evidence"], fl["link_categories"], fl["search_reason"]),
+                         ("causality_not_established", "financing_only", "documented_link", ["L3"], "search_incomplete"))
+        self.assertEqual([k[:12] for k in fl["link_pieces"]], ["937326d1abe9"])
+        p = self.paths[self.paths["breakdown_key"] == "MU>CP:netlist inc"]
+        self.assertEqual(list(p["value_text"]), ["documented_dependency"])
+        v, fl = self.conclusion("SPCX", "CP:globalstar inc")              # lancements sans montant : aucune pièce de lien
+        self.assertEqual((v, fl["edge_structure"], fl["link_categories"], fl["search_reason"]),
+                         ("causality_not_established", "commercial_only", [], "not_processed"))
+
+    def test_nvidia_openai_keeps_its_conclusion_with_one_more_piece(self):
+        v, fl = self.conclusion("NVDA", "LAB:OPENAI")
+        self.assertEqual((v, fl["link_categories"]), ("documented_dependency", ["L5"]))
+        self.assertEqual(sorted(k[:12] for k in fl["link_pieces"]), ["a1dab7582058", "e288cabcd711"])
+
+    def test_the_pair_units_restore_the_complete_search(self):
+        # points 15 et 16 : une note nouvelle du client qui nomme le fournisseur se lit, et la recherche reste complète
+        rows = self.mine[self.mine["pass_id"] == PAIRS]
+        tempus = rows[rows["content_key"].str.startswith("0986fcaed5a3")]
+        self.assertEqual(sorted(float(a) for a in tempus["amount"]), [3_300_000, 3_700_000, 10_100_000, 10_800_000])
+        self.assertEqual((set(tempus["amount_nature"]), set(tempus["stage"]), set(tempus["event_type"]), set(tempus["instrument_key"])),
+                         ({"interest"}, {"recognized"}, {"payment"}, {"tempus:google_convertible_note"}))
+        self.assertTrue(tempus["family"].isna().all() and tempus["edge_type"].isna().all())     # forme de D-0089
+        coherent = rows[rows["content_key"].str.startswith("76f3b504a69e")]
+        self.assertEqual(list(coherent["abstention_reason"]), ["duplicate_of_other_block"])
+        for s, c, expected in (("NVDA", "CP:coherent corp", "causality_not_established"),
+                               ("GOOGL", "CP:tempus ai inc", "documented_dependency")):
+            v, fl = self.conclusion(s, c)
+            self.assertEqual((v, fl["search_reason"]), (expected, None), (s, c))
+        e1 = self.annex[(self.annex["subject"] == "NVDA") & (self.annex["counterparty"] == "CP:coherent corp")
+                        & (self.annex["breakdown_key"] == "E1|none|none")]
+        self.assertEqual(list(e1["value_text"]), ["not_supported"])
+
+    def test_nvidia_reports_a_material_weakness(self):
+        # point 7 : Item 4 du 10-Q du trimestre clos le 25 octobre 2026. Dell, au même as_of, n'a aucun signal.
+        ends = self.signals["period_end"].astype(str).str[:10]
+        nvda = self.signals[(self.signals["subject"] == "NVDA") & (ends == "2026-10-25")]
+        self.assertEqual(len(nvda), 7)
+        self.assertEqual(list(nvda[nvda["value_text"] == "event"]["measure"]), ["sig_material_weakness"])
+        fl = json.loads(nvda[nvda["value_text"] == "event"].iloc[0]["flags"])
+        self.assertEqual([(k[:12], k[65:]) for k in fl["observations"]], [("9dd2cb5ac844", MAIN + "/0")])
+        dell = self.signals[(self.signals["subject"] == "DELL") & (ends == "2026-10-30")]
+        self.assertEqual((len(dell), set(dell["value_text"])), (7, {"no_event"}))
+
+    def test_a_pending_financier_makes_no_edge(self):
+        # point 13 : Blackstone Life Sciences reste en attente ; son financement ne fait pas d'arête de BX vers Teva
+        teva = self.links[self.links["from_group"].str.contains("teva", na=False) | self.links["to_group"].str.contains("teva", na=False)]
+        self.assertEqual({(a, b) for a, b in zip(teva["from_group"], teva["to_group"])},
+                         {("CP:teva pharmaceutical industries ltd", "CP:samsung bioepis co ltd")})
+        e = pd.read_parquet(TABLES / "entities.parquet", columns=["entity_id", "record_kind", "status"])
+        bls = e[(e["entity_id"] == "name:blackstone life sciences") & (e["record_kind"] == "entity")]
+        self.assertEqual(list(bls["status"]), ["pending"])
+
+
 if __name__ == "__main__":
     unittest.main()

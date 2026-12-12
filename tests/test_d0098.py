@@ -128,6 +128,9 @@ class LoadedTables(unittest.TestCase):
 
     def test_the_categories_after_the_review(self):
         cat = self.obs[self.obs["link_category"].notna()]
+        # décompte de toute la table, adapté à l'état nouveau : la mise à jour de D-0099 relève cinq pièces (L3 ×3, L5 ×2)
+        self.assertEqual(cat["link_category"].value_counts().to_dict(), {"L5": 26, "L1": 24, "L3": 11, "L2": 10})
+        cat = cat[cat["pass_as_of"].astype(str) <= "2026-12-02"]                 # l'état que la relecture a laissé
         self.assertEqual(cat["link_category"].value_counts().to_dict(), {"L1": 24, "L5": 24, "L2": 10, "L3": 8})
         # 14 pièces de D-0097, non rejugées ; 29 lignes des blocs soumis de nouveau ; 23 lignes maintenues sans changement de clé
         self.assertEqual(len(cat[cat["pass_id"] == REVIEW]), 14)
@@ -177,11 +180,13 @@ class LoadedTables(unittest.TestCase):
         self.assertEqual(self.outcome("GOOGL", "LAB:ANTHROPIC", "E1|none|none"), "not_supported")
 
     def test_the_count_of_conclusions(self):
+        # décomptes de toute la table, adaptés à l'état nouveau. D-0099 : deux paires de plus, Micron–Netlist et
+        # SpaceX–Globalstar (182 -> 184), et le chemin documenté MU>CP:netlist inc (22 -> 23)
         self.assertEqual(self.rc["value_text"].value_counts().to_dict(),
-                         {"causality_not_established": 182, "reciprocal_commercial_only": 49, "commercial_with_financing": 25,
+                         {"causality_not_established": 184, "reciprocal_commercial_only": 49, "commercial_with_financing": 25,
                           "documented_dependency": 19})
         self.assertEqual(self.paths["value_text"].value_counts().to_dict(),
-                         {"commercial_with_financing": 47, "reciprocal_commercial_only": 32, "documented_dependency": 22,
+                         {"commercial_with_financing": 47, "reciprocal_commercial_only": 32, "documented_dependency": 23,
                           "causality_not_established": 20})
 
     def test_the_pairs_whose_pieces_change_keep_their_conclusion(self):

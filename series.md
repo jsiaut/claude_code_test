@@ -1,6 +1,6 @@
 # series.md — vue temporelle
 
-*Exécution du 2026-12-02. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
+*Exécution du 2026-12-12. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
 
 ## NVIDIA (NVDA)
 
@@ -32,6 +32,7 @@
 | 2026-01-25 | 73,2 % | 65,5 % | 0,04 x | n.d. (terme manquant) | 34 904 M$ | n.d. (concept non résolu) | 24 904 M$ | 51 j | 2 300 M$ | 0,06 x | 0,02 x |  |
 | 2026-04-26 | 85,2 % | 70,7 % | 0,03 x | n.d. (terme manquant) | 48 587 M$ | n.d. (concept non résolu) | 42 110 M$ | 45 j | 2 600 M$ | 0,05 x | 0,03 x |  |
 | 2026-07-26 | 105,9 % | 83,4 % | 0,11 x | n.d. (terme manquant) | 21 400 M$ | n.d. (concept non résolu) | 21 400 M$ | 60 j | 3 200 M$ | 0,17 x | 0,03 x |  |
+| 2026-10-25 | 103,2 % | 93,3 % | 0,09 x | n.d. (terme manquant) | 43 832 M$ | n.d. (concept non résolu) | 42 332 M$ | 64 j | 3 900 M$ | 0,13 x | 0,03 x | F5 |
 
 ## Alphabet (GOOGL)
 
@@ -520,6 +521,7 @@
 | 2026-01-30 | 39,5 % | 18,8 % | 0,15 x | n.d. (terme manquant) | 3 953 M$ | n.d. (concept non résolu) | 3 953 M$ | 48 j | 82 000 M$ | 2,82 x | 0,07 x |  |
 | 2026-05-01 | 87,5 % | 38,6 % | 0,24 x | n.d. (terme manquant) | 3 118 M$ | n.d. (concept non résolu) | 3 118 M$ | 54 j | 97 000 M$ | 2,28 x | 0,05 x |  |
 | 2026-07-31 | 57,7 % | 49,0 % | 0,56 x | n.d. (terme manquant) | 986 M$ | n.d. (concept non résolu) | 986 M$ | 44 j | 132 000 M$ | 1,99 x | 0,05 x |  |
+| 2026-10-30 | 103,4 % | 72,1 % | 0,22 x | n.d. (terme manquant) | 3 474 M$ | n.d. (concept non résolu) | 3 474 M$ | 48 j | 174 000 M$ | 1,67 x | 0,04 x |  |
 
 ## Supermicro (SMCI)
 
@@ -10089,6 +10091,7 @@ Série complète de `lab_tagged_value`, vue `as_known`, par laboratoire et par d
 | --- | --- | --- | ---: | --- |
 | `EquitySecuritiesWithoutReadilyDeterminableFairValueAmount` | EquitySecuritiesWithoutReadilyDeterminableFairValueAnthropic | au 2026-04-30 | 1 267 M$ | 10-Q 0001585521-26-000071 |
 | `PaymentsToAcquireLongtermInvestments` | EquitySecuritiesWithoutReadilyDeterminableFairValueAnthropic | au 2026-04-30 | 46 M$ | 10-Q 0001585521-26-000071 |
+| `SharePrice` | Anthropic | au 2026-11-30 | 89 $ | 10-Q 0001585521-26-000173 |
 
 **OpenAI — Amazon**
 
@@ -10243,18 +10246,24 @@ Série complète de `lab_tagged_value`, vue `as_known`, par laboratoire et par d
 
 | Fait balisé | Membre | Période | Valeur | Pièce |
 | --- | --- | --- | ---: | --- |
+| `PaymentsRelatedToCapitalCallToStructuredInvestmentVehicle` | OpenAI | au 2026-09-30 | 75 000 $ | 10-Q 0001493152-26-051864 |
 | `TreasuryPositionPercentage` | OpenAI | au 2026-03-31 | 30,0 % | 10-K 0001493152-26-016664 |
 | `BusinessCombinationConsiderationTransferred1` | OpenAI | au 2026-03-31 | 93 M$ | 10-Q 0001493152-26-023890 |
 | `BusinessCombinationConsiderationTransferred1` | OpenAI | au 2026-06-30 | 93 M$ | 10-Q 0001493152-26-036637 |
+| `BusinessCombinationConsiderationTransferred1` | OpenAI | au 2026-09-30 | 93 M$ | 10-Q 0001493152-26-051864 |
+| `GainOnSaleOfInvestments` | OpenAIGroupPBC | au 2026-12-31 | 5 M$ | 10-Q 0001493152-26-051864 |
 | `Investments` | OpenAI | au 2026-03-31 | 90 M$ | 10-K 0001493152-26-016664 |
 | `OtherInvestments` | OpenAI | au 2026-03-31 | 93 M$ | 10-Q 0001493152-26-023890 |
 | `OtherInvestments` | OpenAI | au 2026-06-30 | 93 M$ | 10-Q 0001493152-26-036637 |
+| `OtherInvestments` | OpenAI | au 2026-09-30 | 93 M$ | 10-Q 0001493152-26-051864 |
 | `OtherInvestments` | OpenAI | au 2025-12-31 | n.d. (sans valeur) | 10-Q 0001493152-26-023890 |
 | `OtherInvestments` | OpenAI | au 2026-03-31 | 93 M$ | 10-Q 0001493152-26-023890 |
 | `OtherInvestments` | OpenAI | au 2026-06-30 | 93 M$ | 10-Q 0001493152-26-036637 |
+| `OtherInvestments` | OpenAI | au 2026-09-30 | 93 M$ | 10-Q 0001493152-26-051864 |
 | `PaymentsToAcquireInterestInSubsidiariesAndAffiliates` | OpenAI | au 2026-02-28 | 125 M$ | 10-K 0001493152-26-016664 |
 | `PaymentsToAcquireInvestments` | OpenAI | au 2026-02-28 | 50 M$ | 10-K 0001493152-26-016664 |
 | `PaymentsToAcquireInvestments` | OpenAI | au 2026-03-31 | 40 M$ | 10-K 0001493152-26-016664 |
+| `ProceedsFromFeesReceived` | OpenAIGroupPBC | au 2026-12-31 | 78 M$ | 10-Q 0001493152-26-051864 |
 
 ## OpenAI : clauses des contrats (D-0067, volet 8)
 
@@ -11198,6 +11207,7 @@ Série complète de `lab_tagged_value`, vue `as_known`, par laboratoire et par d
 | 2025-12-31 | 96,09 % | n.d. (non balisé) | ≥ 8,94 % |  |
 | 2026-03-31 | 92,04 % | n.d. (non balisé) | ≥ 7,52 % |  |
 | 2026-06-30 | 88,56 % | n.d. (non balisé) | ≥ 7,09 % | F11 |
+| 2026-09-30 | 87,83 % | n.d. (non balisé) | ≥ 6,95 % | F11 |
 
 Passif (D-0047) :
 
@@ -11217,6 +11227,7 @@ Passif (D-0047) :
 | 2025-12-31 | 240 % | 0,71 x | 0,73 x |  |
 | 2026-03-31 | 217 % | 0,85 x | 0,87 x |  |
 | 2026-06-30 | 473 % | 0,27 x | 0,30 x |  |
+| 2026-09-30 | 481 % | 0,26 x | 0,29 x |  |
 
 Offres de rachat (D-0047) :
 
@@ -11255,6 +11266,7 @@ Offres de rachat (D-0047) :
 | 2025-12-31 | 97,96 % (partiel) | n.d. (non balisé) | ≥ 8,63 % |  |
 | 2026-03-31 | 97,98 % (partiel) | n.d. (non balisé) | ≥ 9,11 % |  |
 | 2026-06-30 | 96,30 % (partiel) | n.d. (non balisé) | ≥ 7,69 % |  |
+| 2026-09-30 | 96,49 % (partiel) | n.d. (non balisé) | ≥ 8,32 % |  |
 
 Passif (D-0047) :
 
@@ -11276,6 +11288,7 @@ Passif (D-0047) :
 | 2025-12-31 | 178 % | 1,28 x | 1,32 x |  |
 | 2026-03-31 | 183 % | 1,20 x | 1,24 x |  |
 | 2026-06-30 | 187 % | 1,15 x | 1,18 x |  |
+| 2026-09-30 | 184 % | 1,19 x | 1,23 x |  |
 
 ## BLUE OWL TECHNOLOGY FINANCE CORP. (véhicule BDC, cik:0001747777)
 
@@ -11295,6 +11308,7 @@ Passif (D-0047) :
 | 2025-12-31 | 99,84 % (partiel) | n.d. (non balisé) | ≥ 11,53 % | F11, F14 |
 | 2026-03-31 | 97,91 % (partiel) | n.d. (non balisé) | ≥ 12,91 % | F11, F14 |
 | 2026-06-30 | 97,61 % (partiel) | n.d. (non balisé) | ≥ 11,94 % | F11, F14 |
+| 2026-09-30 | 98,06 % (partiel) | n.d. (non balisé) | ≥ 11,79 % | F14 |
 
 Passif (D-0047) :
 
@@ -11314,6 +11328,7 @@ Passif (D-0047) :
 | 2025-12-31 | 226 % | 0,79 x | 0,83 x | oui |
 | 2026-03-31 | 208 % | 0,93 x | 0,95 x | oui |
 | 2026-06-30 | 203 % | 0,97 x | 1,00 x | oui |
+| 2026-09-30 | 201 % | 0,99 x | 1,02 x | oui |
 
 ## BLUE OWL CAPITAL CORP III (véhicule BDC, cik:0001807427)
 
@@ -11357,6 +11372,7 @@ Passif (D-0047) :
 | 2025-12-31 | 99,39 % (partiel) | n.d. (non balisé) | ≥ 14,03 % |  |
 | 2026-03-31 | 98,31 % (partiel) | n.d. (non balisé) | ≥ 14,36 % | F14, F15 |
 | 2026-06-30 | 98,17 % (partiel) | n.d. (non balisé) | ≥ 12,01 % | F11, F14, F15 |
+| 2026-09-30 | 98,48 % (partiel) | n.d. (non balisé) | ≥ 12,67 % | F14, F15 |
 
 Passif (D-0047) :
 
@@ -11376,6 +11392,7 @@ Passif (D-0047) :
 | 2025-12-31 | 223 % | 0,81 x | 0,87 x |  |
 | 2026-03-31 | 215 % | 0,87 x | 0,93 x | oui |
 | 2026-06-30 | 207 % | 0,93 x | 0,99 x | oui |
+| 2026-09-30 | 204 % | 0,96 x | 1,02 x | oui |
 
 Offres de rachat (D-0047) :
 
@@ -11417,6 +11434,7 @@ Offres de rachat (D-0047) :
 | 2025-12-31 | 99,70 % (partiel) | n.d. (non balisé) | ≥ 13,44 % | F11 |
 | 2026-03-31 | 96,83 % (partiel) | n.d. (non balisé) | ≥ 13,25 % | F11, F15 |
 | 2026-06-30 | 96,06 % (partiel) | n.d. (non balisé) | ≥ 9,62 % | F11, F14, F15 |
+| 2026-09-30 | 96,59 % (partiel) | n.d. (non balisé) | ≥ 9,96 % | F14, F15 |
 
 Passif (D-0047) :
 
@@ -11436,6 +11454,7 @@ Passif (D-0047) :
 | 2025-12-31 | 223 % | 0,81 x | 0,81 x |  |
 | 2026-03-31 | 217 % | 0,85 x | 0,92 x |  |
 | 2026-06-30 | 215 % | 0,87 x | 0,93 x | oui |
+| 2026-09-30 | 212 % | 0,89 x | 0,95 x | oui |
 
 Offres de rachat (D-0047) :
 
@@ -11504,6 +11523,7 @@ Passif (D-0047) :
 | 2025-12-31 | 97,17 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11 |
 | 2026-03-31 | 95,37 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11, F14 |
 | 2026-06-30 | 94,81 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11 |
+| 2026-09-30 | 94,46 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11 |
 
 Passif (D-0047) :
 
@@ -11525,6 +11545,7 @@ Passif (D-0047) :
 | 2025-12-31 | 165 % | 1,54 x | 1,54 x |  |
 | 2026-03-31 | 163 % | 1,59 x | 1,61 x | oui |
 | 2026-06-30 | 163 % | 1,59 x | 1,60 x |  |
+| 2026-09-30 | 167 % | 1,49 x | 1,51 x |  |
 
 ## APOLLO DEBT SOLUTIONS BDC (véhicule BDC, cik:0001837532)
 
@@ -11544,6 +11565,7 @@ Passif (D-0047) :
 | 2025-12-31 | 100,48 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11, F14 |
 | 2026-03-31 | 98,94 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11, F14 |
 | 2026-06-30 | 98,99 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F14 |
+| 2026-09-30 | 99,02 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F14 |
 
 Passif (D-0047) :
 
@@ -11563,6 +11585,7 @@ Passif (D-0047) :
 | 2025-12-31 | 255 % | 0,64 x | 0,75 x | oui |
 | 2026-03-31 | 236 % | 0,73 x | 0,86 x | oui |
 | 2026-06-30 | 214 % | 0,88 x | 0,99 x | oui |
+| 2026-09-30 | 202 % | 0,98 x | 1,09 x | oui |
 
 Offres de rachat (D-0047) :
 
@@ -11599,6 +11622,7 @@ Offres de rachat (D-0047) :
 | 2025-12-31 | 98,32 % (partiel) | n.d. (non balisé) | ≥ 4,97 % | F11 |
 | 2026-03-31 | 96,91 % (partiel) | n.d. (non balisé) | ≥ 6,00 % | F11, F14 |
 | 2026-06-30 | 96,90 % (partiel) | n.d. (non balisé) | ≥ 6,41 % | F11, F14 |
+| 2026-09-30 | 96,78 % (partiel) | n.d. (non balisé) | ≥ 7,79 % | F11 |
 
 Passif (D-0047) :
 
@@ -11613,6 +11637,7 @@ Passif (D-0047) :
 | 2025-12-31 | 171 % | 1,41 x | 1,44 x |  |
 | 2026-03-31 | 167 % | 1,50 x | 1,53 x | oui |
 | 2026-06-30 | 165 % | 1,54 x | 1,57 x | oui |
+| 2026-09-30 | 167 % | 1,48 x | 1,49 x |  |
 
 ## APOLLO ORIGINATION II (LEVERED) CAPITAL TRUST (véhicule BDC, cik:0002052152)
 
@@ -11624,6 +11649,7 @@ Passif (D-0047) :
 | 2025-12-31 | 100,26 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F14 |
 | 2026-03-31 | 99,17 % (partiel) | n.d. (non balisé) | n.d. (non balisé) | F11 |
 | 2026-06-30 | 99,22 % | n.d. (non balisé) | n.d. (non balisé) |  |
+| 2026-09-30 | 99,22 % | n.d. (non balisé) | n.d. (non balisé) |  |
 
 Passif (D-0047) :
 
@@ -11635,6 +11661,7 @@ Passif (D-0047) :
 | 2025-12-31 | 188 % | 1,14 x | 1,15 x | oui |
 | 2026-03-31 | 203 % | 0,97 x | 0,98 x |  |
 | 2026-06-30 | 202 % | 0,98 x | 0,99 x |  |
+| 2026-09-30 | 204 % | 0,96 x | 0,97 x |  |
 
 ## APOLLO ORIGINATION II (UL) CAPITAL TRUST (véhicule BDC, cik:0002052153)
 
@@ -11646,6 +11673,7 @@ Passif (D-0047) :
 | 2025-12-31 | 100,24 % | n.d. (non balisé) | n.d. (non balisé) |  |
 | 2026-03-31 | 99,14 % | n.d. (non balisé) | n.d. (non balisé) | F11 |
 | 2026-06-30 | 99,23 % | n.d. (non balisé) | n.d. (non balisé) |  |
+| 2026-09-30 | 99,24 % | n.d. (non balisé) | n.d. (non balisé) |  |
 
 Passif (D-0047) :
 
@@ -11657,6 +11685,7 @@ Passif (D-0047) :
 | 2025-12-31 | n.d. (non balisé) | n.d. (non balisé) | 0,00 x |  |
 | 2026-03-31 | n.d. (non balisé) | n.d. (non balisé) | 0,00 x |  |
 | 2026-06-30 | n.d. (non balisé) | n.d. (non balisé) | 0,01 x |  |
+| 2026-09-30 | n.d. (non balisé) | n.d. (non balisé) | 0,00 x |  |
 
 ## BLACKSTONE SECURED LENDING FUND (véhicule BDC, cik:0001736035)
 
@@ -11678,6 +11707,7 @@ Passif (D-0047) :
 | 2025-12-31 | 98,62 % | ≥ 6,05 % | ≥ 12,34 % | F11, F14 |
 | 2026-03-31 | 97,42 % | ≥ 6,15 % | ≥ 11,50 % | F11, F14 |
 | 2026-06-30 | 96,34 % | ≥ 5,33 % | ≥ 10,38 % | F11 |
+| 2026-09-30 | 97,61 % | ≥ 5,50 % | ≥ 9,91 % |  |
 
 Passif (D-0047) :
 
@@ -11699,6 +11729,7 @@ Passif (D-0047) :
 | 2025-12-31 | 177 % | 1,30 x | 1,35 x | oui |
 | 2026-03-31 | 176 % | 1,32 x | 1,37 x | oui |
 | 2026-06-30 | 178 % | 1,28 x | 1,32 x |  |
+| 2026-09-30 | 182 % | 1,22 x | 1,25 x |  |
 
 ## BLACKSTONE PRIVATE CREDIT FUND (véhicule BDC, cik:0001803498)
 
@@ -11720,6 +11751,7 @@ Passif (D-0047) :
 | 2025-12-31 | 98,66 % | ≥ 4,83 % | ≥ 29,39 % | F11 |
 | 2026-03-31 | 97,62 % | ≥ 4,97 % | ≥ 24,12 % | F11, F14 |
 | 2026-06-30 | 96,64 % | ≥ 4,79 % | ≥ 22,70 % | F11, F14 |
+| 2026-09-30 | 96,97 % | ≥ 5,22 % | ≥ 22,60 % | F14 |
 
 Passif (D-0047) :
 
@@ -11741,6 +11773,7 @@ Passif (D-0047) :
 | 2025-12-31 | 236 % | 0,74 x | 0,81 x |  |
 | 2026-03-31 | 228 % | 0,78 x | 0,88 x | oui |
 | 2026-06-30 | 221 % | 0,82 x | 0,90 x | oui |
+| 2026-09-30 | 218 % | 0,85 x | 0,92 x | oui |
 
 Offres de rachat (D-0047) :
 
@@ -11762,7 +11795,7 @@ Offres de rachat (D-0047) :
 | 2026-02-02 | 2026-03-02 | 1,39 x | 100,0 % | servie en entier |
 | 2026-05-01 | 2026-05-29 | 2,06 x | 48,5 % | réduite |
 | 2026-08-04 | 2026-08-31 | 2,00 x | 49,9 % | réduite |
-| 2026-11-02 | 2026-11-02 | n.d. (période non écoulée à la date de coupure) | n.d. (période non écoulée à la date de coupure) | n.d. (offre encore ouverte) |
+| 2026-11-02 | 2026-11-02 | n.d. (non publié) | n.d. (non publié) | n.d. (résultat non publié) |
 
 ## BLACKSTONE PRIVATE REAL ESTATE CREDIT & INCOME FUND (véhicule BDC, cik:0002049733)
 
@@ -11773,6 +11806,7 @@ Offres de rachat (D-0047) :
 | 2025-12-31 | 100,80 % | ≥ 0,00 % | n.d. (non balisé) |  |
 | 2026-03-31 | 100,49 % | ≥ 0,00 % | n.d. (non balisé) | F11, F14 |
 | 2026-06-30 | 100,38 % | ≥ 0,00 % | n.d. (non balisé) | F11 |
+| 2026-09-30 | 100,08 % | ≥ 0,00 % | n.d. (non balisé) | F11 |
 
 Passif (D-0047) :
 
@@ -11783,4 +11817,5 @@ Passif (D-0047) :
 | 2025-12-31 | 191 % | 1,10 x | 1,11 x |  |
 | 2026-03-31 | 185 % | 1,18 x | 1,19 x | oui |
 | 2026-06-30 | 193 % | 1,07 x | 1,08 x |  |
+| 2026-09-30 | 167 % | 1,48 x | 1,50 x |  |
 
