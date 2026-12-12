@@ -6646,7 +6646,7 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   - Sens des remboursements : la première soumission de la note de dette de NVIDIA portait le remboursement sous la famille `financing`, des porteurs vers NVIDIA. Le guide demande le sens de la trésorerie, sans famille (« Un remboursement […] suit le sens de la trésorerie »). Le fichier du bloc, qui ne portait que les cinq lignes de la passe, a été retiré et resoumis, la ligne corrigée. Les remboursements d'Applied Digital et de Dell suivent la même forme. Les lignes de remboursement des 10-Q précédents de Dell gardent leur forme ancienne : cette exécution ne relit rien.
   - Entités : APLD ComputeCo 4 LLC n'est pas au registre. Elle y entre à l'intégration, sur l'extrait du 8-K du 7 décembre qui la dit filiale (D-0021).
 
-  (8) Bloc des BDC, écart venu d'EDGAR, constat et règle fixés avant tout changement de code (2026-12-12, 13:52 UTC) :
+  (8) Bloc des BDC, écart venu d'EDGAR, constat et règle fixés avant tout changement de code (2026-12-12, 13:26 UTC) :
   - Réseau, de 12:59 à 13:20 UTC : 409 requêtes, toutes abouties. Page 1, archive 1, listes de dépôts 214, documents d'offres 193.
   - Archive nouvelle des BDC : `2026_11_bdc` (novembre 2026, modifiée le 11 décembre, 77,7 Mo). Positions 749 499 → 818 552 ; BDC 199 → 203 ; dépôts 2 103 → 2 269. Passif : 2 401 → 2 571 dépôts, 210 → 214 véhicules. Inventaire des véhicules : 65 110 → 65 316 dépôts.
   - Écart, vu avant tout relevé : 193 documents d'offres tirés pour 11 de plus à la liste (1 448 → 1 459) ; 105 offres de classe inconnue, contre aucune jusqu'ici ; 29 amendements rattachés à une autre offre au lieu de 40 ; 448 fenêtres d'annonce au-delà du plafond au lieu de 335.
@@ -6666,3 +6666,20 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - le bloc des BDC se relance depuis `inventory` ; `make index` et `make catalog` se relancent sur le cache. Aucun bloc ne doit changer ;
     - un test fige la règle sur un en-tête dont la liste désigne la pièce des frais.
   - Ni critère, ni seuil, ni lexique, ni règle de lecture ne change. Cette règle est le seul changement de code de cette exécution, et le point 3 ne le prévoyait pas : écart consigné.
+
+  (9) Règle du point 8 appliquée, puis file des annonces : constat et règle fixés avant son changement de code (2026-12-12, 13:45 UTC) :
+  - Code du point 8 : `edgar.main_document` (premier document de l'en-tête, s'il est du type du formulaire) ; `phase0_index` l'applique à ses en-têtes ; `lender_liabilities.inventory` garde `core_type`, tire l'en-tête des SC TO-I et SC TO-I/A dont `core_type` n'est pas le formulaire, et garde le nom donné par EDGAR dans `listed_document`. Neuf tests (`tests/test_d0099.py`).
+  - Tronc, relancé sur le cache, sans requête : un seul enregistrement de `filing_index.json` change, le S-1 de SpaceX, dont le document redevient `spaceexplorationtechnologi.htm`. Catalogues : 14 112 blocs, 12 981 clés lues, file vide, comme au point 7 ; aucune clé n'entre ni ne sort.
+  - BDC, relancés depuis l'inventaire, de 13:41 à 13:44 UTC : 191 requêtes. 187 en-têtes et 3 documents obtenus ; une réponse 504 sur un en-tête, redemandé avec succès. Avec le tronc (139) et la première passe (409), 739 requêtes à cet as_of, aucun refus.
+    - 187 documents principaux relus dans l'en-tête (105 SC TO-I, 82 SC TO-I/A, 20 véhicules, du 2025-07-31 au 2026-12-07) ; aucun en-tête sans document du formulaire.
+    - Offres : 749 → 751 classées, 747 en parts ordinaires, 3 en dette, 1 en actions de préférence. Aucune de classe inconnue. 40 amendements rattachés à une autre offre, comme avant. Documents : 1 448 → 1 459.
+  - Second écart, né de la première passe : 43 unités d'annonce au lieu de 44, 336 fenêtres au-delà du plafond au lieu de 335.
+    - L'unité manquante est le 8-K du 30 juin 2026 de Hancock Park Corporate Income, lu en D-0093 (fin d'une ligne de crédit). Il tient à la file par l'événement F16 de ce véhicule.
+    - À 13:20, sous les documents désignés par EDGAR, trois offres de Hancock Park étaient de classe inconnue : sa série se rompait, l'événement F16 tombait, et le 8-K sortait de la file.
+    - `announcement_units` reprend les unités de l'exécution précédente dans le fichier vivant (`db/bdc_announcement_units.jsonl`), que la première passe venait de récrire. À la relance, le 8-K, ancien et absent du fichier, part au-delà du plafond.
+    - Les autres files et catalogues repris d'une exécution à l'autre se copient avant leur première réécriture (`update.previous_state`, D-0074, point 3 ; point 3 ici) ; celle-ci ne le faisait pas. Une relance au même as_of n'y est donc pas neutre.
+  - Règle :
+    - la file des annonces se copie comme les autres sous `bdc_announcement_units.{as_of précédent}.jsonl` avant sa première réécriture ; toute passe du même as_of repart de cette copie ;
+    - l'état de l'exécution précédente se rétablit d'après les relevés versionnés (`work/tenders/announcements.jsonl`), comme le fait la reconstruction (D-0084, point 3) : D-0094 comptait 44 unités, toutes lues, et le fichier porte 44 relevés. La copie datée du 2026-12-02 se refait de ces 44 unités ; `announce` se relance ;
+    - attendu : les 44 unités, plus celles de la période nouvelle ; 335 fenêtres anciennes au-delà du plafond, plus les nouvelles. Tout autre résultat se regarde avant le moindre relevé ;
+    - un test fige la copie et la neutralité d'une relance.

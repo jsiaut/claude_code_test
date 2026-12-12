@@ -130,4 +130,19 @@ def parse_sgml_header(raw):
     return {"documents": docs, "header": header}
 
 
-__all__ = ["Edgar", "NotCollected", "cik10", "acc_nodash", "archive_url", "dated_resource", "parse_sgml_header"]
+def main_document(documents, form):
+    """Document principal d'un dépôt : le premier document de son en-tête SGML (séquence 1), s'il est du type du
+    formulaire ; None sinon. La liste d'EDGAR (`primaryDocument`) désigne parfois une pièce à sa place : depuis
+    décembre 2026, la pièce des frais de dépôt balisée en iXBRL (D-0099, point 8)."""
+    if not documents:
+        return None
+    first = documents[0]
+    if str(first.get("SEQUENCE") or "1").strip() != "1":
+        return None
+    if (first.get("TYPE") or "").strip().upper() != (form or "").strip().upper():
+        return None
+    return first.get("FILENAME") or None
+
+
+__all__ = ["Edgar", "NotCollected", "cik10", "acc_nodash", "archive_url", "dated_resource", "parse_sgml_header",
+           "main_document"]

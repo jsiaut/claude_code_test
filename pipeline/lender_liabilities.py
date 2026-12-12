@@ -235,6 +235,39 @@ def _submissions(client, cik):
     return sub, pages
 
 
+def main_documents(inv, client, cfg=None):
+    """Document principal des SC TO-I et de leurs amendements, lu dans l'en-tête SGML quand la liste d'EDGAR désigne
+    autre chose que le formulaire (`core_type` différent du formulaire : la pièce des frais de dépôt balisée, D-0099,
+    point 8). Une requête par dépôt, gardée au cache : une archive ne change pas. Le nom donné par EDGAR reste dans
+    `listed_document`. Renvoie l'inventaire, le nombre de documents remplacés et les dépôts laissés tels quels."""
+    from .edgar import main_document, parse_sgml_header
+    t = (cfg or _cfg()).get("tenders") or {}
+    forms = [t.get("initial_form", "SC TO-I"), t.get("amendment_form", "SC TO-I/A")]
+    inv = inv.copy()
+    inv["listed_document"] = inv["primary_document"]
+    core = inv["core_type"].fillna("")
+    sus = inv[inv["form"].isin(forms) & (core != "") & (core != inv["form"]) & (inv["filing_date"] <= config.as_of())]
+    fixed, odd = 0, []
+    for r in sus.itertuples():
+        name = f"{r.accession}-index-headers.html"
+        p = cache.archive_path(r.cik, r.accession, name)
+        try:
+            if not p.exists():
+                raw, _ = client.get(f"https://www.sec.gov/Archives/edgar/data/{int(r.cik)}/"
+                                    f"{r.accession.replace('-', '')}/{name}")
+                cache.write(p, raw)
+            main = main_document(parse_sgml_header(cache.read(p))["documents"], r.form)
+        except net.NotCollected as exc:
+            odd.append({"cik": r.cik, "accession": r.accession, "error": str(exc)})
+            continue
+        if not main:
+            odd.append({"cik": r.cik, "accession": r.accession, "error": "first_document_not_of_form"})
+        elif main != r.primary_document:
+            inv.loc[r.Index, "primary_document"] = main
+            fixed += 1
+    return inv, fixed, odd
+
+
 def inventory(rate=4.0):
     """Dépôts EDGAR de chaque véhicule de l'univers : formulaire, date, document principal, items."""
     df = pd.read_parquet(OUT)
@@ -248,19 +281,23 @@ def inventory(rate=4.0):
             failed.append({"cik": cik, "error": str(exc)})
             continue
         for pg in pages:
-            keys = ("form", "accessionNumber", "filingDate", "primaryDocument", "items", "acceptanceDateTime")
+            keys = ("form", "accessionNumber", "filingDate", "primaryDocument", "items", "acceptanceDateTime",
+                    "core_type")
             cols = [pg.get(k) or [""] * len(pg["form"]) for k in keys]
-            for form, acc, date, doc, items, acc_t in zip(*cols):
+            for form, acc, date, doc, items, acc_t, core in zip(*cols):
                 rows.append({"cik": cik, "entity": sub.get("name"), "form": form, "accession": acc, "filing_date": date,
-                             "primary_document": doc, "items": items, "acceptance": acc_t})
+                             "primary_document": doc, "items": items, "acceptance": acc_t, "core_type": core or ""})
         if n % 20 == 0:
             print(n, cik, sub.get("name"), flush=True)
-    inv = pd.DataFrame(rows).drop_duplicates(["cik", "accession"])
+    inv = pd.DataFrame(rows).drop_duplicates(["cik", "accession"]).reset_index(drop=True)
+    inv, fixed, odd = main_documents(inv, client)
     inv.to_parquet(INV, index=False)
     info = json.loads(INFO.read_text()) if INFO.exists() else {}
-    info.update({"inventory_failed": failed, "inventory_requests": client.stats})
+    info.update({"inventory_failed": failed, "inventory_requests": client.stats,
+                 "main_documents_replaced": fixed, "main_documents_unresolved": odd})
     INFO.write_text(json.dumps(info, default=str))
-    print(len(inv), "dépôts ;", len(failed), "véhicules sans liste")
+    print(len(inv), "dépôts ;", len(failed), "véhicules sans liste ;", fixed, "documents principaux lus dans l'en-tête ;",
+          len(odd), "en-têtes sans document du formulaire")
 
 
 # -- offres de rachat ---------------------------------------------------------------------------

@@ -2,6 +2,8 @@
 
 Le type d'une pièce se lit dans l'en-tête SGML, jamais dans le nom de fichier ni dans
 index.json, où il n'est qu'une icône (§2.3) ; index.json donne l'inventaire et les tailles.
+Le document principal est le premier document de l'en-tête, du type du formulaire : la liste
+d'EDGAR ne vaut que si elle le désigne (D-0099, point 8).
 """
 import json
 import sys
@@ -10,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import duckdb
 
 from . import config
-from .edgar import Edgar
+from .edgar import Edgar, main_document
 from .net import NotCollected, SecClient
 
 CLASSES = ("periodic", "8k_first_pass", "proxy", "ipo")
@@ -43,6 +45,9 @@ def run(as_of=None, workers=4):
             sg = e.sgml_documents(cik, acc)
             rec["documents"] = sg["documents"]
             rec["sgml_header"] = sg["header"]
+            main = main_document(sg["documents"], form)
+            if main and main != prim:      # la liste d'EDGAR désigne une pièce, non le formulaire (D-0099, point 8)
+                rec["primary_listed"], rec["primary"] = prim, main
         except NotCollected as exc:
             rec["documents"] = None
             rec["sgml_error"] = str(exc)
