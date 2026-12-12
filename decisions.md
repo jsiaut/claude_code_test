@@ -6573,3 +6573,37 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - la pièce de l'Item 404 de Cerebras reste sans jour : E.4 de Cerebras → OpenAI était déjà indéterminé pour une date manquante.
 
   (9) Où en est le travail : le modèle est à l'as_of du 2026-12-02, tables de ce commit. Toutes les pièces de lien sont désormais jugées sous une même règle écrite. Restent à l'utilisateur : l'audit indépendant des 19 dépendances documentées (D-0069, point 10) ; une décision sur le test du calcul (sous-chaînes, termes définis, alias du registre) ; et un dépôt privé pour `cache/`, remis à plus tard.
+
+- **D-0099 — Mise à jour du modèle à l'as_of du 2026-12-12. Règles fixées avant tout tirage.**
+  (1) Origine : demande de l'utilisateur, le 2026-12-12 : « On oublie, mets plutôt le modèle à jour à la date du jour ». Les trois points laissés à sa décision par D-0098 (point 9) sont donc écartés pour l'instant : l'audit indépendant, le test du calcul, le dépôt privé du cache.
+  - C'est la neuvième mise à jour (§11.5), après D-0074, D-0077, D-0083, D-0084, D-0085, D-0088, D-0093 et D-0094. C'est la première depuis que l'item 3.02 des 8-K est lu (D-0095) et que toute pièce de lien se juge sous une règle écrite (D-0097, D-0098).
+  - Lecture séquentielle par l'exécutant, sans sous-agent. Ni groupe, ni bloc de §14, ni critère des annexes E et F, ni seuil, ni lexique, ni règle de lecture ne change. Ni pull request ni tâche planifiée.
+
+  (2) Constat, sans tirage (2026-12-12, 12:06 UTC) :
+  - Le conteneur est celui de D-0088 à D-0098 : `db/` (2,2 Go) et `cache/` (2,7 Go) sont là, `state/` les décrit, dépendances, crochet et User-Agent sont en place. Rien à reconstruire.
+  - Référence : les tables de `3e5fbda` (D-0098). Catalogue : 14 085 blocs, 13 336 clés, dont 12 957 lues ; file de lecture vide.
+  - Journal : 85 027 lignes. Dernière requête le 2026-12-02 à 12:57 UTC (D-0095). Aucune depuis : D-0096 à D-0098 n'ont rien tiré.
+  - Le 12 décembre 2026 est un samedi. EDGAR est fermé depuis le vendredi soir : tous les dépôts du 11 sont acceptés, et aucun ne porte la date du 12. Cette exécution n'a donc pas de dépôt du jour à rattraper.
+  - La période va de la fin du 2 décembre au 11 décembre : huit jours de dépôt, la plus longue depuis D-0088. Le changement de mois rend possibles des archives nouvelles des jeux de données.
+
+  (3) Règles : celles de D-0093 (point 3) et de D-0094 (point 3), à l'as_of du 2026-12-12.
+  - Configuration : `as_of: "2026-12-12"`, et `as_of_previous` augmenté du 2026-12-02. `search_overlap_from` reste au 2026-10-27 : la fenêtre nouvelle d'une recherche va du 2026-12-02 au 2026-12-12, et reprend les dépôts du 2 acceptés après les tirages de D-0094.
+  - Tirage le jour même de l'as_of. L'heure de chaque tirage se consigne ici.
+  - Mode ordinaire : l'état laissé par D-0094 à D-0098 tient lieu d'exécution précédente. Catalogues préparés et files se copient une fois sous `{nom}.2026-12-02` avant leur première réécriture ; seuls s'y ajoutent les blocs et les unités de la période nouvelle.
+  - Têtes à document d'enregistrement (Nscale, Anthropic), avant les phases : leurs submissions se tirent. Un amendement de S-1, un avis de prise d'effet, un 424B4 ou un premier rapport périodique se traite par une règle fixée ici avant toute lecture. Les 8-K et les rapports périodiques d'Anthropic, groupe depuis D-0090, viennent par le tronc ; son premier rapport périodique ferait revoir `reporting_start` et la série annuelle de §10.3.
+  - Le reste suit D-0085 (point 3) et le § 3 de `RUNBOOK.md` :
+    - ordre : phases 0 à 2 et catalogues des groupes ; lecture des groupes ; blocs de §14 dans l'ordre de D-0074 ; montages, un par un dans l'ordre de la configuration, préparés après la lecture du texte des groupes ; lecture de §14 ;
+    - réseau : une commande à la fois, 2 requêtes par seconde au plus, pause du client après un refus 403 ou 429, arrêt après trois pauses sans succès (D-0088, point 8). Une commande arrêtée par des erreurs de serveur se relance telle quelle ;
+    - archives nouvelles des jeux de données (Notes, BDC, N-PORT), s'il y en a : tirées et traitées comme les autres ;
+    - volumes consignés ici avant toute lecture ; ne se lisent que les blocs tirés de dépôts de la période nouvelle, le jour de l'as_of précédent compris, du plus récent au plus ancien ; un texte repris se sert par son premier dépôt (D-0092) ;
+    - lecture sous les gardes de D-0087 : passe ouverte par `reader open-pass`, listes `upd_20261212_groups` et `upd_20261212_s14`, `make read-check` avant le réassemblage.
+  - Ce que les décisions prises depuis D-0094 ajoutent à la lecture, sans règle nouvelle ici :
+    - l'item 3.02 des 8-K se lit d'après le guide (D-0095) ; `make catalog` tire les 8-K à items 2.01, 2.03 et 3.02 absents du cache ;
+    - une catégorie de lien ne se pose que sur une ligne dont la citation seule nomme les deux parties, désigne les deux choses liées et écrit la relation ; le lien d'une ligne d'émission se relève par une ligne à elle, sans montant (D-0097, D-0098) ;
+    - une ligne tirée du corps d'une pièce ne porte la clé d'un accord que si cette pièce est l'accord lui-même (D-0094, point 10).
+  - Corps de pièces : ceux que les en-têtes demandent entrent dans une liste `upd_20261212_bodies`, volume consigné avant leur lecture. Un corps trop long pour se lire mot à mot se parcourt par recherche, sous une règle écrite ici avant sa lecture (D-0049, point 10 ; D-0094, point 7).
+  - Comparaison : `make compare` contre `3e5fbda`, puis clé par clé, l'as_of de chaque exécution se lisant comme un seul « run » pour les mesures et les contrôles ; chaque écart expliqué ici. `delta.md` s'y compare aussi. `make state` avant le commit des tables (D-0091).
+
+  (4) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
+
+  (5) Ordre et commits : la décision ; la configuration et le retrait des listes de lecture de l'exécution précédente (`upd_20261202_*`, `repass_d0094`) ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
