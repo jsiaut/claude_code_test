@@ -129,5 +129,40 @@ class TenderInventory(unittest.TestCase):
         self.assertEqual((fixed, client.urls, inv["primary_document"][0]), (1, [], "main.htm"))
 
 
+class AnnouncementQueue(unittest.TestCase):
+    """Point 9 : la file des annonces se copie avant sa première réécriture ; une relance repart de la copie."""
+
+    def write(self, path, units):
+        path.write_text("".join('{"unit": "%s", "accession": "%s"}\n' % (u, u.split("/")[0]) for u in units))
+
+    def test_second_pass_reads_the_dated_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            units = pathlib.Path(tmp) / "bdc_announcement_units.jsonl"
+            self.write(units, ["0001-26-000001/a.htm#0", "0001-26-000002/b.htm#0"])
+            with mock.patch.object(LL, "UNITS", units), mock.patch.object(config, "previous_as_of", lambda: "2026-12-02"):
+                first = [u["unit"] for u in LL.previous_units()]
+                copy = units.with_name("bdc_announcement_units.2026-12-02.jsonl")
+                self.assertTrue(copy.exists())
+                self.write(units, ["0001-26-000001/a.htm#0"])           # une passe récrit la file, une unité en moins
+                second = [u["unit"] for u in LL.previous_units()]
+        self.assertEqual(first, ["0001-26-000001/a.htm#0", "0001-26-000002/b.htm#0"])
+        self.assertEqual(second, first)
+
+    def test_without_previous_as_of_the_live_file_is_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            units = pathlib.Path(tmp) / "bdc_announcement_units.jsonl"
+            self.write(units, ["0001-26-000001/a.htm#0"])
+            with mock.patch.object(LL, "UNITS", units), mock.patch.object(config, "previous_as_of", lambda: None):
+                got = [u["unit"] for u in LL.previous_units()]
+                self.assertEqual(list(pathlib.Path(tmp).iterdir()), [units])
+        self.assertEqual(got, ["0001-26-000001/a.htm#0"])
+
+    def test_no_file_no_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            units = pathlib.Path(tmp) / "bdc_announcement_units.jsonl"
+            with mock.patch.object(LL, "UNITS", units), mock.patch.object(config, "previous_as_of", lambda: "2026-12-02"):
+                self.assertEqual(LL.previous_units(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

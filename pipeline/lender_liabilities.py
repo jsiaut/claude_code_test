@@ -1217,6 +1217,15 @@ def announcement_queue(as_of, cfg=None):
     return queue
 
 
+def previous_units():
+    """Unités d'annonce de l'exécution précédente. La file se copie une fois sous {nom}.{as_of précédent} avant sa
+    première réécriture, comme les autres files, et toute passe du même as_of repart de cette copie : une relance
+    n'hérite pas de la passe qui la précède (D-0074, point 3 ; D-0099, point 9)."""
+    from . import update
+    since = config.previous_as_of()
+    return update.read_jsonl(update.previous_state(UNITS, since) if since else UNITS)
+
+
 def announcement_units(as_of=None, rate=4.0):
     """Unités de lecture des 8-K de la file, jusqu'au plafond ; les 8-K au-delà ne se tirent pas."""
     as_of = config.as_of(as_of)
@@ -1228,7 +1237,7 @@ def announcement_units(as_of=None, rate=4.0):
     from . import update
     # plafond d'une exécution à l'autre (D-0074, point 3) : unités et 8-K déjà retenus restent ; une file à part,
     # au même plafond, pour les 8-K de la période nouvelle
-    prev_units = [json.loads(x) for x in UNITS.read_text(encoding="utf-8").splitlines() if x.strip()] if UNITS.exists() else []
+    prev_units = previous_units()
     adm = update.admission(cap, {u["unit"] for u in prev_units})
     prev_accs = {u["accession"] for u in prev_units}
     # mode de reconstruction (D-0084, point 3) : les unités sont celles des relevés d'annonces versionnés
