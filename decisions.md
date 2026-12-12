@@ -6607,3 +6607,21 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   (4) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
 
   (5) Ordre et commits : la décision ; la configuration et le retrait des listes de lecture de l'exécution précédente (`upd_20261202_*`, `repass_d0094`) ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
+
+  (6) Têtes à document d'enregistrement, phases 0 à 2 et catalogues des groupes, avant toute lecture (2026-12-12, 12:32 UTC) :
+  - Réseau, de 12:10 à 12:26 UTC : 139 requêtes, toutes abouties. Têtes 2, phase 0 62, index 18, phase 1 46, phase 2 10, catalogues 1 (le 8-K de SpaceX à item 2.03, absent du cache).
+  - Têtes : ni Nscale ni Anthropic n'ont déposé depuis le 2. Aucune règle à fixer.
+  - Inventaire : 31 321 → 31 464 dépôts. Les 143 nouveaux : 10 du 2 décembre, acceptés après les tirages de D-0094 ; 10 du 3 ; 5 du 4 ; 15 du 7 ; 19 du 8 ; 42 du 9 ; 10 du 10 ; 32 du 11, le dernier accepté le 12 à 02:30 UTC. Aucun ne sort.
+    - Rapports périodiques : le 10-Q de Dell du trimestre clos le 30 octobre (8 décembre) et celui de NVIDIA du trimestre clos le 25 octobre (9 décembre). NVIDIA avait notifié son retard par un NT 10-Q le 4 décembre.
+    - 8-K, treize : Amazon (4 ; items 8.01, 9.01), SpaceX (4 ; 2.03, et 7 ; 8.01), Applied Digital (7 ; 7.01, 8.01, 9.01, et 8 ; 8.01, 9.01), AMD, Meta et NVIDIA (8 et 9 ; 5.02), Apollo (9 ; 5.02, 7.01, 9.01), Broadcom (9 ; résultats, 2.02, 8.01, 9.01), CoreWeave (9 ; 8.01, 9.01), Microsoft (9 ; 5.07), Marvell (10 ; 8.01, 9.01).
+    - CoreWeave, le 7 décembre : un S-3ASR et deux suppléments de prospectus (424B2). Marvell : deux communications 425 (2 et 3). SK hynix (8 et 10) et TSMC (10) : trois 6-K, traités par le bloc 6-K de §14.
+    - Le reste : 107 formulaires 4, 7 formulaires 144, un formulaire 3, trois annexes 13G, un PX14A6G chez Microsoft.
+  - Univers attendu : 25 804 → 25 860 cellules, les trimestres nouveaux de Dell et de NVIDIA. Index : 2 292 → 2 301 dépôts, aucun échec. Phase 1 : 811 dépôts lus, les 7 échecs connus. Phase 2 : 2 413 documents, aucun échec.
+  - Catalogues : 14 085 → 14 112 blocs, 13 336 → 13 363 clés ; aucune clé ne disparaît, lue ou non. Tranche : 4 441 → 4 456 clés ; bloc `text` : 4 984 → 4 996 blocs.
+  - À lire : 24 blocs, 101 446 caractères. Liste `upd_20261212_groups`, du plus récent au plus ancien.
+    - NVIDIA, 10-Q : Item 4 et six notes (placements 2, dette, baux, engagements, durées d'utilité), 44 232 caractères ;
+    - Dell, 10-Q : Item 4 et cinq notes (placements, dette, baux, engagements, revenu), 25 781 caractères ;
+    - CoreWeave : item 8.01 et deux en-têtes de pièces, 13 109 caractères ;
+    - Applied Digital : items 8.01 des 8-K du 7 et du 8 décembre ;
+    - Amazon : item 8.01 et un en-tête de pièce ; SpaceX : item 2.03 du 8-K du 4 et item 8.01 de celui du 7 ;
+    - Marvell et Broadcom : un item 8.01 chacun.
