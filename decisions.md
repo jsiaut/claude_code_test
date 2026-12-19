@@ -6889,3 +6889,22 @@ Ce fichier ne va pas à l'auditeur (§12.2).
   (5) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
 
   (6) Ordre et commits : la décision ; la configuration, le retrait des listes `upd_20261212_*` et `repass_d0099`, le test et le RUNBOOK du point 4 ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
+
+  (7) Têtes à document d'enregistrement, phases 0 à 2 et catalogues des groupes, avant toute lecture (2026-12-19, 08:25 UTC) :
+  - Réseau, de 08:05 à 08:10 UTC : 139 requêtes, toutes abouties. Têtes 2, phase 0 63, index 16, phase 1 50, phase 2 8. Les catalogues n'ont rien tiré : aucun 8-K à item 2.01, 2.03 ou 3.02 ne manquait au cache.
+  - Têtes : ni Nscale ni Anthropic n'ont déposé depuis le 12. Aucune règle à fixer.
+  - Inventaire : 31 464 → 31 542 dépôts. Les 78 nouveaux : 16 du 14 décembre, 13 du 15, 24 du 16, 16 du 17, 9 du 18, le dernier accepté le 19 à 00:49 UTC. Aucun ne sort.
+    - Rapports périodiques, trois : le 10-Q d'Oracle du trimestre clos le 30 novembre (15 décembre), le 10-K de Broadcom de l'exercice clos le 1er novembre (16 décembre), le 10-Q de Micron du trimestre clos le 3 décembre (18 décembre).
+    - 8-K, huit : Applied Digital (14 ; items 1.01, 2.03, 9.01), CoreWeave (14 ; 1.01, 2.03, 7.01, 9.01), Oracle (14 ; résultats, 2.02, 8.01, 9.01), TeraWulf (14 et 16 ; 7.01, 8.01, 9.01), Galaxy (15 ; 7.01), Core Scientific (17 ; 7.01), Micron (17 ; résultats, 2.02, 9.01). Les trois derniers n'ont aucun item de première passe.
+    - Micron : un S-3ASR (18). Marvell : un S-4/A (17). Super Micro : un PRE 14A (14). SK hynix (15 et 17) et TSMC (16 et 17) : quatre 6-K, traités par le bloc 6-K de §14.
+    - Le reste : 47 formulaires 4, 11 formulaires 144 et un 144/A, un formulaire 3.
+  - Univers attendu : 25 860 → 25 964 cellules, les périodes nouvelles d'Oracle, de Broadcom et de Micron. Index : 2 301 → 2 309 dépôts, aucun échec. Phase 1 : 814 dépôts lus, les 7 échecs connus. Phase 2 : 2 421 documents, aucun échec.
+  - Catalogues : 14 226 → 14 258 blocs, 13 453 → 13 484 clés ; aucune clé ne disparaît, lue ou non (13 071 clés lues, comme avant). Tranche : 4 456 → 4 470 clés ; bloc `text` : 4 996 → 5 014 blocs.
+  - Des 31 clés nouvelles, 28 sont à lire. Les trois autres sont des corps de pièces, qui n'entrent dans la file que si leur en-tête le demande : deux de CoreWeave (534 830 et 25 715 caractères), un d'Applied Digital (609 877 caractères).
+  - À lire : 28 blocs, 102 446 caractères. Liste `upd_20261219_groups`, du plus récent au plus ancien ; la liste `upd_20261219_s14` est vide à ce stade.
+    - Micron, 10-Q : Item 4 et cinq notes (placements, dette, engagements, leviers, revenu), 23 155 caractères ;
+    - Broadcom, 10-K : Item 9A, six notes (dette, baux, engagements, leviers 2, revenu) et le texte de concentration, 33 603 caractères ;
+    - Oracle, 10-Q : Item 4 et quatre notes (dette, baux, leviers, revenu), 12 299 caractères ; 8-K du 14 : item 8.01, 560 caractères ;
+    - Applied Digital, 8-K du 14 : items 1.01 et 2.03 et un en-tête de pièce, 12 566 caractères ;
+    - CoreWeave, 8-K du 14 : item 1.01 et deux en-têtes de pièces, 10 104 caractères ;
+    - TeraWulf : items 8.01 des 8-K du 14 et du 16 décembre, 10 159 caractères.
