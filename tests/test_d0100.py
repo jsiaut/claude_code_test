@@ -1,17 +1,19 @@
 """D-0100 : mise à jour au 2026-12-19.
 
-Entités par extrait (point 12), passe de correction de trois lignes (point 13), et ce que les tables chargent
-et que le calcul en retient (point 14).
+Entités par extrait (point 12), passe de correction de trois lignes (point 13), ce que les tables chargent
+et que le calcul en retient (point 14), et l'affichage d'un taux au grand livre des laboratoires (point 15).
 
 Lancement : python3 -m unittest discover -s tests -t .
 """
 import json
 import unittest
+from decimal import Decimal
 
 import pandas as pd
 
 from pipeline import config
 from pipeline import entities as E
+from pipeline import render as R
 
 ROOT = config.ROOT
 TABLES = ROOT / "tables"
@@ -201,6 +203,38 @@ class LoadedTables(unittest.TestCase):
         self.assertEqual(member["name:coreweave financing ddtl iv-v llc"], "CRWV")
         self.assertEqual(member["name:cw financing ddtl iv-v holdco llc"], "CP:cw financing ddtl iv-v holdco llc")
         self.assertEqual(member["name:apld aex holdings llc"], "CP:apld aex holdings llc")
+
+
+class LedgerDisplay(unittest.TestCase):
+    """Point 15 : la nature « interest » a son libellé ; un taux du grand livre garde les décimales de sa pièce,
+    quatre au plus ; une part balisée garde la sienne."""
+
+    CELL = {"measure": "lab_ledger", "subject": "WULF", "counterparty": "LAB:ANTHROPIC", "period_start": "none",
+            "period_end": "2026-12-16", "view": "as_known", "as_of": AS_OF, "term": "none", "breakdown_key": "k",
+            "financing_policy": "none", "constant_perimeter": "none", "variant": "none", "status": "computed",
+            "nd_reason": None, "value_text": None, "unit": "pure"}
+
+    def shown(self, value, **over):
+        return R.lab_value(R.Tokens(None, "synthesis.md"), dict(self.CELL, value=Decimal(value), **over))
+
+    def test_interest_has_a_label(self):
+        self.assertEqual(R.LAB_NAT_FR["interest"], "intérêts")
+
+    def test_a_ledger_rate_keeps_the_decimals_of_its_exhibit(self):
+        self.assertEqual(self.shown("0.016875"), "1,6875 %")
+        self.assertEqual(self.shown("0.250000"), "25,0 %")           # une décimale au moins
+        self.assertEqual(self.shown("0.01234567"), "1,2346 %")       # quatre au plus
+
+    def test_a_tagged_share_keeps_one_decimal(self):
+        self.assertEqual(self.shown("0.016875", measure="lab_tagged_value"), "1,7 %")
+        self.assertEqual(self.shown("0.270000", measure="lab_tagged_value"), "27,0 %")
+
+    def test_the_rendered_line(self):
+        for name in ("synthesis.md", "audit/synthesis.md"):
+            lines = [x for x in (ROOT / name).read_text(encoding="utf-8").splitlines()
+                     if "wulf:raylan_notes_anthropic_interest_sharing" in x]
+            self.assertEqual(len(lines), 1, name)
+            self.assertIn("| rehaussement de crédit | intérêts | 1,6875 % | 2026-12-16 |", lines[0])
 
 
 if __name__ == "__main__":

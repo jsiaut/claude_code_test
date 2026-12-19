@@ -2010,7 +2010,7 @@ LAB_NAT_FR = {"financing_cash": "versement", "financing_noncash": "sans numérai
               "commitment_unexecuted": "engagement non exécuté", "capacity_commitment": "engagement de capacité",
               "consideration_payable_to_customer": "contrepartie payable au client", "revenue_recognized_gross": "revenu (brut)",
               "revenue_recognized_net": "revenu (net)", "guarantee_amount": "montant garanti", "lease_payment": "loyers",
-              "prepayment": "avance", "fee": "redevance", "other": "autre", "none": "sans nature"}
+              "prepayment": "avance", "fee": "redevance", "interest": "intérêts", "other": "autre", "none": "sans nature"}
 LAB_BASIS_FR = {"fair_value": "juste valeur", "carrying_amount": "valeur au bilan", "cost": "coût", "equity_method": "mise en équivalence",
                 "undiscounted": "non actualisé", "discounted": "actualisé", "commitment_cap": "plafond", "outstanding_balance": "encours",
                 "maximum_exposure": "exposition maximale"}
@@ -2046,7 +2046,9 @@ def lab_value(T, c):
     if u == "USD":
         return T.m(c)
     if u == "pure":
-        return T.m(c, fmt="pct", dec=1)
+        # un taux du grand livre garde les décimales de sa pièce, quatre au plus (D-0100, point 15)
+        scale = -(v * 100).normalize().as_tuple().exponent if v is not None and c.get("measure") == "lab_ledger" else 1
+        return T.m(c, fmt="pct", dec=max(1, min(4, scale)))
     txt = T.m(c, fmt="n", dec=dec)
     if u in ("item", "items", "segment"):
         return txt

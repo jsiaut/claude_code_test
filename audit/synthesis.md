@@ -6272,7 +6272,7 @@ Sans montant admissible : anthropic:nvidia_class_n_cpp_2026 (fonds propres, sign
 
 | Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
 | --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
-| laboratoire → partenaire | wulf:raylan_notes_anthropic_interest_sharing | rehaussement de crédit | interest | 1,7 % | 2026-12-16 | 8-K 0001628280-26-079803 | TeraWulf | 1 |
+| laboratoire → partenaire | wulf:raylan_notes_anthropic_interest_sharing | rehaussement de crédit | intérêts | 1,6875 % | 2026-12-16 | 8-K 0001628280-26-079803 | TeraWulf | 1 |
 
 Sans montant admissible : terawulf:anthropic_hawesville_lease (bail de capacité, signé, 10-Q 0001083301-26-000166) ; wulf:justified_anthropic_lease (bail de capacité, signé, 10-Q 0001628280-26-071671) ; wulf:justified_landlord_guaranty (garantie, signé, 8-K 0001628280-26-069810).
 
