@@ -6852,3 +6852,40 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - `discovery.fact_dates` affiche un début de période faux pour les durées autres que 92 jours (point 12) ; non corrigé, la correction demandant sa propre décision ;
     - N-CSRS/A et 487 : leurs fenêtres se lisent, hors de la liste des relevés de portefeuille. La question de D-0083 (point 8) reste à l'utilisateur ;
     - Dell balise désormais ses intérêts arrondis à la centaine de millions : la couverture des intérêts de la vue révisée en perd de la précision, sans que le calcul change.
+
+- **D-0100 — Mise à jour du modèle à l'as_of du 2026-12-19. Règles fixées avant tout tirage.**
+  (1) Origine : demande de l'utilisateur, le 2026-12-19 : « mets le modèle à jour à la date du jour ».
+  - C'est la dixième mise à jour (§11.5), après D-0074, D-0077, D-0083, D-0084, D-0085, D-0088, D-0093, D-0094 et D-0099.
+  - Lecture séquentielle par l'exécutant, sans sous-agent. Ni groupe, ni bloc de §14, ni critère des annexes E et F, ni seuil, ni lexique, ni règle de lecture ne change. Ni pull request ni tâche planifiée.
+
+  (2) Constat, sans tirage (2026-12-19, 08:02 UTC) :
+  - Le conteneur est celui de D-0088 à D-0099 : `db/` (2,3 Go) et `cache/` (2,8 Go) sont là, dépendances, crochet et User-Agent en place. Rien à reconstruire.
+  - Référence : les tables de `e826f14` (D-0099). Catalogue : 14 226 blocs, 13 453 clés, dont 13 071 lues ; file de lecture vide.
+  - Journal : 86 064 lignes. Dernière requête le 2026-12-12 à 16:46 UTC.
+  - Le 19 décembre 2026 est un samedi, comme le 12. EDGAR est fermé depuis le vendredi soir : tous les dépôts du 18 sont acceptés, et aucun ne porte la date du 19. La période va du 12 au 18 décembre : cinq jours de dépôt, du lundi 14 au vendredi 18. Aucun dépôt ne porte la date du 12, mais ce jour reste dans la fenêtre des recherches (D-0083, point 5).
+  - Les archives mensuelles de novembre des jeux de données (Notes, BDC) sont tirées depuis D-0099 ; celles de décembre ne paraîtront qu'en janvier. Une archive trimestrielle N-PORT peut paraître.
+
+  (3) Règles : celles de D-0099 (point 3), à l'as_of du 2026-12-19, avec ce que D-0099 a fixé en cours de route.
+  - Configuration : `as_of: "2026-12-19"`, et `as_of_previous` augmenté du 2026-12-12. `search_overlap_from` reste au 2026-10-27 : la fenêtre nouvelle d'une recherche va du 2026-12-12 au 2026-12-19.
+  - Tirage le jour même de l'as_of. L'heure de chaque tirage se consigne ici.
+  - Mode ordinaire : l'état laissé par D-0099 tient lieu d'exécution précédente. Catalogues préparés et files, file des annonces des BDC comprise (D-0099, point 9), se copient une fois sous `{nom}.2026-12-12` avant leur première réécriture ; seuls s'y ajoutent les blocs et les unités de la période nouvelle.
+  - Têtes à document d'enregistrement (Nscale, Anthropic), avant les phases : leurs submissions se tirent. Un amendement de S-1, un avis de prise d'effet, un 424B4 ou un premier rapport périodique se traite par une règle fixée ici avant toute lecture. Le premier rapport périodique d'Anthropic ferait revoir `reporting_start` et la série annuelle de §10.3.
+  - Ordre, réseau, archives, volumes et gardes de lecture : D-0085 (point 3), D-0088 (point 8) et le § 3 de `RUNBOOK.md`. Ne se lisent que les blocs tirés de dépôts de la période nouvelle, le 12 décembre compris, du plus récent au plus ancien ; une archive nouvelle des Notes est de la période, quelle que soit la date de ses dépôts. Listes `upd_20261219_groups` et `upd_20261219_s14` ; `upd_20261219_bodies` pour les corps de pièces que les en-têtes demandent ; `upd_20261219_pairs` pour les unités de paires.
+  - Ce que D-0099 a fixé et qui vaut pour cette exécution, sans règle nouvelle :
+    - le document principal d'un dépôt est le premier document de son en-tête SGML (point 8). Après `classify`, toute offre de classe inconnue se regarde avant le moindre relevé, et leur nombre se consigne ;
+    - toute phrase de réduction au prorata d'un amendement d'offre demande la décision de l'exécutant, « pro rated » compris (point 10) ;
+    - unités de paires (point 15) : `discovery pairs`, volume consigné, puis `prepare-pairs`, après `prepare-frontier` et avant le réassemblage ;
+    - le type `revenue_recognized` ne porte pas un montant que le texte dit différé (point 14) ;
+    - un jour que le texte n'écrit pas ne se prend pas dans un fait balisé : le contrôle des dates de la passe se refait avant le réassemblage (point 12) ;
+    - reprise d'un trimestre à l'autre : seul ce qui change se code, sous la clé d'instrument et dans la forme du trimestre précédent ; un passage repris à l'identique fait une abstention qui cite le bloc d'origine ; un solde à une date nouvelle fait une ligne (point 12).
+  - À suivre, laissé ouvert par D-0099 (point 10) : l'amendement final des trois offres sans résultat (Blackstone Private Credit Fund, Fidelity Private Credit Fund, New Mountain Private Credit Fund), le décompte définitif des deux offres de North Haven, l'offre du 30 novembre de Fidelity Private Credit Co LLC.
+  - Comparaison : `make compare` contre `e826f14`, puis clé par clé, l'as_of de chaque exécution lu comme un seul « run », une fenêtre dont la fin tombe le jour d'un as_of ne se comptant qu'une fois (D-0099, point 17). Chaque écart s'explique ici avant les rendus ; `delta.md` s'y compare aussi. `make state` avant le commit des tables (D-0091).
+  - Tests : un test qui fige un décompte de toute une table s'adapte à l'état nouveau, la raison écrite dans le test ; un test qui décrit une passe ancienne ne change pas (D-0099, point 13).
+
+  (4) Écart de procédure, et sa règle, écrite avant le changement :
+  - `RUNBOOK.md` (§ 3) fait retirer les listes de lecture de l'exécution précédente. Le test `LoadedTables.test_the_lines_of_the_run` de D-0099 relit les trois listes `upd_20261212_*` : il casserait à leur retrait. La commande écrite au RUNBOOK (`git rm work/lists/*.txt`) retirerait en outre les listes des revues de D-0095, D-0097 et D-0098, que leurs tests citent.
+  - Règle : les listes d'une mise à jour (`upd_<as_of>_*` et la liste de sa passe de correction) se retirent à la suivante ; une liste de revue que cite un test reste. Un test de tables ne relit pas les listes d'une mise à jour : celui de D-0099 garde ses décomptes sur les tables (lignes, blocs, passes) et perd la relecture des trois listes, dont il fige les tailles. `RUNBOOK.md` est corrigé.
+
+  (5) Identité : le User-Agent de l'environnement, le même depuis D-0087, sert seul pendant toute l'exécution. Sa valeur ne s'écrit pas dans le dépôt.
+
+  (6) Ordre et commits : la décision ; la configuration, le retrait des listes `upd_20261212_*` et `repass_d0099`, le test et le RUNBOOK du point 4 ; les têtes à document d'enregistrement ; le tronc ; la lecture des groupes ; les blocs de §14, chacun avec ses requêtes et ses volumes consignés ici avant toute lecture ; les montages ; la lecture de §14 ; l'intégration (contrôles, entités par extrait, réassemblage, comparaison, rendus, état, résultats ici) ; `make check`, commit, push ; rapport.
