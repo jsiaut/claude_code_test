@@ -62,7 +62,9 @@ Règles : D-0074 (point 3), D-0083 (points 3 et 5), D-0085 (point 3). Ordres de 
 
 1. **Décision et configuration**, commitées avant tout tirage :
    - `as_of` nouveau ; l'ancien s'ajoute à `as_of_previous` ; `search_overlap_from` ne change pas ;
-   - les listes de lecture de l'exécution précédente se retirent (`git rm work/lists/*.txt`).
+   - les listes de lecture de l'exécution précédente se retirent (`git rm work/lists/upd_<as_of précédent>_*.txt`,
+     et la liste de sa passe de correction). Une liste de revue que cite un test reste ; un test de tables ne relit
+     pas les listes d'une mise à jour (D-0100, point 4).
 2. **Têtes à document d'enregistrement** (Nscale, CIK 2110365 ; Anthropic, CIK 2130357 ;
    `discovery.non_filer.own_filings`) : tirer leurs `submissions` et regarder les dépôts de la période nouvelle. Un
    amendement de S-1, un avis de prise d'effet, un 424B4 ou un premier rapport périodique demande une règle écrite

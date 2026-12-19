@@ -316,11 +316,10 @@ class LoadedTables(unittest.TestCase):
         # la passe de correction remplace, au chargement, les lignes de ses deux blocs dans la passe principale
         per_pass = {p: (len(r), r["content_key"].nunique()) for p, r in self.mine.groupby("pass_id")}
         self.assertEqual(per_pass, {MAIN: (204, 110), FIX: (5, 2), PAIRS: (5, 2)})
-        lists = {n: set((ROOT / "work" / "lists" / f"upd_20261212_{n}.txt").read_text().split())
-                 for n in ("groups", "s14", "pairs")}
-        self.assertEqual({n: len(k) for n, k in lists.items()}, {"groups": 24, "s14": 88, "pairs": 2})
-        self.assertEqual(set(self.mine["content_key"]), lists["groups"] | lists["s14"] | lists["pairs"])
-        self.assertEqual(set(self.mine[self.mine["pass_id"] == PAIRS]["content_key"]), lists["pairs"])
+        # les listes de lecture de la mise à jour (24 blocs des groupes, 88 de §14, 2 unités de paires) se retirent à la
+        # suivante (D-0100, point 4) : le test ne les relit pas
+        self.assertEqual({k[:12] for k in self.mine[self.mine["pass_id"] == PAIRS]["content_key"]},
+                         {"0986fcaed5a3", "76f3b504a69e"})
 
     def test_only_the_correction_pass_is_registered(self):
         passes = config.load()["reading"]["correction_passes"]
