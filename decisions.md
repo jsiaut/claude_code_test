@@ -7120,3 +7120,13 @@ Ce fichier ne va pas à l'auditeur (§12.2).
     - trois lignes anciennes d'Alphabet gardent un bloc d'exposition sur des facilités non tirées (point 13) ;
     - Oracle balise la dotation de son trimestre comparatif arrondie à la centaine de millions : le levier de la vue révisée en perd de la précision à la quatrième décimale, sans que le calcul change ;
     - offres de rachat : les amendements finaux attendus depuis D-0099 ne sont pas parus, et deux offres du 18 décembre s'y ajoutent (point 10).
+  (15) Affichage de la cellule nouvelle du grand livre des laboratoires : règle écrite et commitée avant tout changement de code (2026-12-19, 12:49 UTC) :
+  - Constat, aux rendus du point 14 : la ligne de TeraWulf du grand livre se lit « rehaussement de crédit | interest | 1,7 % ».
+    - `interest` est une nature admise par le registre, sans libellé dans `LAB_NAT_FR` : c'est la première cellule du grand livre de cette nature. Les 68 cellules d'avant ont treize natures, toutes libellées.
+    - c'est aussi la première cellule du grand livre en unité `pure` (63 en dollars, 5 en actions). `lab_value` affiche une valeur sans unité en pourcentage à une décimale, forme écrite pour les parts balisées : 1,6875 % devient 1,7 %, alors que la pièce écrit le taux à quatre décimales.
+  - Règle :
+    - `interest` se dit « intérêts » ;
+    - une cellule de `lab_ledger` en unité `pure` s'affiche en pourcentage avec les décimales que porte sa valeur, une au moins, quatre au plus ;
+    - les 12 cellules `lab_tagged_value` en unité `pure` (parts balisées à deux décimales) gardent leur forme ;
+    - rien d'autre ne change : ni table, ni lecture, ni calcul. « l'an » ne s'ajoute pas : la pièce le dit, la cellule ne le porte pas.
+  - Attendu : une ligne de `synthesis.md` et de `audit/synthesis.md` (« intérêts | 1,6875 % ») et le texte d'un nombre publié dans `audit/numbers.csv` ; autant de nombres publiés (32 815) ; aucune table ne change.
