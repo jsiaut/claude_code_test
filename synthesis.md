@@ -1,6 +1,6 @@
 # Note de synthèse — fragilité financière de la chaîne IA
 
-*Exécution du 2026-12-12 · spec v6.14 · périmètre : premier passage, blocs `lender`, `text`, `discovery`, `paths`, `form_d`, `foreign`, `lender_portfolio`, `montages`, `lender_liabilities`, `nport`, `labs`, `ownership` de §14 · rendu généré depuis les tables `measures`, `controls` et `exclusions`, jamais édité à la main.*
+*Exécution du 2026-12-19 · spec v6.14 · périmètre : premier passage, blocs `lender`, `text`, `discovery`, `paths`, `form_d`, `foreign`, `lender_portfolio`, `montages`, `lender_liabilities`, `nport`, `labs`, `ownership` de §14 · rendu généré depuis les tables `measures`, `controls` et `exclusions`, jamais édité à la main.*
 
 ## En tête
 
@@ -15,13 +15,13 @@
 - **Ancrages de concepts (`concept_anchors`, annexe B) modifiés** depuis ce commit : second candidat de capex, D-0012 ; StockIssued1 retiré des additions payées en titres, D-0082.
 - **Périmètre couvert : premier passage et blocs `lender`, `text`, `discovery`, `paths`, `form_d`, `foreign`, `lender_portfolio`, `montages`, `lender_liabilities`, `nport`, `labs`, `ownership` de §14**, ouverts sur décision de l'utilisateur (`lender`, `text` le 2026-10-07 ; `discovery` le 2026-10-09 ; `paths`, `form_d` le 2026-10-10 ; `foreign` le 2026-10-10 ; `discovery` le 2026-10-10 ; `lender_portfolio` le 2026-10-10 ; `montages` le 2026-10-10 ; `lender_liabilities` le 2026-10-10 ; `nport` le 2026-10-19 ; `labs` le 2026-10-20, chaque fois après le rendement présenté). Premier passage : faits balisés des trente-quatre groupes, notes de parties liées, Item 404, Item 9A, Item 4 des 10-Q, continuité d'exploitation, items 1.01, 1.02, 3.03 et 8.01 des 8-K avec leurs pièces EX-10 et EX-4. Bloc `lender` : portefeuilles publiés des BDC (BDC Data Sets). Bloc `text` : notes d'investissements, de dette, de baux et d'engagements, texte autour des faits de concentration, items 2.01, 2.03 et 3.02 des 8-K, corps des EX-10 arrêtés à leur en-tête (les EX-4 arrêtés à leur en-tête restent exclus, §14 ne les rouvrant pas) ; tout le catalogue du bloc est lu, aucun bloc ne reste « non traité ». Bloc `discovery` : déposants hors du périmètre qui nomment un groupe (Notes Data Sets, recherche plein texte des EX-10 et des Form D), lus dans l'ordre du classement fixé d'avance (D-0036) ; la passe A est lue jusqu'au rang 2 641 du classement, puis la lecture est arrêtée sur décision de l'utilisateur (D-0041) ; le reste de la file reste « non traité ». Bloc `paths` : cycles orientés de longueur 2 ou 3 entre groupes, tirés des arêtes établies (D-0041). Bloc `form_d` : Form D des entités des groupes et des véhicules tiers nommés d'après un non-déposant (D-0041). Bloc `foreign` : dépôts 20-F, 40-F et 6-K des émetteurs étrangers que la spec nomme ou qui sont déjà dans une paire ou un cycle, cadre comptable relevé, aucune somme entre US GAAP et IFRS (D-0042). 
 - **Composition des agrégats entre groupes** (§9.6) : NVIDIA, Alphabet, Amazon, Meta, Microsoft, Oracle, CoreWeave, SpaceX, AMD, Broadcom, Marvell depuis le 2026-10-07; TeraWulf, Cipher, Core Scientific depuis le 2026-10-10; Nebius, IREN depuis le 2026-10-11; Applied Digital depuis le 2026-10-11; Dell, Supermicro depuis le 2026-10-16; Hut 8, Galaxy depuis le 2026-10-16; Akamai, Backblaze, Riot depuis le 2026-10-16; Blue Owl, Apollo, Blackstone depuis le 2026-10-17; Intel, Micron, TSMC depuis le 2026-10-18; ASML, SK hynix depuis le 2026-10-18; Cerebras depuis le 2026-10-22; Anthropic depuis le 2026-11-24. Tout agrégat entre groupes (paires, cycles, issues E.6 à E.9) change de composition à la date d'entrée d'un groupe : l'écart avec l'état publié avant tient d'abord à l'ajout, non à un fait économique. Fusions inversées (D-0043) : TeraWulf, réalisée le 2021-12-13 avec IKONICS Corporation comme déclarant légal ; Cipher, réalisée le 2021-08-27 avec Good Works Acquisition Corp. comme déclarant légal ; Core Scientific, réalisée le 2022-01-19 avec Power & Digital Infrastructure Acquisition Corp. comme déclarant légal ; Galaxy, réalisée le 2025-05-13 avec Galaxy Digital Inc. (anciennement Galaxy Digital Pubco Inc.), sans filiale avant la réorganisation comme déclarant légal ; Blue Owl, réalisée le 2021-05-19 avec Altimar Acquisition Corporation (SPAC) comme déclarant légal ; les rapports antérieurs du déclarant légal présentent une autre entité et restent hors du groupe, dont l'historique est tronqué à gauche. Autres ruptures d'historique (D-0048) : Nebius au 2024-07-12 (Yandex N.V. (activités russes cédées)) ; IREN au 2024-07-01 (rapports en IFRS (20-F, 6-K)) ; les dépôts antérieurs restent hors du groupe.
-- **Résultat principal (E.7) : discrimination possible au sens de E.7.** 56 % des issues de E.1 et E.2 au point de tête (10 %) sont indéterminées, sur 210 issues ; motifs : précondition non remplie : 46, intervalle à cheval sur le seuil : 41, historique tronqué : 14, recherche incomplète : 11, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) : 4, caviardé : 1. Issues déterminées : E.1 non étayé 84, E.1 étayé 9. E.2 seule (dépendance de revenu) : 105 issues indéterminées sur 105. Une issue « non étayé » de E.1 dit qu'aucune pièce de lien (L1 à L5) n'est trouvée sous une recherche complète au sens de E.0, non que le financement soit sans rapport avec les achats. Complète veut dire que tous les blocs du catalogue de lecture des dépôts de la paire sont lus (notes, items de 8-K, pièces annexées, Items 404, 9A et 4) ; le rapport de gestion et la description de l'activité n'en font pas partie, si bien qu'une pièce L5 qui ne serait que là échapperait à la recherche (D-0069, point 8). La découverte (§14) n'étant lue que sur les premiers rangs de son classement, les paires dont le client a encore des dépôts à lire restent indéterminées.
-- **Contrôles comptables, vue `as_known`** : `mismatch` 1 653, `not_testable` 1 228, `ok` 31 816, `tautological` 1 460 (un contrôle `tautological` n'est jamais compté comme réussi ; un `mismatch` est un résultat publié, avec son code d'explication, dans `controls`).
-- **Contrôles comptables, vue `revised`** : `mismatch` 2 904, `not_testable` 1 674, `ok` 31 170, `tautological` 1 460.
-  Par contrôle (`mismatch` sur total, vue `as_known`) : C10 212/908, C11 103/865, C12 324/2 121, C13 0/372, C14 87/1 238, C15 146/881, C16 2/547, C1 295/15 966, C2 170/9 475, C3 221/660, C5 0/277, C6 0/1 460, C7 10/551, C8 77/209, C9 6/627.
-- **Exclusions principales** : `not_processed` 27 876, `pending_entity` 1 983, `out_of_scope` 1 326, `financial_parties_only` 382, `conflicting` 267, `invalid_aggregate` 57, `parse_failed` 34, `submitted_draft` 30, `history_left_censored` 12, `not_public` 2.
-- **Doublons de clé primaire écartés à l'assemblage** (une ligne gardée par clé, la dernière ; D-0069, point 9) : `entities` 1, dont 1 clé(s) en collision, `exclusions` 2, dont 0 clé(s) en collision, `measures` 712, dont 249 clé(s) en collision.
-- **Arrêt (§11.4)** : aucun ; refus 403 de la SEC au journal : 0, réponses 429 de la SEC : 253, et la dernière requête a abouti ; groupes dont plus de la moitié des périodes testées sont en échec (contrôles non provisoires, vue `as_known`, `mismatch` plus nombreux que `ok`) : 0 sur 32 ; périodes en échec : 21 sur 937.
+- **Résultat principal (E.7) : discrimination possible au sens de E.7.** 56 % des issues de E.1 et E.2 au point de tête (10 %) sont indéterminées, sur 214 issues ; motifs : précondition non remplie : 47, intervalle à cheval sur le seuil : 41, historique tronqué : 14, recherche incomplète : 12, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) : 4, caviardé : 1. Issues déterminées : E.1 non étayé 85, E.1 étayé 10. E.2 seule (dépendance de revenu) : 107 issues indéterminées sur 107. Une issue « non étayé » de E.1 dit qu'aucune pièce de lien (L1 à L5) n'est trouvée sous une recherche complète au sens de E.0, non que le financement soit sans rapport avec les achats. Complète veut dire que tous les blocs du catalogue de lecture des dépôts de la paire sont lus (notes, items de 8-K, pièces annexées, Items 404, 9A et 4) ; le rapport de gestion et la description de l'activité n'en font pas partie, si bien qu'une pièce L5 qui ne serait que là échapperait à la recherche (D-0069, point 8). La découverte (§14) n'étant lue que sur les premiers rangs de son classement, les paires dont le client a encore des dépôts à lire restent indéterminées.
+- **Contrôles comptables, vue `as_known`** : `mismatch` 1 664, `not_testable` 1 231, `ok` 31 938, `tautological` 1 464 (un contrôle `tautological` n'est jamais compté comme réussi ; un `mismatch` est un résultat publié, avec son code d'explication, dans `controls`).
+- **Contrôles comptables, vue `revised`** : `mismatch` 2 915, `not_testable` 1 679, `ok` 31 290, `tautological` 1 464.
+  Par contrôle (`mismatch` sur total, vue `as_known`) : C10 213/913, C11 103/869, C12 332/2 136, C13 0/375, C14 87/1 241, C15 146/883, C16 2/549, C1 295/16 023, C2 170/9 512, C3 222/662, C5 0/277, C6 0/1 464, C7 10/553, C8 78/210, C9 6/630.
+- **Exclusions principales** : `not_processed` 27 889, `pending_entity` 1 988, `out_of_scope` 1 330, `financial_parties_only` 383, `conflicting` 267, `invalid_aggregate` 57, `parse_failed` 34, `submitted_draft` 30, `history_left_censored` 12, `not_public` 2.
+- **Doublons de clé primaire écartés à l'assemblage** (une ligne gardée par clé, la dernière ; D-0069, point 9) : `entities` 1, dont 1 clé(s) en collision, `exclusions` 2, dont 0 clé(s) en collision, `measures` 716, dont 250 clé(s) en collision.
+- **Arrêt (§11.4)** : aucun ; refus 403 de la SEC au journal : 2, réponses 429 de la SEC : 254, et la dernière requête a abouti ; groupes dont plus de la moitié des périodes testées sont en échec (contrôles non provisoires, vue `as_known`, `mismatch` plus nombreux que `ok`) : 0 sur 32 ; périodes en échec : 21 sur 940.
 
 ## Événements (annexe F)
 
@@ -87,6 +87,8 @@ Chaque événement est un observable daté, avec sa pièce ; aucune somme, aucun
 - F2 (flux après financement des contreparties négatif) — rendu public le 2026-06-22, rattaché au trimestre clos le 2026-05-31 ; pièce : faits balisés.
 - F1 (capex décaissé supérieur au CFO deux trimestres de suite) — rendu public le 2026-09-11, rattaché au trimestre clos le 2026-08-31 ; pièce : 10-Q 0001193125-26-389274.
 - F2 (flux après financement des contreparties négatif) — rendu public le 2026-09-11, rattaché au trimestre clos le 2026-08-31 ; pièce : faits balisés.
+- F1 (capex décaissé supérieur au CFO deux trimestres de suite) — rendu public le 2026-12-15, rattaché au trimestre clos le 2026-11-30 ; pièce : 10-Q 0001193125-26-389274, 10-Q 0001193125-26-497485.
+- F2 (flux après financement des contreparties négatif) — rendu public le 2026-12-15, rattaché au trimestre clos le 2026-11-30 ; pièce : faits balisés.
 
 **CoreWeave**
 
@@ -645,22 +647,22 @@ Chaque événement est un observable daté, avec sa pièce ; aucune somme, aucun
 
 États de couverture des cellules de l'annexe F (groupe × trimestre ; F11 à F14 : véhicule BDC × date de bilan, D-0045 et D-0047 ; F15 : véhicule × offre de rachat ; F16 : véhicule × offre qui clôt une série), pour lire ce qui n'a pas été observé :
 
-- F1 : calculée / événement 138 ; calculée / sans événement 359 ; indéterminée 301
-- F2 : calculée / événement 202 ; calculée / sans événement 336 ; indéterminée 260
-- F3 : calculée / sans événement 581 ; partielle / sans événement 217
-- F4 : calculée / événement 29 ; calculée / sans événement 515 ; partielle / sans événement 254
-- F5 : calculée / événement 104 ; calculée / sans événement 477 ; indéterminée 217
-- F6 : calculée / événement 8 ; indéterminée 790
-- F7 : calculée / événement 5 ; calculée / sans événement 105 ; indéterminée 688
-- F8 : calculée / événement 33 ; calculée / sans événement 432 ; indéterminée 333
-- F9 : calculée / sans événement 747 ; indéterminée 51
-- F10 : calculée / événement 10 ; calculée / sans événement 571 ; indéterminée 217
+- F1 : calculée / événement 139 ; calculée / sans événement 361 ; indéterminée 301
+- F2 : calculée / événement 203 ; calculée / sans événement 338 ; indéterminée 260
+- F3 : calculée / sans événement 584 ; partielle / sans événement 217
+- F4 : calculée / événement 29 ; calculée / sans événement 518 ; partielle / sans événement 254
+- F5 : calculée / événement 104 ; calculée / sans événement 480 ; indéterminée 217
+- F6 : calculée / événement 8 ; indéterminée 793
+- F7 : calculée / événement 5 ; calculée / sans événement 105 ; indéterminée 691
+- F8 : calculée / événement 33 ; calculée / sans événement 435 ; indéterminée 333
+- F9 : calculée / sans événement 750 ; indéterminée 51
+- F10 : calculée / événement 10 ; calculée / sans événement 574 ; indéterminée 217
 - F11 : calculée / événement 557 ; calculée / sans événement 1 096 ; indéterminée 607
 - F12 : calculée / événement 229 ; calculée / sans événement 641 ; indéterminée 1 390
 - F13 : indéterminée 2 260
 - F14 : calculée / événement 204 ; calculée / sans événement 566 ; indéterminée 1 786
-- F15 : calculée / événement 93 ; calculée / sans événement 511 ; indéterminée 66
-- F16 : calculée / événement 6 ; calculée / sans événement 459 ; indéterminée 46
+- F15 : calculée / événement 93 ; calculée / sans événement 511 ; indéterminée 68
+- F16 : calculée / événement 6 ; calculée / sans événement 460 ; indéterminée 46
 
 ## Fragilité, par groupe
 
@@ -918,36 +920,36 @@ Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans 
 
 ### Oracle (ORCL)
 
-Dernière information balisée utilisée : 2026-09-11.
+Dernière information balisée utilisée : 2026-12-15.
 
-| Mesure (trimestre clos le) | 2025-11-30 | 2026-02-28 | 2026-05-31 | 2026-08-31 |
+| Mesure (trimestre clos le) | 2026-02-28 | 2026-05-31 | 2026-08-31 | 2026-11-30 |
 | --- | ---: | ---: | ---: | ---: |
-| Croissance du revenu (glissement annuel) | 14,2 % | 21,7 % | 20,6 % | 29,6 % |
-| Croissance du revenu (douze mois glissants) | 11,1 % | 14,9 % | 17,4 % | 21,6 % |
-| Capex décaissé ÷ CFO | 5,82 x | 2,61 x | 1,13 x | 1,23 x |
+| Croissance du revenu (glissement annuel) | 21,7 % | 20,6 % | 29,6 % | 37,6 % |
+| Croissance du revenu (douze mois glissants) | 14,9 % | 17,4 % | 21,6 % | 27,5 % |
+| Capex décaissé ÷ CFO | 2,61 x | 1,13 x | 1,23 x | 4,81 x |
 | Capex ÷ CFO, additions non monétaires comprises | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
-| Flux disponible (CFO − capex) | -9 967 M$ | -11 484 M$ | -1 873 M$ | -5 396 M$ |
-| Flux disponible après locations-financement | -10 080 M$ | -11 571 M$ | n.d. (terme manquant) | n.d. (terme manquant) |
-| Flux après financement des contreparties | -9 967 M$ | -11 484 M$ | -1 873 M$ | -5 396 M$ |
-| Délai de recouvrement (créances) | 53 j | 56 j | 50 j | 54 j |
-| Obligations de prestation restantes (RPO) | 523 300 M$ | 552 600 M$ | 638 000 M$ | 664 000 M$ |
-| Dette ÷ (résultat opérationnel + dotations) | 4,22 x | 4,86 x | 4,33 x | 3,69 x |
-| Passifs locatifs ÷ (résultat opérationnel + dotations) | 0,92 x | 0,99 x | 1,27 x | 1,29 x |
+| Flux disponible (CFO − capex) | -11 484 M$ | -1 873 M$ | -5 396 M$ | -24 418 M$ |
+| Flux disponible après locations-financement | -11 571 M$ | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Flux après financement des contreparties | -11 484 M$ | -1 873 M$ | -5 396 M$ | -24 418 M$ |
+| Délai de recouvrement (créances) | 56 j | 50 j | 54 j | 56 j |
+| Obligations de prestation restantes (RPO) | 552 600 M$ | 638 000 M$ | 664 000 M$ | 638 000 M$ |
+| Dette ÷ (résultat opérationnel + dotations) | 4,86 x | 4,33 x | 3,69 x | 3,47 x |
+| Passifs locatifs ÷ (résultat opérationnel + dotations) | 0,99 x | 1,27 x | 1,29 x | 1,36 x |
 | *Rang 2 : rentabilité, fonds de roulement, capitaux propres* |  |  |  |  |
 | Marge brute | n.d. (concept non résolu) | n.d. (concept non résolu) | n.d. (concept non résolu) | n.d. (concept non résolu) |
-| Marge opérationnelle | 29,5 % | 31,8 % | 32,0 % | 34,8 % |
-| Capex décaissé ÷ revenu | 0,75 x | 1,08 x | 0,86 x | 1,47 x |
-| Flux disponible après rémunération en actions | -11 123 M$ | -12 812 M$ | -3 076 M$ | -6 523 M$ |
-| Rémunération en actions ÷ CFO | 0,56 x | 0,19 x | 0,08 x | 0,05 x |
-| Écart CFO − résultat net | -4 069 M$ | 3 430 M$ | 10 316 M$ | 18 343 M$ |
-| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 4,80 x | 4,73 x | 4,48 x | 4,52 x |
-| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | -10 640 M$ (partiel) | -8 636 M$ (partiel) | -10 508 M$ (partiel) | -14 355 M$ (partiel) |
-| Capitaux propres | 29 951 M$ | 38 495 M$ | 42 508 M$ | 66 772 M$ |
-| Résultats non distribués (déficit si négatif) | -9 355 M$ | -7 092 M$ | -4 309 M$ | -1 114 M$ |
-| Variation du nombre moyen dilué d'actions (sur un an) | 1,8 % | 1,3 % | n.d. (non publié) | 3,1 % |
-| En-cours ÷ immobilisations brutes | n.d. (non publié) | n.d. (non publié) | 32,6 % | 31,6 % |
-| Variation des en-cours ÷ capex décaissé | n.d. (non publié) | n.d. (non publié) | n.d. (période antérieure absente) | 30,1 % |
-| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (non publié) | n.d. (non publié) | n.d. (période antérieure absente) | n.d. (concept non résolu) |
+| Marge opérationnelle | 31,8 % | 32,0 % | 34,8 % | 33,6 % |
+| Capex décaissé ÷ revenu | 1,08 x | 0,86 x | 1,47 x | 1,40 x |
+| Flux disponible après rémunération en actions | -12 812 M$ | -3 076 M$ | -6 523 M$ | -25 558 M$ |
+| Rémunération en actions ÷ CFO | 0,19 x | 0,08 x | 0,05 x | 0,18 x |
+| Écart CFO − résultat net | 3 430 M$ | 10 316 M$ | 18 343 M$ | 1 449 M$ |
+| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 4,73 x | 4,48 x | 4,52 x | 4,62 x |
+| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | -8 636 M$ (partiel) | -10 508 M$ (partiel) | -14 355 M$ (partiel) | -13 658 M$ (partiel) |
+| Capitaux propres | 38 495 M$ | 42 508 M$ | 66 772 M$ | 81 235 M$ |
+| Résultats non distribués (déficit si négatif) | -7 092 M$ | -4 309 M$ | -1 114 M$ | 2 239 M$ |
+| Variation du nombre moyen dilué d'actions (sur un an) | 1,3 % | n.d. (non publié) | 3,1 % | 5,8 % |
+| En-cours ÷ immobilisations brutes | n.d. (non publié) | 32,6 % | 31,6 % | 26,8 % |
+| Variation des en-cours ÷ capex décaissé | n.d. (non publié) | n.d. (période antérieure absente) | 30,1 % | 0,8 % |
+| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (non publié) | n.d. (période antérieure absente) | n.d. (concept non résolu) | n.d. (concept non résolu) |
 
 | Mesure (exercice clos le) | 2025-05-31 | 2026-05-31 |
 | --- | ---: | ---: |
@@ -964,7 +966,7 @@ Baux non commencés au 2026-05-31 (pont ouverture + nouveaux − commencés = cl
 
 Durées d'amortissement publiées (exercice clos le 2026-05-31) : Servers and Networking Equipment (valeur unique) 6,0 ans ; Building And Building Improvements (borne basse) 1,0 ans ; Building And Building Improvements (borne haute) 40,0 ans ; Furniture And Fixtures (borne basse) 5,0 ans ; Furniture And Fixtures (borne haute) 15,0 ans ; Machinery And Equipment (borne basse) 1,0 ans ; Machinery And Equipment (borne haute) 6,0 ans.
 
-Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 25 ; clauses financières — sans événement 13, sans événement 12 ; items de détresse (8-K) — sans événement 25 ; continuité d'exploitation — sans événement 25 ; dépôt tardif — sans événement 25 ; faiblesse du contrôle interne — sans événement 25 ; actifs nantis — sans événement 13, indéterminée 12.
+Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 26 ; clauses financières — sans événement 14, sans événement 12 ; items de détresse (8-K) — sans événement 26 ; continuité d'exploitation — sans événement 26 ; dépôt tardif — sans événement 26 ; faiblesse du contrôle interne — sans événement 26 ; actifs nantis — sans événement 14, indéterminée 12.
 
 ### CoreWeave (CRWV)
 
@@ -1116,53 +1118,53 @@ Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans 
 
 ### Broadcom (AVGO)
 
-Dernière information balisée utilisée : 2026-09-10.
+Dernière information balisée utilisée : 2026-12-16.
 
-| Mesure (trimestre clos le) | 2025-11-02 | 2026-02-01 | 2026-05-03 | 2026-08-02 |
+| Mesure (trimestre clos le) | 2026-02-01 | 2026-05-03 | 2026-08-02 | 2026-11-01 |
 | --- | ---: | ---: | ---: | ---: |
-| Croissance du revenu (glissement annuel) | 28,2 % | 29,5 % | 47,9 % | 85,5 % |
-| Croissance du revenu (douze mois glissants) | 23,9 % | 25,2 % | 32,3 % | 48,7 % |
-| Capex décaissé ÷ CFO | 0,03 x | 0,03 x | 0,02 x | 0,04 x |
-| Capex ÷ CFO, additions non monétaires comprises | n.d. (terme manquant) | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) |
-| Flux disponible (CFO − capex) | 7 466 M$ | 8 010 M$ | 10 262 M$ | 13 665 M$ |
+| Croissance du revenu (glissement annuel) | 29,5 % | 47,9 % | 85,5 % | 96,7 % |
+| Croissance du revenu (douze mois glissants) | 25,2 % | 32,3 % | 48,7 % | 66,7 % |
+| Capex décaissé ÷ CFO | 0,03 x | 0,02 x | 0,04 x | 0,07 x |
+| Capex ÷ CFO, additions non monétaires comprises | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Flux disponible (CFO − capex) | 8 010 M$ | 10 262 M$ | 13 665 M$ | 13 344 M$ |
 | Flux disponible après locations-financement | n.d. (concept non résolu) | n.d. (concept non résolu) | n.d. (concept non résolu) | n.d. (concept non résolu) |
-| Flux après financement des contreparties | 7 466 M$ | 8 010 M$ | 10 262 M$ | 13 665 M$ |
-| Délai de recouvrement (créances) | 36 j | 40 j | 44 j | 42 j |
-| Obligations de prestation restantes (RPO) | 33 300 M$ | 45 000 M$ | 164 600 M$ | 179 200 M$ |
-| Dette ÷ (résultat opérationnel + dotations) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | 1,16 x |
+| Flux après financement des contreparties | 8 010 M$ | 10 262 M$ | 13 665 M$ | 13 344 M$ |
+| Délai de recouvrement (créances) | 40 j | 44 j | 42 j | 51 j |
+| Obligations de prestation restantes (RPO) | 45 000 M$ | 164 600 M$ | 179 200 M$ | 186 000 M$ |
+| Dette ÷ (résultat opérationnel + dotations) | n.d. (terme manquant) | n.d. (terme manquant) | 1,16 x | 0,90 x |
 | Passifs locatifs ÷ (résultat opérationnel + dotations) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
 | *Rang 2 : rentabilité, fonds de roulement, capitaux propres* |  |  |  |  |
-| Marge brute | 68,0 % | 68,1 % | 69,5 % | 69,1 % |
-| Marge opérationnelle | 41,7 % | 44,3 % | 48,6 % | 53,9 % |
-| Capex décaissé ÷ revenu | 0,01 x | 0,01 x | 0,01 x | 0,02 x |
-| Flux disponible après rémunération en actions | 5 271 M$ | 5 834 M$ | 8 170 M$ | 11 646 M$ |
-| Rémunération en actions ÷ CFO | 0,28 x | 0,26 x | 0,20 x | 0,14 x |
-| Écart CFO − résultat net | n.d. (terme manquant) | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) |
-| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 7,94 x | 8,86 x | 10,41 x | 13,74 x |
-| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | -1 614 M$ | 122 M$ | 2 783 M$ | 4 729 M$ |
+| Marge brute | 68,1 % | 69,5 % | 69,1 % | 67,7 % |
+| Marge opérationnelle | 44,3 % | 48,6 % | 53,9 % | 54,8 % |
+| Capex décaissé ÷ revenu | 0,01 x | 0,01 x | 0,02 x | 0,03 x |
+| Flux disponible après rémunération en actions | 5 834 M$ | 8 170 M$ | 11 646 M$ | 11 303 M$ |
+| Rémunération en actions ÷ CFO | 0,26 x | 0,20 x | 0,14 x | 0,14 x |
+| Écart CFO − résultat net | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 8,86 x | 10,41 x | 13,74 x | 18,22 x |
+| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | 122 M$ | 2 783 M$ | 4 729 M$ | 9 651 M$ |
 | Capitaux propres | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) |
-| Résultats non distribués (déficit si négatif) | 9 761 M$ | 6 520 M$ | 12 166 M$ | 22 151 M$ |
-| Variation du nombre moyen dilué d'actions (sur un an) | n.d. (non publié) | 1,1 % | 1,0 % | 0,6 % |
-| En-cours ÷ immobilisations brutes | 1,1 % | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) |
-| Variation des en-cours ÷ capex décaissé | n.d. (période antérieure absente) | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) |
-| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (période antérieure absente) | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) |
+| Résultats non distribués (déficit si négatif) | 6 520 M$ | 12 166 M$ | 22 151 M$ | 34 761 M$ |
+| Variation du nombre moyen dilué d'actions (sur un an) | 1,1 % | 1,0 % | 0,6 % | n.d. (non publié) |
+| En-cours ÷ immobilisations brutes | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) | 8,0 % |
+| Variation des en-cours ÷ capex décaissé | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) | n.d. (période antérieure absente) |
+| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (non publié) | n.d. (non publié) | n.d. (non publié) | n.d. (période antérieure absente) |
 
 | Mesure (exercice clos le) | 2025-11-02 | 2026-11-01 |
 | --- | ---: | ---: |
-| Principal dû à 12 mois ÷ trésorerie | 0,19 x | n.d. (terme manquant) |
-| Principal dû à 24 mois ÷ trésorerie | 0,35 x | n.d. (terme manquant) |
+| Principal dû à 12 mois ÷ trésorerie | 0,19 x | 0,00 x |
+| Principal dû à 24 mois ÷ trésorerie | 0,35 x | 0,18 x |
 | Gains et pertes sur participations | n.d. (concept non résolu) | n.d. (concept non résolu) |
 | Dépréciations d'investissements | n.d. (concept non résolu) | n.d. (concept non résolu) |
 | Additions en location-financement | n.d. (non publié) | n.d. (non publié) |
 | Additions financées par le vendeur | n.d. (concept non résolu) | n.d. (concept non résolu) |
 | Additions payées en titres | n.d. (concept non résolu) | n.d. (concept non résolu) |
 
-Obligations d'achat publiées au 2026-11-01 (flux non actualisés, tranches telles que publiées, aucun total ajouté par le modèle) : total publié n.d. (non publié).
-Baux non commencés au 2026-11-01 (pont ouverture + nouveaux − commencés = clôture) : ouverture n.d. (concept non résolu) ; nouveaux n.d. (non publié) ; commencés n.d. (non publié) ; clôture n.d. (concept non résolu).
+Obligations d'achat publiées au 2026-11-01 (flux non actualisés, tranches telles que publiées, aucun total ajouté par le modèle) : after_year_5 317 M$ ; total publié 130 471 M$ ; within_12m 27 318 M$ ; year_2 96 499 M$ ; year_3 5 789 M$ ; year_4 276 M$ ; year_5 272 M$.
+Baux non commencés au 2026-11-01 (pont ouverture + nouveaux − commencés = clôture) : ouverture n.d. (concept non résolu) ; nouveaux n.d. (non publié) ; commencés n.d. (non publié) ; clôture 394 M$.
 
 Durées d'amortissement publiées (exercice clos le 2025-11-02) : Buildings and Leasehold Improvements (borne basse) 15,0 ans ; Buildings and Leasehold Improvements (borne haute) 40,0 ans ; Machinery And Equipment (borne basse) 3,0 ans ; Machinery And Equipment (borne haute) 10,0 ans.
 
-Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 23 ; clauses financières — sans événement 23 ; items de détresse (8-K) — sans événement 23 ; continuité d'exploitation — sans événement 23 ; dépôt tardif — sans événement 23 ; faiblesse du contrôle interne — sans événement 23 ; actifs nantis — sans événement 23.
+Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 24 ; clauses financières — sans événement 24 ; items de détresse (8-K) — sans événement 24 ; continuité d'exploitation — sans événement 24 ; dépôt tardif — sans événement 24 ; faiblesse du contrôle interne — sans événement 24 ; actifs nantis — sans événement 24.
 
 ### Marvell (MRVL)
 
@@ -2060,36 +2062,36 @@ Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans 
 
 ### Micron (MU)
 
-Dernière information balisée utilisée : 2026-10-09.
+Dernière information balisée utilisée : 2026-12-18.
 
-| Mesure (trimestre clos le) | 2025-11-27 | 2026-02-26 | 2026-05-28 | 2026-09-03 |
+| Mesure (trimestre clos le) | 2026-02-26 | 2026-05-28 | 2026-09-03 | 2026-12-03 |
 | --- | ---: | ---: | ---: | ---: |
-| Croissance du revenu (glissement annuel) | 56,7 % | 196,3 % | 345,7 % | 379,3 % |
-| Croissance du revenu (douze mois glissants) | 45,4 % | 85,5 % | 167,0 % | 256,3 % |
-| Capex décaissé ÷ CFO | 0,64 x | 0,54 x | 0,31 x | 0,25 x |
-| Capex ÷ CFO, additions non monétaires comprises | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
-| Flux disponible (CFO − capex) | 3 022 M$ | 5 516 M$ | 17 562 M$ | 32 863 M$ |
-| Flux disponible après locations-financement | 2 899 M$ | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
-| Flux après financement des contreparties | 3 022 M$ | 5 516 M$ | 17 562 M$ | 32 863 M$ |
-| Délai de recouvrement (créances) | 68 j | 66 j | 68 j | 65 j |
-| Obligations de prestation restantes (RPO) | n.d. (non publié) | n.d. (non publié) | 5 000 M$ | 134 000 M$ |
-| Dette ÷ (résultat opérationnel + dotations) | 0,40 x | n.d. (terme manquant) | n.d. (terme manquant) | 0,03 x |
-| Passifs locatifs ÷ (résultat opérationnel + dotations) | 0,16 x | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Croissance du revenu (glissement annuel) | 196,3 % | 345,7 % | 379,3 % | 366,3 % |
+| Croissance du revenu (douze mois glissants) | 85,5 % | 167,0 % | 256,3 % | 332,9 % |
+| Capex décaissé ÷ CFO | 0,54 x | 0,31 x | 0,25 x | 0,27 x |
+| Capex ÷ CFO, additions non monétaires comprises | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (non publié) |
+| Flux disponible (CFO − capex) | 5 516 M$ | 17 562 M$ | 32 863 M$ | 35 038 M$ |
+| Flux disponible après locations-financement | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Flux après financement des contreparties | 5 516 M$ | 17 562 M$ | 32 863 M$ | 35 037 M$ |
+| Délai de recouvrement (créances) | 66 j | 68 j | 65 j | 63 j |
+| Obligations de prestation restantes (RPO) | n.d. (non publié) | 5 000 M$ | 134 000 M$ | 172 000 M$ |
+| Dette ÷ (résultat opérationnel + dotations) | n.d. (terme manquant) | n.d. (terme manquant) | 0,03 x | n.d. (terme manquant) |
+| Passifs locatifs ÷ (résultat opérationnel + dotations) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
 | *Rang 2 : rentabilité, fonds de roulement, capitaux propres* |  |  |  |  |
-| Marge brute | 56,0 % | 74,4 % | 84,6 % | 86,8 % |
-| Marge opérationnelle | 45,0 % | 67,6 % | 80,4 % | 80,7 % |
-| Capex décaissé ÷ revenu | 0,40 x | 0,27 x | 0,19 x | 0,20 x |
-| Flux disponible après rémunération en actions | 2 732 M$ | 5 207 M$ | 17 207 M$ | 32 484 M$ |
-| Rémunération en actions ÷ CFO | 0,03 x | 0,03 x | 0,01 x | 0,01 x |
-| Écart CFO − résultat net | 3 171 M$ | -1 882 M$ | -2 855 M$ | 6 272 M$ |
-| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 31,71 x | 79,59 x | 257,58 x | 937,17 x |
-| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | 18 389 M$ (partiel) | 25 581 M$ (partiel) | 39 592 M$ (partiel) | 46 569 M$ (partiel) |
-| Capitaux propres | 58 806 M$ | 72 459 M$ | 100 724 M$ | 138 378 M$ |
-| Résultats non distribués (déficit si négatif) | 53 344 M$ | 66 824 M$ | 94 682 M$ | 131 851 M$ |
-| Variation du nombre moyen dilué d'actions (sur un an) | 1,4 % | 1,7 % | 1,8 % | n.d. (non publié) |
-| En-cours ÷ immobilisations brutes | 5,0 % | 6,3 % | 8,7 % | 8,5 % |
-| Variation des en-cours ÷ capex décaissé | 3,2 % | 28,1 % | 44,1 % | 4,4 % |
-| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) |
+| Marge brute | 74,4 % | 84,6 % | 86,8 % | 86,7 % |
+| Marge opérationnelle | 67,6 % | 80,4 % | 80,7 % | 82,9 % |
+| Capex décaissé ÷ revenu | 0,27 x | 0,19 x | 0,20 x | 0,21 x |
+| Flux disponible après rémunération en actions | 5 207 M$ | 17 207 M$ | 32 484 M$ | 34 577 M$ |
+| Rémunération en actions ÷ CFO | 0,03 x | 0,01 x | 0,01 x | 0,01 x |
+| Écart CFO − résultat net | -1 882 M$ | -2 855 M$ | 6 272 M$ | 1 037 M$ |
+| Résultat opérationnel ÷ charge d'intérêts (12 mois) | 79,59 x | 257,58 x | 937,17 x | 4 561,47 x |
+| Fonds de roulement (créances + stocks − fournisseurs − passifs de contrat) | 25 581 M$ (partiel) | 39 592 M$ (partiel) | 46 569 M$ (partiel) | 55 168 M$ (partiel) |
+| Capitaux propres | 72 459 M$ | 100 724 M$ | 138 378 M$ | 184 197 M$ |
+| Résultats non distribués (déficit si négatif) | 66 824 M$ | 94 682 M$ | 131 851 M$ | 177 504 M$ |
+| Variation du nombre moyen dilué d'actions (sur un an) | 1,7 % | 1,8 % | n.d. (non publié) | 0,7 % |
+| En-cours ÷ immobilisations brutes | 6,3 % | 8,7 % | 8,5 % | 9,4 % |
+| Variation des en-cours ÷ capex décaissé | 28,1 % | 44,1 % | 4,4 % | 16,8 % |
+| Intérêts capitalisés ÷ en-cours moyen (trimestre, non annualisé) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (terme manquant) | n.d. (non publié) |
 
 | Mesure (exercice clos le) | 2025-08-28 | 2026-09-03 |
 | --- | ---: | ---: |
@@ -2106,7 +2108,7 @@ Baux non commencés au 2026-09-03 (pont ouverture + nouveaux − commencés = cl
 
 Durées d'amortissement publiées (exercice clos le 2026-09-03) : Building And Building Improvements (borne basse) 10,0 ans ; Building And Building Improvements (borne haute) 30,0 ans ; Equipment (valeur unique) 7,0 ans ; Other Machinery and Equipment (borne haute) 7,0 ans ; Software And Software Development Costs (borne basse) 3,0 ans ; Software And Software Development Costs (borne haute) 5,0 ans.
 
-Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 24 ; clauses financières — sans événement 24 ; items de détresse (8-K) — sans événement 24 ; continuité d'exploitation — sans événement 24 ; dépôt tardif — sans événement 24 ; faiblesse du contrôle interne — sans événement 24 ; actifs nantis — sans événement 24.
+Signaux sur la fenêtre (trimestres) : auditeur ou correction d'erreur — sans événement 25 ; clauses financières — sans événement 25 ; items de détresse (8-K) — sans événement 25 ; continuité d'exploitation — sans événement 25 ; dépôt tardif — sans événement 25 ; faiblesse du contrôle interne — sans événement 25 ; actifs nantis — sans événement 25.
 
 ### TSMC (TSM)
 
@@ -2948,57 +2950,57 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Broadcom → Apple Inc.
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
 
 ### Broadcom → Silicon Manufacturing Partners Pte. Ltd.
 
 - Conclusion : **causalité non établie** ; structure financière seulement ; lien non trouvé, recherche complète au sens de E.0 ; 5 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 28 trimestres ; sensibilité `ever_financed` : actif 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : entre 0 % et 18 % ; 2022-10-30 : entre 0 % et 20 % ; 2023-10-29 : entre 0 % et 22 % ; 2024-11-03 : entre 0 % et 28 % ; 2025-11-02 : entre 0 % et 32 %.
-- Dépendance du carnet (RPO) : 22 cellules indéterminées (non publié), 24 cellules indéterminées (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 29 trimestres ; sensibilité `ever_financed` : actif 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : entre 0 % et 18 % ; 2022-10-30 : entre 0 % et 20 % ; 2023-10-29 : entre 0 % et 22 % ; 2024-11-03 : entre 0 % et 28 % ; 2025-11-02 : entre 0 % et 32 % ; 2026-11-01 : entre 0 % et 50 %.
+- Dépendance du carnet (RPO) : 23 cellules indéterminées (non publié), 25 cellules indéterminées (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — intervalle à cheval sur le seuil ; E2 à 10 % : indéterminé — intervalle à cheval sur le seuil ; E2 à 20 % : indéterminé — intervalle à cheval sur le seuil ; E3 à 5 % : indéterminé — précondition non remplie ; E3 à 10 % : indéterminé — précondition non remplie ; E3 à 20 % : indéterminé — précondition non remplie ; E5 : indéterminé — non publié.
 
 ### Broadcom → WarehouseCo Intermediate Holdings LP
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
 
 ### Broadcom → Dell
 
 - Conclusion : **achats réciproques seulement** ; structure commerciale réciproque ; lien non trouvé, recherche complète au sens de E.0 ; 4 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 100 % (1 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
 
 ### Broadcom → Alphabet
 
 - Conclusion : **achats réciproques seulement** ; structure commerciale réciproque ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 2).
 - Annexe E : E5 : indéterminé — non publié.
 
 ### Broadcom → Anthropic
 
 - Conclusion : **dépendance documentée** ; structure commerciale et financière ; lien documenté (L1) ; 32 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 6).
 - Annexe E : E4 (engagement) : indéterminé — date manquante ; E4 (paiement) : indéterminé — date manquante ; E5 : indéterminé — non publié.
 
 ### Broadcom → Meta
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 3 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 28 trimestres ; sensibilité `ever_financed` : jamais documenté 28 trimestres.
-- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie).
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-10-31 : n.d. (précondition non remplie) ; 2022-10-30 : n.d. (précondition non remplie) ; 2023-10-29 : n.d. (précondition non remplie) ; 2024-11-03 : n.d. (précondition non remplie) ; 2025-11-02 : n.d. (précondition non remplie) ; 2026-11-01 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
 
@@ -3656,7 +3658,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → Huawei Technologies Co. Ltd.
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3664,7 +3666,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → Kingston Technology Company, Inc.
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 7 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3672,7 +3674,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → Nanya Technology Corporation
 
 - Conclusion : **achats réciproques seulement** ; structure commerciale réciproque ; lien non trouvé, recherche complète au sens de E.0 ; 4 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
 - Part du revenu venant de clients qui financent le fournisseur : 6 cellules indéterminées (client anonyme).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 4).
@@ -3681,15 +3683,16 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → NETLIST INC
 
 - Conclusion : **causalité non établie** ; structure financière seulement ; lien documenté (L3) ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : inconnu 29 trimestres ; sensibilité `ever_financed` : inconnu 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 1 trimestre, inconnu 29 trimestres ; sensibilité `ever_financed` : actif 1 trimestre, inconnu 29 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (recherche incomplète) ; 2022-09-01 : n.d. (recherche incomplète) ; 2023-08-31 : n.d. (recherche incomplète) ; 2024-08-29 : n.d. (recherche incomplète) ; 2025-08-28 : n.d. (recherche incomplète) ; 2026-09-03 : n.d. (recherche incomplète).
+- Dépendance du carnet (RPO) : 2 cellules indéterminées (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 2).
-- Annexe E : E5 : indéterminé — non publié.
+- Annexe E : E1 : étayé ; E2 à 5 % : indéterminé — recherche incomplète ; E2 à 10 % : indéterminé — recherche incomplète ; E2 à 20 % : indéterminé — recherche incomplète ; E5 : indéterminé — non publié.
 
 ### Micron → WPG Holdings Limited
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3697,7 +3700,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → Intel
 
 - Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche complète au sens de E.0 ; 109 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
 - Part du revenu venant de clients qui financent le fournisseur : 6 cellules indéterminées (client anonyme).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 10).
@@ -3706,10 +3709,11 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Micron → Anthropic
 
 - Conclusion : **causalité non établie** ; structure financière seulement ; lien non trouvé, recherche complète au sens de E.0 ; 6 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 29 trimestres ; sensibilité `ever_financed` : jamais documenté 29 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 1 trimestre, jamais documenté 29 trimestres ; sensibilité `ever_financed` : actif 1 trimestre, jamais documenté 29 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-09-02 : n.d. (précondition non remplie) ; 2022-09-01 : n.d. (précondition non remplie) ; 2023-08-31 : n.d. (précondition non remplie) ; 2024-08-29 : n.d. (précondition non remplie) ; 2025-08-28 : n.d. (précondition non remplie) ; 2026-09-03 : n.d. (précondition non remplie).
+- Dépendance du carnet (RPO) : 2 cellules indéterminées (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 1).
-- Annexe E : E5 : indéterminé — non publié.
+- Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — précondition non remplie ; E2 à 10 % : indéterminé — précondition non remplie ; E2 à 20 % : indéterminé — précondition non remplie ; E5 : indéterminé — non publié.
 
 ### Nebius → ClickHouse Inc
 
@@ -3851,16 +3855,16 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Ampere Computing Holdings LLC
 
 - Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche complète au sens de E.0 ; 14 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 11 trimestres, jamais documenté 19 trimestres ; sensibilité `ever_financed` : actif 11 trimestres, jamais documenté 19 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 12 trimestres, jamais documenté 19 trimestres ; sensibilité `ever_financed` : actif 12 trimestres, jamais documenté 19 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2025-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2026-05-31 : entre 0 % et 10 % (borne haute exclue).
-- Dépendance du carnet (RPO) : 21 cellules indéterminées (client anonyme), 1 cellule indéterminée (non publié).
+- Dépendance du carnet (RPO) : 23 cellules indéterminées (client anonyme), 1 cellule indéterminée (non publié).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 3).
 - Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — intervalle à cheval sur le seuil ; E2 à 10 % : indéterminé — intervalle à cheval sur le seuil ; E2 à 20 % : réfuté ; E3 à 5 % : indéterminé — client anonyme ; E3 à 10 % : indéterminé — client anonyme ; E3 à 20 % : indéterminé — client anonyme ; E5 : indéterminé — non publié.
 
 ### Oracle → Ampere Computing LLC
 
 - Conclusion : **relation commerciale doublée d'un financement** ; structure commerciale et financière ; lien non trouvé, recherche complète au sens de E.0 ; 14 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 22 trimestres, échu 8 trimestres ; sensibilité `ever_financed` : actif 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 22 trimestres, échu 9 trimestres ; sensibilité `ever_financed` : actif 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2022-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2023-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2024-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2025-05-31 : entre 0 % et 10 % (borne haute exclue) ; 2026-05-31 : n.d. (précondition non remplie).
 - Dépendance du carnet (RPO) : 3 cellules indéterminées (non publié), 35 cellules indéterminées (client anonyme).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 4).
@@ -3869,7 +3873,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Autonomous Medical Devices, Inc.
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3877,7 +3881,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Desert Champions LLC
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3885,7 +3889,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Eau Palm Beach Resort & Spa
 
 - Conclusion : **achats réciproques seulement** ; structure commerciale réciproque ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3893,7 +3897,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Ellison Institute, LLC
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 3 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3901,7 +3905,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Lanai Resorts, LLC
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3909,7 +3913,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Lawrence Investments, LLC
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3917,7 +3921,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Screening Room Media, Inc.
 
 - Conclusion : **causalité non établie** ; structure financière seulement ; lien non trouvé, recherche complète au sens de E.0 ; 1 arête.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 2 trimestres, échu 28 trimestres ; sensibilité `ever_financed` : actif 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 2 trimestres, échu 29 trimestres ; sensibilité `ever_financed` : actif 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — précondition non remplie ; E2 à 10 % : indéterminé — précondition non remplie ; E2 à 20 % : indéterminé — précondition non remplie ; E5 : indéterminé — non publié.
@@ -3925,7 +3929,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → Sensei AG Holdings, Inc.
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 30 trimestres ; sensibilité `ever_financed` : jamais documenté 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : jamais documenté 31 trimestres ; sensibilité `ever_financed` : jamais documenté 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : n.d. (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3933,7 +3937,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → SKYDANCE CORP
 
 - Conclusion : **causalité non établie** ; structure commerciale seulement ; lien non trouvé, recherche incomplète (texte non lu) ; 4 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : inconnu 30 trimestres ; sensibilité `ever_financed` : inconnu 30 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : inconnu 31 trimestres ; sensibilité `ever_financed` : inconnu 31 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)) ; 2022-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)) ; 2023-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)) ; 2024-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)) ; 2025-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)) ; 2026-05-31 : n.d. (non traité (unité de la découverte non encore lue, ou bloc de §14 fermé)).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : 0 % (0 sur 2).
 - Annexe E : E5 : indéterminé — non publié.
@@ -3941,9 +3945,9 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 ### Oracle → TikTok USDS Joint Venture LLC
 
 - Conclusion : **causalité non établie** ; structure financière seulement ; lien non trouvé, recherche complète au sens de E.0 ; 2 arêtes.
-- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 3 trimestres, jamais documenté 27 trimestres ; sensibilité `ever_financed` : actif 3 trimestres, jamais documenté 27 trimestres.
+- Statut « financé » F, politique de tête (`exposure_outstanding`) : actif 4 trimestres, jamais documenté 27 trimestres ; sensibilité `ever_financed` : actif 4 trimestres, jamais documenté 27 trimestres.
 - Dépendance de revenu documentée (`documented_revenue_dependency`, par exercice du fournisseur) : 2021-05-31 : n.d. (précondition non remplie) ; 2022-05-31 : n.d. (précondition non remplie) ; 2023-05-31 : n.d. (précondition non remplie) ; 2024-05-31 : n.d. (précondition non remplie) ; 2025-05-31 : n.d. (précondition non remplie) ; 2026-05-31 : entre 0 % et 10 % (borne haute exclue).
-- Dépendance du carnet (RPO) : 1 cellule indéterminée (non publié), 5 cellules indéterminées (précondition non remplie).
+- Dépendance du carnet (RPO) : 1 cellule indéterminée (non publié), 7 cellules indéterminées (précondition non remplie).
 - Couverture contractuelle (accords connus déposés en entier, non caviardés) : n.d. (non publié).
 - Annexe E : E1 : non étayé ; E2 à 5 % : indéterminé — précondition non remplie ; E2 à 10 % : indéterminé — précondition non remplie ; E2 à 20 % : indéterminé — précondition non remplie ; E3 à 5 % : indéterminé — précondition non remplie ; E3 à 10 % : indéterminé — précondition non remplie ; E3 à 20 % : indéterminé — précondition non remplie ; E5 : indéterminé — non publié.
 
@@ -4716,7 +4720,7 @@ Une paire réunit un groupe du périmètre et une contrepartie que ses pièces n
 | CoreWeave | 2025-12-31 | 0,0 % | 67,0 % [66,5 % ; 67,5 %] | 33,0 % | 0 |
 | SpaceX | 2025-12-31 | 0,0 % | 0,0 % [0,0 % ; 0,0 %] | 100,0 % | 2 |
 | AMD | 2025-12-27 | 0,0 % | 0,0 % [0,0 % ; 0,0 %] | 100,0 % | 0 |
-| Broadcom | 2025-11-02 | 0,0 % | 32,0 % [31,5 % ; 32,5 %] | 68,0 % | 2 |
+| Broadcom | 2026-11-01 | 0,0 % | 49,0 % [48,5 % ; 49,5 %] | 51,0 % | 3 |
 | Marvell | 2026-01-31 | 0,0 % | 51,0 % [50,0 % ; 52,0 %] | 49,0 % | 0 |
 | TeraWulf | 2025-12-31 | 0,0 % | 0,0 % [0,0 % ; 0,0 %] | 100,0 % | 0 |
 | Cipher | 2025-12-31 | 70,0 % | 0,0 % [0,0 % ; 0,0 %] | 30,0 % | 0 |
@@ -4881,7 +4885,7 @@ Le bulletin appelle circulaire une relation d'investissement entre deux sociét�
 
 | Fenêtre | Relations d'investissement | Circulaires | Type 1 | Type 2 | Type 3 | Financement seul |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| arêtes connues au 2026-12-12 | 36 | 18 | 7 | 4 | 7 | 18 |
+| arêtes connues au 2026-12-19 | 36 | 18 | 7 | 4 | 7 | 18 |
 | du 2021-01-01 au 2025-12-31 | 20 | 7 | 2 | 4 | 1 | 13 |
 
 Relations circulaires, arêtes connues à l'as_of :
@@ -4964,7 +4968,7 @@ Offres écartées : 12 dont le terme désigne autre chose qu'une exposition à l
 
 ## Émetteurs étrangers (bloc foreign, §14)
 
-La file de la découverte compte 268 émetteurs étrangers (20-F, 40-F, 6-K, F-1, F-4). La règle fixée avant lecture retient ceux que la spec nomme comme nœuds de la chaîne et ceux qui sont déjà dans une paire ou un cycle : 6 (GCL GLOBAL HOLDINGS LTD, IREN LTD, KOREA ELECTRIC POWER CORP, NEBIUS GROUP N.V., NOKIA CORP, SHINHAN FINANCIAL GROUP CO LTD). Les autres restent dans la file, « non traités ». Un 20-F ou un 40-F porte des états annuels audités ; un 6-K est furnished, admissible seulement s'il est incorporé par référence dans un document d'enregistrement par mention expresse.
+La file de la découverte compte 269 émetteurs étrangers (20-F, 40-F, 6-K, F-1, F-4). La règle fixée avant lecture retient ceux que la spec nomme comme nœuds de la chaîne et ceux qui sont déjà dans une paire ou un cycle : 6 (GCL GLOBAL HOLDINGS LTD, IREN LTD, KOREA ELECTRIC POWER CORP, NEBIUS GROUP N.V., NOKIA CORP, SHINHAN FINANCIAL GROUP CO LTD). Les autres restent dans la file, « non traités ». Un 20-F ou un 40-F porte des états annuels audités ; un 6-K est furnished, admissible seulement s'il est incorporé par référence dans un document d'enregistrement par mention expresse.
 
 | Émetteur | Formulaire | Cadre comptable | Lignes | dont arêtes |
 | --- | --- | --- | ---: | ---: |
@@ -5516,7 +5520,7 @@ Exclusions du bloc : `invalid_aggregate` 22, `parse_failed` 17 (lignes « Total 
 Mêmes véhicules que le bloc `lender_portfolio`, sans sélection ni somme entre véhicules. Le ratio de couverture est celui que publie le véhicule (loi de 1940 : actif net plus dette de premier rang, sur cette dette) ; dette ÷ actif net s'en déduit, et passif total ÷ actif net le majore. Les offres de rachat sont les SC TO-I des véhicules non cotés : parts apportées, parts acceptées et plafond de l'offre se lisent dans l'amendement final. Événements fixés avant tout calcul : F14 (couverture en baisse deux trimestres de suite), F15 (offre réduite au prorata), F16 (interruption d'un programme régulier d'offres). Les demandes ne disent pas qui demande.
 
 - Bilans : 214 véhicules, 2 556 couples véhicule × date. Couverture publiée et retenue 960 fois ; non balisée 1 547 ; contraire à l'identité du bilan, souvent le seuil légal balisé à la place du ratio, 45 ; hors échelle 4. Passif ÷ actif net calculé 2 442 fois.
-- Offres de rachat de parts dans la fenêtre : 670, chez 70 véhicules. F15 tranché : 604 ; réduites au prorata 93 ; encore ouvertes à `as_of` 37 ; résultat non publié 29 (dont les parts acceptées non chiffrées).
+- Offres de rachat de parts dans la fenêtre : 672, chez 71 véhicules. F15 tranché : 604 ; réduites au prorata 93 ; encore ouvertes à `as_of` 39 ; résultat non publié 29 (dont les parts acceptées non chiffrées).
 
 **Levier des véhicules Blue Owl**
 
@@ -5590,7 +5594,7 @@ Quartiles de l'univers par date de bilan (premier quartile / médiane / troisiè
 | 2026 T1 | 51 | 50 | 11 | 0,58 (39 offres) | 8 |
 | 2026 T2 | 51 | 50 | 18 | 0,64 (36 offres) | 13 |
 | 2026 T3 | 59 | 56 | 13 | 0,41 (41 offres) | 8 |
-| 2026 T4 | 60 | 19 | 3 | 0,46 (11 offres) | 0 |
+| 2026 T4 | 62 | 19 | 3 | 0,46 (11 offres) | 0 |
 
 La demande rapporte les parts apportées au plafond de l'offre (en général 5 % des parts) ; elle n'est calculée que si l'amendement ou l'offre donne ce plafond dans la même unité.
 
@@ -5658,7 +5662,7 @@ La demande rapporte les parts apportées au plafond de l'offre (en général 5 %
 
 **F16, interruptions d'un programme régulier d'offres**
 
-- Cellules : 6 événements, 459 sans événement, 46 dont les 120 jours ne sont pas écoulés.
+- Cellules : 6 événements, 460 sans événement, 46 dont les 120 jours ne sont pas écoulés.
 - Audax Credit BDC Inc. : dernière offre le 2023-07-12, aucune dans les 120 jours (événement daté du 2023-11-09). Aucun 8-K lu n'en donne la cause.
 - MSC INCOME FUND, INC. : dernière offre le 2024-09-26, aucune dans les 120 jours (événement daté du 2025-01-24). 8-K lus : suspension des rachats (2024-11-14 : suspension des rachats en vue d'une cotation).
 - Blue Owl Capital Corp II : dernière offre le 2025-08-18, aucune dans les 120 jours (événement daté du 2025-12-16). 8-K lus : fusion abandonnée (2025-11-19 : fusion avec Blue Owl Capital Corporation abandonnée le 18 novembre 2025) ; accord de fusion (2025-11-05 : accord de fusion avec Blue Owl Capital Corporation (cotée), 5 novembre 2025) ; accord de fusion (2025-11-05 : communiqué de l'accord de fusion) ; suspension des rachats (2025-11-05 : plus d'offre de rachat avant la fusion).
@@ -5724,17 +5728,17 @@ Positions : 31, dont 4 chez un candidat de la découverte dont des unités nomme
 | --- | --- | --- | ---: | ---: | --- |
 | Alphabet | ARM HOLDINGS PLC (SoftBank) | 2026-09-30 | 1 960 784 | 568,0 M$ | — |
 | Alphabet | REVOLUTION MEDICINES INC | 2026-09-30 | 2 673 909 | 548,8 M$ | — |
-| Alphabet | QUALCOMM INC (QUALCOMM INC/DE) | 2026-09-30 | 2 976 982 | 547,9 M$ | 2 233 ; 0 (0) |
-| Alphabet | FRESHWORKS INC | 2026-09-30 | 14 336 643 | 183,4 M$ | 2 597 ; 0 (0) |
+| Alphabet | QUALCOMM INC (QUALCOMM INC/DE) | 2026-09-30 | 2 976 982 | 547,9 M$ | 2 237 ; 0 (0) |
+| Alphabet | FRESHWORKS INC | 2026-09-30 | 14 336 643 | 183,4 M$ | 2 601 ; 0 (0) |
 | Alphabet | PARABILIS MEDICINES INC | 2026-09-30 | 4 919 498 | 158,9 M$ | — |
 | Alphabet | UIPATH INC (UiPath, Inc.) | 2026-09-30 | 7 034 337 | 90,3 M$ | 244 ; 1 (0) |
 | Alphabet | NEUTRON HOLDINGS INC | 2026-09-30 | 1 898 948 | 53,5 M$ | — |
 | Alphabet | PRIME MEDICINE INC | 2026-09-30 | 16 562 498 | 50,7 M$ | — |
-| Alphabet | PAYPAY CORP (SoftBank) | 2026-09-30 | 3 125 000 | 49,1 M$ | 1 382 ; 1 (0) |
+| Alphabet | PAYPAY CORP (SoftBank) | 2026-09-30 | 3 125 000 | 49,1 M$ | 1 385 ; 1 (0) |
 | Alphabet | MAZE THERAPEUTICS INC | 2026-09-30 | 1 388 583 | 37,7 M$ | — |
 | Alphabet | FREENOME INC | 2026-09-30 | 2 022 131 | 31,8 M$ | — |
 | Alphabet | RELAY THERAPEUTICS INC (Relay Therapeutics, Inc.) | 2026-09-30 | 1 410 029 | 25,5 M$ | — |
-| Alphabet | FERVO ENERGY CO | 2026-09-30 | 1 760 732 | 23,9 M$ | 1 912 ; 0 (0) |
+| Alphabet | FERVO ENERGY CO | 2026-09-30 | 1 760 732 | 23,9 M$ | 1 917 ; 0 (0) |
 | Alphabet | ETHOS TECHNOLOGIES INC (Ethos Technologies Inc.) | 2026-09-30 | 571 907 | 19,2 M$ | — |
 | Alphabet | OBSIDIAN THERAPEUTICS INC | 2026-09-30 | 1 224 869 | 16,8 M$ | — |
 | Alphabet | OSCAR HEALTH INC (OSCAR HEALTH, INC.) | 2026-09-30 | 481 988 | 14,9 M$ | 85 ; 2 (0) |
@@ -5749,10 +5753,10 @@ Positions : 31, dont 4 chez un candidat de la découverte dont des unités nomme
 | Amazon | X-ENERGY INC (X-Energy, Inc.) | 2026-09-30 | 65 836 948 | 933,6 M$ | 407 ; 3 (0) |
 | Amazon | BETA TECHNOLOGIES INC | 2026-09-30 | 11 753 896 | 259,8 M$ | — |
 | Intel | Mobileye Global Inc. | 2026-09-30 | 50 000 000 | 369,5 M$ | — |
-| Intel | Joby Aviation Inc. | 2026-09-30 | 15 316 315 | 92,7 M$ | 822 ; 0 (0) |
+| Intel | Joby Aviation Inc. | 2026-09-30 | 15 316 315 | 92,7 M$ | 823 ; 0 (0) |
 | Intel | IREN Limited (IREN) | 2026-09-30 | 1 290 365 | 52,8 M$ | — |
 | NVIDIA | SPACE EXPLORATION TECHN CORP (SpaceX) | 2026-09-30 | 130 472 925 | 19 683,1 M$ | — |
-| NVIDIA | GENERATE BIOMEDICINES INC | 2026-09-30 | 833 325 | 12,5 M$ | 2 470 ; 0 (0) |
+| NVIDIA | GENERATE BIOMEDICINES INC | 2026-09-30 | 833 325 | 12,5 M$ | 2 474 ; 0 (0) |
 
 ## Obligations de SoftBank valorisées par les fonds (Form N-PORT)
 
@@ -6155,7 +6159,7 @@ Pour chaque laboratoire et chaque groupe qui a une arête avec lui : les instrum
 
 ### Anthropic
 
-Partenaires : 24 ; arêtes : 352.
+Partenaires : 24 ; arêtes : 353.
 
 #### Amazon
 
@@ -6203,7 +6207,7 @@ Sans montant admissible : anthropic:csp_marketplace_fees (achat, comptabilisé, 
 #### Broadcom
 
 36 arêtes, dont 0 à montant.
-- Exposition du partenaire au 2026-08-02 (`counterparty_exposure`) : engagements non appelés (plafond) 42 000 M$ (vu par autrui).
+- Exposition du partenaire au 2026-11-01 (`counterparty_exposure`) : engagements non appelés (plafond) 42 000 M$ (vu par autrui).
 
 Sans montant admissible : anthropic:broadcom_2026_npa (obligations convertibles, signé, S-1/A 0001628280-26-068676) ; anthropic:broadcom_class_n_cpp_2026 (fonds propres, signé, 424B4 0001628280-26-074944) ; anthropic:broadcom_lease_arrangements (location-financement, signé, S-1/A 0001628280-26-072484) ; anthropic:broadcom_lease_restricted_cash (rehaussement de crédit, versé ou tiré, S-1/A 0001628280-26-072484) ; anthropic:broadcom_master_equipment_lease (location-financement, signé, S-1 0001628280-26-067168) ; anthropic:broadcom_other_npa (obligations convertibles, signé, S-1 0001628280-26-067168) ; avgo:anthropic_tpu_capacity_2027 (engagement d'achat, signé, 8-K 0001193125-26-144028).
 
@@ -6261,18 +6265,22 @@ Sans montant admissible : anthropic:csp_marketplace_fees (achat, comptabilisé, 
 
 Sans montant admissible : anthropic:nvidia_class_n_cpp_2026 (fonds propres, signé, 424B4 0001628280-26-074944) ; nvda:anthropic_investment (fonds propres, signé, 10-Q 0001045810-25-000230).
 
+#### TeraWulf
+
+7 arêtes, dont 1 à montant.
+- Capacités balisées (jamais additionnées) : 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-31) ; 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-06).
+
+| Sens | Instrument | Type | Nature | Dernier montant | Date | Pièce | Vu par | Montants publiés |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: |
+| laboratoire → partenaire | wulf:raylan_notes_anthropic_interest_sharing | rehaussement de crédit | interest | 1,7 % | 2026-12-16 | 8-K 0001628280-26-079803 | TeraWulf | 1 |
+
+Sans montant admissible : terawulf:anthropic_hawesville_lease (bail de capacité, signé, 10-Q 0001083301-26-000166) ; wulf:justified_anthropic_lease (bail de capacité, signé, 10-Q 0001628280-26-071671) ; wulf:justified_landlord_guaranty (garantie, signé, 8-K 0001628280-26-069810).
+
 #### Micron
 
 6 arêtes, dont 0 à montant.
 
 Sans montant admissible : anthropic:micron_class_n_cpp_2026 (fonds propres, signé, 424B4 0001628280-26-074944).
-
-#### TeraWulf
-
-6 arêtes, dont 0 à montant.
-- Capacités balisées (jamais additionnées) : 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-31) ; 401 MW, `LessorOperatingLeaseLeaseNotYetCommencedMegawattsOfCriticalITLoad` (au 2026-07-06).
-
-Sans montant admissible : terawulf:anthropic_hawesville_lease (bail de capacité, signé, 10-Q 0001083301-26-000166) ; wulf:justified_anthropic_lease (bail de capacité, signé, 10-Q 0001628280-26-071671) ; wulf:justified_landlord_guaranty (garantie, signé, 8-K 0001628280-26-069810).
 
 #### SpaceX
 
@@ -6725,9 +6733,9 @@ Ce que les notes des rapports périodiques écrivent des en-cours et des actifs 
 |  |  |  | bâtiments et installations | en construction | autre poste | surtout | — | 10-Q 0001628280-26-066773 |
 |  |  |  | bâtiments et installations | état non écrit | autre poste | montant | 2 600 M$ | 10-Q 0001628280-26-066773 |
 |  |  |  | terrains | état non écrit | autre poste | surtout | — | 10-Q 0001628280-26-066773 |
-| Micron | 2026-09-03 | 11 424 M$ | bâtiments et installations | en construction | en-cours | surtout | — | 10-K 0000723125-26-000023 |
-|  |  |  | outils et machines de production | pas encore en service | en-cours | surtout | — | 10-K 0000723125-26-000023 |
-|  |  |  | nature non écrite | pas encore en service | classe du tableau | montant | 6 120 M$ | 10-K 0000723125-26-000023 |
+| Micron | 2026-12-03 | 13 646 M$ | bâtiments et installations | en construction | en-cours | surtout | — | 10-Q 0000723125-26-000044 |
+|  |  |  | outils et machines de production | pas encore en service | en-cours | surtout | — | 10-Q 0000723125-26-000044 |
+|  |  |  | nature non écrite | pas encore en service | classe du tableau | montant | 8 380 M$ | 10-Q 0000723125-26-000044 |
 | Nebius | 2025-12-31 | 2 417 M$ | matériel informatique | pas encore en service | en-cours | surtout | — | 20-F 0001104659-26-052948 |
 |  |  |  | nature non écrite | pas encore en service | en-cours | surtout | — | 20-F 0001104659-26-052948 |
 |  |  |  | nature non écrite | payé d'avance | en-cours | comprend | — | 20-F 0001104659-26-052948 |
@@ -6739,7 +6747,7 @@ Ce que les notes des rapports périodiques écrivent des en-cours et des actifs 
 
 Aucun terme d'en-cours ni d'actif pas encore en service dans les notes : Anthropic, Apollo, Blackstone, Blue Owl, Dell, Microsoft.
 En-cours nommé seulement comme ligne nue d'un tableau, déjà balisée : Cerebras, Marvell, TeraWulf.
-Fenêtres lues sans composante écrite : Akamai (20 blocs lus sur 20) ; Broadcom (8 blocs lus sur 8) ; CoreWeave (2 blocs lus sur 2) ; NVIDIA (9 blocs lus sur 9) ; Oracle (1 bloc lu sur 1) ; SK hynix (4 blocs lus sur 4) ; TSMC (12 blocs lus sur 12).
+Fenêtres lues sans composante écrite : Akamai (20 blocs lus sur 20) ; Broadcom (9 blocs lus sur 9) ; CoreWeave (2 blocs lus sur 2) ; NVIDIA (9 blocs lus sur 9) ; Oracle (1 bloc lu sur 1) ; SK hynix (4 blocs lus sur 4) ; TSMC (12 blocs lus sur 12).
 
 ## Événements propres aux laboratoires (D-0067, volet 9 ; hors annexe F)
 
@@ -6777,5 +6785,5 @@ Premier passage : aucune exécution antérieure à laquelle comparer. Les série
 
 ## Ce qui n'a pas pu être établi
 
-Cellules indéterminées en vue `as_known`, par motif : non balisé 17 550, concept non résolu 9 790, non publié 7 832, terme manquant 6 946, historique tronqué 4 703, période antérieure absente 1 871, annuel seulement 1 236, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) 1 132, précondition non remplie 1 109, recherche incomplète 645, dénominateur négatif ou nul 494, client anonyme 293, caviardé 250, période non écoulée à la date de coupure 157, non collecté 152, frontière de retraitement 104, faits en conflit 90, intervalle à cheval sur le seuil 87, date manquante 31, dénominateur sous le seuil 10, lecture impossible 8, entité non confirmée 2.
+Cellules indéterminées en vue `as_known`, par motif : non balisé 17 551, concept non résolu 9 802, non publié 7 845, terme manquant 6 957, historique tronqué 4 703, période antérieure absente 1 873, annuel seulement 1 240, non traité (unité de la découverte non encore lue, ou bloc de §14 fermé) 1 134, précondition non remplie 1 125, recherche incomplète 648, dénominateur négatif ou nul 494, client anonyme 295, caviardé 250, période non écoulée à la date de coupure 163, non collecté 152, frontière de retraitement 104, faits en conflit 90, intervalle à cheval sur le seuil 87, date manquante 31, dénominateur sous le seuil 10, lecture impossible 8, entité non confirmée 2.
 

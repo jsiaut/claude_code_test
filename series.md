@@ -1,6 +1,6 @@
 # series.md — vue temporelle
 
-*Exécution du 2026-12-12. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
+*Exécution du 2026-12-19. Mesures de rang 1 par groupe et par trimestre, vue `as_known` ; « ↯ » marque une frontière de retraitement (`recast_boundary`), « n.d. » un motif d'indétermination. Les événements de l'annexe F sont en regard. Généré depuis `measures`.*
 
 ## NVIDIA (NVDA)
 
@@ -177,6 +177,7 @@
 | 2026-02-28 | 21,7 % | 14,9 % | 2,61 x | n.d. (terme manquant) | -11 484 M$ | -11 571 M$ | -11 484 M$ | 56 j | 552 600 M$ | 4,86 x | 0,99 x | F1, F2 |
 | 2026-05-31 | 20,6 % | 17,4 % | 1,13 x | n.d. (terme manquant) | -1 873 M$ | n.d. (terme manquant) | -1 873 M$ | 50 j | 638 000 M$ | 4,33 x | 1,27 x | F1, F2 |
 | 2026-08-31 | 29,6 % | 21,6 % | 1,23 x | n.d. (terme manquant) | -5 396 M$ | n.d. (terme manquant) | -5 396 M$ | 54 j | 664 000 M$ | 3,69 x | 1,29 x | F1, F2 |
+| 2026-11-30 | 37,6 % | 27,5 % | 4,81 x | n.d. (terme manquant) | -24 418 M$ | n.d. (terme manquant) | -24 418 M$ | 56 j | 638 000 M$ | 3,47 x | 1,36 x | F1, F2 |
 
 ## CoreWeave (CRWV)
 
@@ -289,6 +290,7 @@
 | 2026-02-01 | 29,5 % | 25,2 % | 0,03 x | n.d. (non publié) | 8 010 M$ | n.d. (concept non résolu) | 8 010 M$ | 40 j | 45 000 M$ | n.d. (terme manquant) | n.d. (terme manquant) |  |
 | 2026-05-03 | 47,9 % | 32,3 % | 0,02 x | n.d. (terme manquant) | 10 262 M$ | n.d. (concept non résolu) | 10 262 M$ | 44 j | 164 600 M$ | n.d. (terme manquant) | n.d. (terme manquant) |  |
 | 2026-08-02 | 85,5 % | 48,7 % | 0,04 x | n.d. (terme manquant) | 13 665 M$ | n.d. (concept non résolu) | 13 665 M$ | 42 j | 179 200 M$ | 1,16 x | n.d. (terme manquant) |  |
+| 2026-11-01 | 96,7 % | 66,7 % | 0,07 x | n.d. (terme manquant) | 13 344 M$ | n.d. (concept non résolu) | 13 344 M$ | 51 j | 186 000 M$ | 0,90 x | n.d. (terme manquant) |  |
 
 ## Marvell (MRVL)
 
@@ -835,6 +837,7 @@
 | 2026-02-26 | 196,3 % | 85,5 % | 0,54 x | n.d. (terme manquant) | 5 516 M$ | n.d. (terme manquant) | 5 516 M$ | 66 j | n.d. (non publié) | n.d. (terme manquant) | n.d. (terme manquant) |  |
 | 2026-05-28 | 345,7 % | 167,0 % | 0,31 x | n.d. (terme manquant) | 17 562 M$ | n.d. (terme manquant) | 17 562 M$ | 68 j | 5 000 M$ | n.d. (terme manquant) | n.d. (terme manquant) |  |
 | 2026-09-03 | 379,3 % | 256,3 % | 0,25 x | n.d. (terme manquant) | 32 863 M$ | n.d. (terme manquant) | 32 863 M$ | 65 j | 134 000 M$ | 0,03 x | n.d. (terme manquant) |  |
+| 2026-12-03 | 366,3 % | 332,9 % | 0,27 x | n.d. (non publié) | 35 038 M$ | n.d. (terme manquant) | 35 037 M$ | 63 j | 172 000 M$ | n.d. (terme manquant) | n.d. (terme manquant) |  |
 
 ## TSMC (TSM)
 
@@ -11098,6 +11101,9 @@ Série complète de `lab_tagged_value`, vue `as_known`, par laboratoire et par d
 | 2026-09-03 | 11 424 M$ | bâtiments et installations | en construction | en-cours | surtout | — | 10-K 0000723125-26-000023 |
 |  |  | outils et machines de production | pas encore en service | en-cours | surtout | — | 10-K 0000723125-26-000023 |
 |  |  | nature non écrite | pas encore en service | classe du tableau | montant | 6 120 M$ | 10-K 0000723125-26-000023 |
+| 2026-12-03 | 13 646 M$ | bâtiments et installations | en construction | en-cours | surtout | — | 10-Q 0000723125-26-000044 |
+|  |  | outils et machines de production | pas encore en service | en-cours | surtout | — | 10-Q 0000723125-26-000044 |
+|  |  | nature non écrite | pas encore en service | classe du tableau | montant | 8 380 M$ | 10-Q 0000723125-26-000044 |
 
 ## Nebius : composition des en-cours, telle qu'écrite (D-0076)
 
